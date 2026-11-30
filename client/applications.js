@@ -1,7 +1,7 @@
 'use strict';
 const formDocumentType='application/vnd.openxmlformats-officedocument.wordprocessingml.document';
 function listingSnapshot(job){
- return JSON.stringify([job.role,job.company,job.market,job.url,job.description,job.sponsor,job.evidence]);
+ return JSON.stringify([job.role,job.company,job.market,job.url,job.description,job.sponsor,job.evidence,job.sourceCheck,job.officialUrl,job.sourceNote]);
 }
 function formURL(value){
  try{const url=new URL(value);if(url.protocol==='https:'&&!url.username&&!url.password)return url.href;}catch{}
@@ -10,7 +10,7 @@ function formURL(value){
 function applicationState(job){
  const item=state.packs.find(p=>p.record==='job:'+job.id);
  const listing=job.listingApproval===listingSnapshot(job);
- const ready=Boolean(listing&&item?.portal===job.url&&isApproved(item,'cv')&&isApproved(item,'letter')&&formURL(job.url));
+ const ready=Boolean(listing&&screenPosting(job).canApply&&item?.portal===job.url&&isApproved(item,'cv')&&isApproved(item,'letter')&&formURL(job.url));
  return {item,listing,ready};
 }
 function renderApplications(){
@@ -23,9 +23,12 @@ function renderApplications(){
   const row=node('article',undefined,'panel');row.id='application-'+job.id;
   row.append(node('h2',job.role),node('p',job.company+' · '+job.market));
   const body=node('details');body.append(node('summary','Read listing and sponsorship details'));
-  body.append(node('p',job.description||'Open the original posting for the requirements.'),node('p',[job.sponsor,job.evidence].filter(Boolean).join(' · ')));
+  body.append(node('p',job.description||'Open the original posting for the requirements.'),node('p',[job.sponsor,job.evidence,job.sourceCheck,job.officialUrl,job.sourceNote].filter(Boolean).join(' · ')));
   if(formURL(job.url))body.append(link('Original posting',job.url));
-  row.append(body);
+  const screen=screenPosting(job);
+  const check=node('p',screen.status+' · '+screen.fit,'pill '+(screen.canApply?'positive':screen.risk?'negative':''));
+  const notes=node('ul');for(const reason of screen.reasons)notes.append(node('li',reason));
+  row.append(body,check,notes);
   const status=node('p',[listing?'Listing approved':'Listing needs review',item&&isApproved(item,'cv')?'CV approved':'CV needs review',item&&isApproved(item,'letter')?'Cover letter approved':'Cover letter needs review'].join(' · '),'muted');
   const actions=node('div',undefined,'filters');
   if(job.stage==='Applied'){actions.append(node('span','Applied','pill'));}
@@ -35,7 +38,7 @@ function renderApplications(){
     job.listingApproval=listing?null:listingSnapshot(job);save();renderApplications();
    });
    const apply=button('Apply',()=>openApplication(job.id));apply.className='primary';apply.disabled=!ready;
-   actions.append(approval,button('Review CV and cover letter',()=>{startDraft(job,false);selectDraft('cv');}),apply);
+   actions.append(button('Edit source check',()=>edit('jobs',job)),approval,button('Review CV and cover letter',()=>{startDraft(job,false);selectDraft('cv');}),apply);
   }
   row.append(status,actions);target.append(row);
  }
@@ -52,14 +55,19 @@ function openApplication(id){
   if(!check?.ready||latest.stage==='Applied'){dialog.close();renderApplications();notify('This application needs fresh approval.');return;}
   action(latest,check.item);
  };
- const employer=button('Open employer form',withCurrent(latest=>window.open(formURL(latest.url),'_blank','noopener,noreferrer')));
- const cv=button('Download approved CV',withCurrent((_,item)=>download('Jamie-Morgan-CV.docx',formDocumentType,wordDocument(item.text.cv))));
+ const employer=button('Open employer form',withCurrent(latest=>window.open(formURL(latest.officialUrl||latest.url),'_blank','noopener,noreferrer')));
+ const cv=button('Download approved CV PDF',withCurrent((_,item)=>{
+  try{download('Jamie-Morgan-CV.pdf','application/pdf',cvPdf(item.text.cv));}
+  catch(e){notify(e.message);}
+ }));
+ const cvWord=button('Download CV in Word',withCurrent((_,item)=>download('Jamie-Morgan-CV.docx',formDocumentType,wordDocument(item.text.cv))));
  const letter=button('Download approved cover letter',withCurrent((_,item)=>download('Jamie-Morgan-Cover-Letter.docx',formDocumentType,wordDocument(item.text.letter))));
  const details=button('Copy application details',()=>$('copy-application-details').click());
+ const structured=button('Copy autofill profile',withCurrent(latest=>copyAutofillProfile(latest.officialUrl||latest.url)));
  const submitted=button('Mark submitted',withCurrent(latest=>{
   if(!confirm('Record this application as submitted to '+latest.company+'?'))return;
   latest.stage='Applied';latest.submittedAt=new Date().toISOString();save();dialog.close();renderApplications();
  }));
- $('apply-actions').replaceChildren(employer,cv,letter,details,submitted);dialog.showModal();
+ $('apply-actions').replaceChildren(employer,cv,cvWord,letter,details,structured,submitted);dialog.showModal();
 }
 $('find-opportunities').onclick=()=>{show('jobs');showDailyLeads();};

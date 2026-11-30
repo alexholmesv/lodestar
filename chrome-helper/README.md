@@ -1,0 +1,20 @@
+# Job Hunt Autofill for Chrome
+
+The helper fills selected contact fields in an application form after you review the matches.
+
+## Install
+
+1. Clone or download this repository and extract it if needed.
+2. In desktop Chrome, open `chrome://extensions` and turn on **Developer mode**.
+3. Choose **Load unpacked** and select this `chrome-helper` folder, which contains `manifest.json`.
+4. Open Chrome’s **Extensions** menu to find **Job Hunt Autofill**.
+
+## Fill an application form
+
+1. In Job Hunt, open a ready application and choose **Copy autofill profile**.
+2. Open the intended HTTPS form. The profile is tied to that site’s exact origin.
+3. Open **Job Hunt Autofill** in the form tab, paste the profile, and choose **Find matching fields**.
+4. Review the proposed fields, select the ones you want, and choose **Fill selected fields**.
+5. Review the form, attach your approved documents, and submit on the employer’s site.
+
+The helper works on the active tab after you invoke it. It fills supported empty contact fields and leaves existing answers in place. File uploads, embedded third-party frames, screening questions, password fields, and submission are manual. The popup discards the pasted profile when it closes.

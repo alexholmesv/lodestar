@@ -1,6 +1,6 @@
 'use strict';
 const $ = id => document.getElementById(id);
-const markets = ['Spain','United Kingdom','Netherlands','Other Europe','Japan','Chile'];
+const markets = ['Spain','United Kingdom','Netherlands','Other Europe','Japan','Chile','Other non-EU','Location unverified'];
 const recruiterStages = ['To contact','Drafted','Contacted','Replied','Closed'];
 const jobStages = ['Saved','Drafting','Applied','Interview','Offer','Closed'];
 const sponsorship = ['Unknown','Explicitly offered','Explicitly unavailable','Conditional / verify','UK licence only'];
@@ -26,7 +26,7 @@ TECHNICAL SKILLS
 Agile delivery, requirements, project reporting and risk management.`;
 const defaults = () => ({
  recruiters:seed.map(([company,market,focus,url,email=''],i)=>({id:'agency-'+i,company,market,focus,url,email,contact:'',stage:'To contact',notes:''})),
- jobs:[{id:'demo-job',role:'Technical Delivery Manager',company:'Example Studio',market:'Spain',description:'Lead software releases and coordinate a distributed engineering team.',url:'https://example.com/jobs/delivery',sponsor:'Unknown',evidence:'',stage:'Saved'}],variants:[{id:'core',name:'Technical PM · Core',body:core}]
+ jobs:[{id:'demo-job',role:'Technical Delivery Manager',company:'Example Studio',market:'Spain',description:'Lead software releases and coordinate a distributed engineering team.',url:'https://example.com/jobs/delivery',sponsor:'Unknown',evidence:'',sourceCheck:'Matched on employer or authorised recruiter site',officialUrl:'https://example.com/jobs/delivery',sourceNote:'Fictional source match for the demo.',stage:'Saved'}],variants:[{id:'core',name:'Technical PM · Core',body:core}]
 });
 const storageKey = 'job-hunt-portfolio-demo-v1';
 function load(){try{const cached=JSON.parse(localStorage.getItem(storageKey));return cached?.local || cached || defaults();}catch{return defaults();}}
@@ -53,22 +53,28 @@ const pages={
 function show(tab){for(const key of Object.keys(pages))$(key).hidden=key!==tab;document.querySelectorAll('nav button').forEach(el=>{if(el.dataset.tab===tab)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');});[$('page-title').textContent,$('subtitle').textContent]=pages[tab];if(tab==='applications')renderApplications();}
 document.querySelectorAll('nav button').forEach(el=>el.onclick=()=>show(el.dataset.tab));
 options($('market'),markets);options($('jobs-market'),markets);options($('draft-form').elements.market,markets);
+function requiresSponsorship(market){return ['United Kingdom','Japan','Other non-EU'].includes(market);}
+function meetsWorkAuthorisation(job){
+ return job.market!=='Location unverified'&&(!requiresSponsorship(job.market)||job.sponsor===sponsorship[1]&&Boolean(job.evidence?.trim()));
+}
 function table(tbody, rows, count, empty){
- tbody.replaceChildren();for(const cells of rows){const tr=node('tr');for(const content of cells){const td=node('td');td.dataset.label=tbody.closest('table').tHead.rows[0].cells[tr.cells.length].textContent;td.append(...(Array.isArray(content)?content:[content]));tr.append(td);}tbody.append(tr);}
+ tbody.replaceChildren();for(const cells of rows){const tr=node('tr');for(const content of cells){const td=node('td');td.dataset.label=tbody.closest('table').tHead.rows[0].cells[tr.cells.length].textContent;td.append(...(Array.isArray(content)?content:[content]));tr.append(td);}if(tr.querySelector('.contacted-badge'))tr.classList.add('recruiter-contacted');tbody.append(tr);}
  if(!rows.length){const td=node('td',empty,'muted');td.colSpan=count;const tr=node('tr');tr.append(td);tbody.append(tr);}
 }
 function recruiters(){
  const records=state.recruiters.filter(r=>(!$('market').value||r.market===$('market').value)&&[r.company,r.contact,r.focus,r.email,r.notes].join(' ').toLowerCase().includes($('query').value.toLowerCase()));
- records.sort((a,b)=>Number(Boolean(b.contact))-Number(Boolean(a.contact)));
+ const sent=new Set((state.packs||[]).filter(item=>item.sentId).map(item=>item.record));
+ const contacted=r=>sent.has('recruiter:'+r.id)||['Contacted','Replied'].includes(r.stage);
+ records.sort((a,b)=>Number(contacted(a))-Number(contacted(b))||Number(Boolean(b.contact))-Number(Boolean(a.contact)));
  table($('recruiter-rows'),records.map(r=>[
-  [node('strong',r.contact||r.company),node('br'),r.url?link(r.contact?r.company:'Agency source',r.url):node('small',r.contact?r.company:''),...(r.email?[node('br'),node('small',r.email+(r.contact?' · direct work email':' · agency inbox'))]:[]),...(r.source?[node('br'),link(r.desk||'Contact source',r.source),node('small',r.phone?' · '+r.phone:'')]:[])],
-  r.market,r.focus,node('span',r.stage,'pill'),
-  [button('Draft',()=>startDraft(r,true)),document.createTextNode(' '),button('Edit',()=>edit('recruiters',r))]
+  [...(contacted(r)?[node('span',r.stage==='Replied'?'✓ Replied':'✓ Contacted','contacted-badge'),node('br')]:[]),node('strong',r.contact||r.company),node('br'),r.url?link(r.contact?r.company:'Agency source',r.url):node('small',r.contact?r.company:''),...(r.email?[node('br'),node('small',r.email+(r.contact?' · direct work email':' · agency inbox'))]:[]),...(r.source?[node('br'),link(r.desk||'Contact source',r.source),node('small',r.phone?' · '+r.phone:'')]:[])],
+  r.market,r.focus,node('span',contacted(r)&&['To contact','Drafted'].includes(r.stage)?'Contacted':r.stage,'pill'),
+  [button(contacted(r)?'View outreach':'Draft',()=>startDraft(r,true)),document.createTextNode(' '),button('Edit',()=>edit('recruiters',r)),document.createTextNode(' '),button('Preview CV PDF',()=>{startDraft(r,true);selectDraft('cv');openCvPreview();})]
  ]),5,'No recruiters match these filters.');
- $('metrics').replaceChildren(...[['Recruiter records',state.recruiters.length],['Ready to contact',state.recruiters.filter(r=>['To contact','Drafted'].includes(r.stage)).length],['Replies',state.recruiters.filter(r=>r.stage==='Replied').length]].map(([label,n])=>{const el=node('article',label);el.append(node('strong',n));return el;}));
+ $('metrics').replaceChildren(...[['Recruiter records',state.recruiters.length],['Ready to contact',state.recruiters.filter(r=>!contacted(r)&&['To contact','Drafted'].includes(r.stage)).length],['Replies',state.recruiters.filter(r=>r.stage==='Replied').length]].map(([label,n])=>{const el=node('article',label);el.append(node('strong',n));return el;}));
 }
 function jobs(){
- const records=state.jobs.filter(r=>(!$('jobs-market').value||r.market===$('jobs-market').value)&&(!$('supported').checked||r.sponsor===sponsorship[1]));
+ const records=state.jobs.filter(r=>(!$('jobs-market').value||r.market===$('jobs-market').value)&&(!$('supported').checked||meetsWorkAuthorisation(r)));
  table($('job-rows'),records.map(r=>[
   [r.url?link(r.role,r.url):node('strong',r.role),node('br'),node('small',r.company)],r.market,
   [node('span',r.sponsor,'pill '+(r.sponsor===sponsorship[1]?'positive':r.sponsor===sponsorship[2]?'negative':'')),node('small',r.evidence,'evidence')],
@@ -82,9 +88,10 @@ function render(){
  $('variants').replaceChildren(...state.variants.map(v=>{const row=node('div',undefined,'record');row.append(node('strong',v.name),button('Edit',()=>edit('variants',v)));return row;}));
 }
 $('query').oninput=recruiters;$('market').onchange=recruiters;$('jobs-market').onchange=jobs;$('supported').onchange=jobs;
+const sourceChecks=['Unverified','Matched on employer or authorised recruiter site','Verified official application form','Closed or removed','Company or listing details conflict'];
 const schemas={
  recruiters:[['company','Agency / company','text',true],['contact','Recruiter name'],['market','Market',markets],['focus','Specialty'],['email','Published email','email'],['url','Source URL','url'],['stage','Outreach stage',recruiterStages],['notes','Notes','area']],
- jobs:[['role','Role','text',true],['company','Company','text',true],['market','Market',markets],['url','Posting URL','url'],['sponsor','Sponsorship',sponsorship],['evidence','Exact visa wording or source note','area'],['stage','Application stage',jobStages],['description','Job description','area']],
+ jobs:[['role','Role','text',true],['company','Company','text',true],['market','Market',markets],['url','Posting URL','url'],['sponsor','Sponsorship',sponsorship],['evidence','Exact visa wording or source note','area'],['sourceCheck','Source verification',sourceChecks],['officialUrl','Official posting or application URL','url'],['sourceNote','Source evidence','area'],['stage','Application stage',jobStages],['description','Job description','area']],
  variants:[['name','Variant name','text',true],['body','CV text','area',true]]
 };
 function edit(kind,current={},isNew=false){
@@ -108,19 +115,18 @@ $('record-form').onsubmit=e=>{
 $('cancel').onclick=()=>$('dialog').close();
 $('remove').onclick=()=>{if(!window.confirm('Delete this record?'))return;state[editing.kind]=state[editing.kind].filter(r=>r.id!==editing.current.id);$('dialog').close();save();};
 $('add-recruiter').onclick=()=>edit('recruiters');$('add-job').onclick=()=>edit('jobs');$('add-variant').onclick=()=>edit('variants');
-function selectDraft(kind){if(!drafts)return;activeDraft=kind;if(pack)updateApproval();$('draft-text').value=drafts[kind];$('draft-status').textContent='';document.querySelectorAll('[data-draft]').forEach(el=>{el.classList.toggle('primary',el.dataset.draft===kind);el.setAttribute('aria-pressed',String(el.dataset.draft===kind));});}
+function selectDraft(kind){if(!drafts)return;activeDraft=kind;$('cv-actions').hidden=kind!=='cv';if(pack)updateApproval();$('draft-text').value=drafts[kind];$('draft-status').textContent='';document.querySelectorAll('[data-draft]').forEach(el=>{el.classList.toggle('primary',el.dataset.draft===kind);el.setAttribute('aria-pressed',String(el.dataset.draft===kind));});}
 document.querySelectorAll('[data-draft]').forEach(el=>el.onclick=()=>selectDraft(el.dataset.draft));
 $('draft-text').oninput=e=>{drafts[activeDraft]=e.target.value;};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('draft-text').value);$('draft-status').textContent='Copied';}catch{$('draft-text').select();$('draft-status').textContent='Text selected. Use your browser’s copy command.';}};
 function download(name,mime,body){const url=URL.createObjectURL(new Blob([body],{type:mime}));const el=node('a');el.href=url;el.download=name;el.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}
-$('print').onclick=()=>{const print=node('div',$('draft-text').value);print.style.cssText='display:block!important;white-space:pre-wrap;line-height:1.5;font:11pt system-ui;color:black';document.body.append(print);try{window.print();}finally{print.remove();}};
 $('download-draft').onclick=()=>download('Jamie-Morgan-'+activeDraft+'.txt','text/plain;charset=utf-8',drafts[activeDraft]);
 $('backup').onclick=()=>download('job-hunt-backup.json','application/json',JSON.stringify(state,null,2));
 const csvCell=value=>'"'+String(value??'').replace(/^[\s]*[=+@-]/,"'$&").replaceAll('"','""')+'"';
 $('export').onclick=()=>{const keys=schemas.recruiters.map(([key])=>key);download('recruiters.csv','text/csv;charset=utf-8',[keys,...state.recruiters.map(r=>keys.map(k=>r[k]))].map(row=>row.map(csvCell).join(',')).join('\r\n'));};
 $('restore').onchange=async e=>{
  const file=e.target.files[0];if(!file)return;
- try{const data=JSON.parse(await file.text());const valid=Object.keys(schemas).every(kind=>Array.isArray(data[kind])&&new Set(data[kind].map(r=>r?.id)).size===data[kind].length&&data[kind].every(r=>typeof r?.id==='string'&&schemas[kind].every(([key,,type,required])=>typeof r[key]==='string'&&(!required||r[key].trim())&&(!Array.isArray(type)||type.includes(r[key])))));
+ try{const data=JSON.parse(await file.text());const valid=Object.keys(schemas).every(kind=>Array.isArray(data[kind])&&new Set(data[kind].map(r=>r?.id)).size===data[kind].length&&data[kind].every(r=>typeof r?.id==='string'&&schemas[kind].every(([key,,type,required])=>(['sourceCheck','officialUrl','sourceNote'].includes(key)&&r[key]===undefined)||typeof r[key]==='string'&&(!required||r[key].trim())&&(!Array.isArray(type)||type.includes(r[key])))));
  if(!valid||!data.variants.length)throw Error();if(window.confirm('Replace current workspace records with this backup?')){state=data;enrichDirectory();state.packs||=[];resetPack();save();listPacks();notify('Backup restored.');}}catch{notify('This file is not a valid workspace backup.');}finally{e.target.value='';}
 };
 const roleSearch='("technical project manager" OR "IT project manager" OR "technical programme manager" OR "technical program manager" OR "technical delivery manager")';
@@ -165,7 +171,7 @@ function plain(html){
 }
 function guessMarket(location,description){
  const locations=[['Chile',/chile|santiago/i],['Japan',/japan|tokyo|osaka|日本|東京/i],['United Kingdom',/united kingdom|\buk\b|london|england|scotland|manchester|cambridge/i],['Spain',/spain|españa|barcelona|madrid|valencia/i],['Netherlands',/netherlands|amsterdam|rotterdam|utrecht|eindhoven/i]];
- return (locations.find(([,pattern])=>pattern.test(location))||locations.find(([,pattern])=>pattern.test(description)))?.[0]||'Other Europe';
+ return (locations.find(([,pattern])=>pattern.test(location))||locations.find(([,pattern])=>pattern.test(description)))?.[0]||'Location unverified';
 }
 $('scan-form').onsubmit=async e=>{
  e.preventDefault();const form=e.currentTarget,submit=form.querySelector('button'),status=$('scan-status'),results=$('scan-results');let slug=form.elements.board.value.trim();

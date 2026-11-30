@@ -1,5 +1,4 @@
 'use strict';
-const gmailSession={token:'',expires:0,busy:false,account:''};
 state.packs ||= [];
 enrichDirectory();
 let pack=null;
@@ -18,10 +17,11 @@ function updateApproval(){
  $('approve-part').textContent=isApproved(pack,activeDraft)?'Approved · '+names[activeDraft]:'Approve '+names[activeDraft];
  $('approve-part').disabled=Boolean(pack.sentId)||isApproved(pack,activeDraft);
  const portalOnly=!pack.to&&pack.portal;
+ const autofill=$('recruiter-autofill');
+ if(autofill)autofill.disabled=!isApproved(pack,'cv')||!isApproved(pack,'letter');
  $('pack-to').required=!portalOnly;
  $('open-email').disabled=!complete;
  $('open-email').textContent=portalOnly?'Download CV and letter':'Download email with attachments';
- $('gmail-send').disabled=!complete||!pack.to||!gmailSession.account||gmailSession.busy||!!pack.sentId;
 
 }
 function persistPack(){
@@ -43,12 +43,21 @@ function openPack(item){
  hydrate(item);
  pack=item;for(const [key,value] of Object.entries(item.data))if(form.elements[key])form.elements[key].value=value;
  syncLanguage();
- $('gmail-status').textContent=item.sentId?'Sent via Gmail to '+(item.sentTo||item.to):'';
  $('draft-text').readOnly=Boolean(item.sentId);
  for(const id of ['pack-to','pack-subject','save-pack'])$(id).disabled=Boolean(item.sentId);
  drafts=item.text;$('pack-to').value=item.to;$('pack-subject').value=item.subject;$('draft-output').hidden=false;
  $('route-detail').replaceChildren();
- if(item.portal)$('route-detail').append(link('Open candidate submission page',item.portal));
+ if(item.portal){
+  $('route-detail').append(link('Open candidate submission page',item.portal));
+  if(item.record?.startsWith('recruiter:')){
+   const autofill=button('Copy autofill profile',async()=>{
+    if(pack?.id!==item.id||!isApproved(item,'cv')||!isApproved(item,'letter'))return;
+    await copyAutofillProfile(item.portal);
+   });
+   autofill.id='recruiter-autofill';
+   $('route-detail').append(document.createTextNode(' '),autofill);
+  }
+ }
  if(item.source)$('route-detail').append(document.createTextNode(' '),link('Published contact details',item.source));
  selectDraft('email');listPacks();updateApproval();show('studio');
 }
@@ -80,6 +89,18 @@ $('save-pack').onclick=()=>{
 };
 $('approve-part').onclick=()=>{
  if(!$('pack-to').reportValidity()||!$('pack-subject').reportValidity()||!pack.text[activeDraft].trim())return;
+ if(activeDraft!=='email'){
+  const issue=documentIssue(pack.text[activeDraft],activeDraft);
+  if(issue){notify(issue);return;}
+ }
+ if(activeDraft==='cv'){
+  const cv=cvCitizenship(pack.text.cv,pack.data.market);
+  if(cv!==pack.text.cv){
+   pack.text.cv=cv;selectDraft('cv');persistPack();
+   notify('EU citizenship added. Review the updated CV before approving.');return;
+  }
+  try{cvPdf(pack.text.cv);}catch(e){notify(e.message);return;}
+ }
  if(activeDraft==='email'&&pack.text.email!==signedEmail(pack.text.email)){
   pack.text.email=signedEmail(pack.text.email);selectDraft('email');persistPack();notify('Signature restored. Review the email before approving.');return;
  }
@@ -90,7 +111,8 @@ $('approve-part').onclick=()=>{
 $('open-email').onclick=()=>{
  if(!pack||!docKinds.every(k=>isApproved(pack,k)))return;
  if(!pack.to&&pack.portal){download('Jamie-Morgan-Application.docx','application/vnd.openxmlformats-officedocument.wordprocessingml.document',wordDocument(pack.text.letter+'\n\n'+pack.text.cv));return;}
- download('Jamie-Morgan-Application.eml','message/rfc822',reviewedMessage(pack,true));
+ try{download('Jamie-Morgan-Application.eml','message/rfc822',reviewedMessage(pack,true));}
+ catch(e){notify(e.message);}
 };
 function hydrate(item){
  if(item.sentId)return;
@@ -113,6 +135,11 @@ function hydrate(item){
   item.portal||=r.portal||(d.audience==='company'?r.url:'');
   item.source=r.source||r.url;
  }
+ for(const kind of ['cv','letter']){
+  const cleaned=cleanDocument(item.text[kind],kind);
+  const updated=kind==='cv'?cvCitizenship(cleaned,d.market):cleaned;
+  if(updated!==item.text[kind]){item.text[kind]=updated;if(item.reviews)delete item.reviews[kind];}
+ }
  item.text.email=signedEmail(item.text.email);
  if(item.approved!==snapshot(item))item.approved=null;
 }
@@ -121,3 +148,49 @@ refreshCvWording();
 syncLanguage();
 save();
 listPacks();
+const cvDialog=$('cv-preview-dialog');
+let previewPdfBytes;
+function renderCvPages(pages){
+ const scale=2;
+ const canvases=pages.map((lines,index)=>{
+  const page=node('canvas');
+  page.width=595*scale;page.height=842*scale;
+  page.setAttribute('role','img');
+  page.setAttribute('aria-label','CV page '+(index+1)+' of '+pages.length);
+  const ctx=page.getContext('2d');
+  ctx.scale(scale,scale);
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,595,842);
+  ctx.fillStyle='#bf5224';ctx.fillRect(46,36,503,2);
+  for(const {line,x,y,size,bold,color} of lines){
+   ctx.font=(bold?'bold ':'')+size+'px Helvetica, Arial, sans-serif';
+   ctx.fillStyle='rgb('+color.split(' ').map(n=>Math.round(Number(n)*255)).join(',')+')';
+   ctx.fillText(line,x,842-y);
+  }
+  ctx.fillStyle='#d1d1d1';ctx.fillRect(46,800,503,1);
+  ctx.font='9px Helvetica, Arial, sans-serif';ctx.fillStyle='#4d5761';
+  ctx.fillText((index+1)+' / '+pages.length,512,815);
+  return page;
+ });
+ $('cv-preview-pages').replaceChildren(...canvases);
+}
+function openCvPreview(){
+ if(!pack)return;
+ try{
+  let pages;
+  previewPdfBytes=cvPdf(pack.text.cv,layout=>{pages=layout;});
+  $('cv-preview-count').textContent=pages.length+' of '+cvPageLimit+' pages';
+  try{renderCvPages(pages);}
+  catch{$('cv-preview-pages').replaceChildren(node('p','This browser could not display the preview. Download the PDF to open it.'));}
+  cvDialog.showModal();
+ }catch(e){notify(e.message);}
+}
+$('preview-cv').onclick=openCvPreview;
+$('download-cv-current').onclick=()=>{
+ if(!pack)return;
+ try{download('Jamie-Morgan-CV.pdf','application/pdf',cvPdf(pack.text.cv));}
+ catch(e){notify(e.message);}
+};
+$('download-cv-pdf').onclick=()=>{
+ if(previewPdfBytes)download('Jamie-Morgan-CV.pdf','application/pdf',previewPdfBytes);
+};
+cvDialog.addEventListener('close',()=>{previewPdfBytes=null;$('cv-preview-pages').replaceChildren();});

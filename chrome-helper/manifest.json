@@ -1,0 +1,1 @@
+{"manifest_version":3,"name":"Job Hunt Autofill","version":"1.0.0","description":"Fill reviewed application contact fields in the active tab.","permissions":["activeTab","scripting"],"action":{"default_title":"Job Hunt Autofill","default_popup":"popup.html"}}

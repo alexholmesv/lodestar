@@ -63,3 +63,30 @@ dialog::backdrop { background: #070504c9; }
  .panel, .metrics article { border-radius: 12px; }
 }
 @media print { :root { color-scheme: light; background: white; } }
+
+.recruiter-contacted > td { background: #18251e; }
+.recruiter-contacted > td:first-child { box-shadow: inset 4px 0 #76dc9b; padding-left: 16px; }
+.contacted-badge {
+ display: inline-block;
+ margin-bottom: 7px;
+ border-radius: 8px;
+ padding: 5px 10px;
+ background: #a8efc2;
+ color: #101d15;
+ font-size: .85rem;
+ font-weight: 850;
+}
+@media (max-width: 600px) {
+ tbody tr.recruiter-contacted { border-color: #76dc9b; background: #18251e; }
+ .recruiter-contacted > td:first-child { box-shadow: none; padding-left: 3px; }
+}
+
+#cv-preview-dialog { width: min(780px, calc(100% - 24px)); max-height: 90dvh; }
+#cv-preview-pages { display: grid; gap: 14px; }
+#cv-preview-pages canvas { display: block; width: 100%; height: auto; border-radius: 4px; }
+#cv-actions { border-top: 1px solid var(--line); padding-top: 12px; }
+@media (max-width: 600px) {
+ #cv-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+ #cv-actions button { white-space: normal; }
+ #recruiter-rows td:last-child { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 9px; }
+}
