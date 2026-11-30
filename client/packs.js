@@ -85,7 +85,8 @@ $('draft-text').oninput=e=>{if(pack.sentId)return;if(pack.reviews)delete pack.re
 for(const [id,key] of [['pack-to','to'],['pack-subject','subject']])$(id).oninput=e=>{pack.reviews={};pack[key]=e.target.value;persistPack();};
 $('save-pack').onclick=()=>{
  pack.text[activeDraft]=$('draft-text').value;
- save();$('review-state').textContent='Draft saved locally.';
+ const kept=save();
+ $('review-state').textContent=sessionOnly?'Draft kept for this session.':kept?'Draft saved locally.':'Draft kept in memory. Browser storage is unavailable.';
 };
 $('approve-part').onclick=()=>{
  if(!$('pack-to').reportValidity()||!$('pack-subject').reportValidity()||!pack.text[activeDraft].trim())return;

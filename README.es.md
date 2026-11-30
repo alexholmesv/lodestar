@@ -55,7 +55,7 @@ La demo pública funciona en local, dentro de un perfil del navegador. Permite e
 
 ## Ingeniería y privacidad
 
-Abre **About** en la demo para conocer el proyecto. El espacio de trabajo se guarda en el navegador. Puedes trasladarlo a otro navegador u ordenador exportando y restaurando una copia de seguridad. Guarda las copias en un lugar privado. Las consultas a portales de empleo se conectan con sitios externos cuando las utilizas.
+Abre **About** en la demo para conocer el proyecto. La demo alojada conserva los cambios solo durante la sesión de la página. Al recargarla, se reinicia. Una copia ejecutada en localhost guarda el espacio de trabajo en el navegador. Puedes trasladarlo a otro navegador u ordenador exportando y restaurando una copia de seguridad. Guarda las copias en un lugar privado. Las consultas a portales de empleo se conectan con sitios externos cuando las utilizas.
 
 Antes de publicar, la revisión comprobará la compatibilidad de las copias de seguridad, la coherencia de los datos y la separación entre la demo ficticia y la edición personal. Se documentará qué datos trata cada edición, las solicitudes a servicios externos, los registros del alojamiento y las obligaciones de privacidad aplicables. [Texto del RGPD](https://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=es)
 

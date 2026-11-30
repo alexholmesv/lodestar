@@ -29,7 +29,9 @@ const defaults = () => ({
  jobs:[{id:'demo-job',role:'Technical Delivery Manager',company:'Example Studio',market:'Spain',description:'Lead software releases and coordinate a distributed engineering team.',url:'https://example.com/jobs/delivery',sponsor:'Unknown',evidence:'',sourceCheck:'Matched on employer or authorised recruiter site',officialUrl:'https://example.com/jobs/delivery',sourceNote:'Fictional source match for the demo.',stage:'Saved'}],variants:[{id:'core',name:'Technical PM · Core',body:core}]
 });
 const storageKey = 'job-hunt-portfolio-demo-v1';
-function load(){try{const cached=JSON.parse(localStorage.getItem(storageKey));return cached?.local || cached || defaults();}catch{return defaults();}}
+// Hosted visitors get an in-memory workspace. The local GitHub copy retains the existing storage format.
+const sessionOnly = !['localhost','127.0.0.1','[::1]'].includes(globalThis.location?.hostname||'localhost');
+function load(){if(sessionOnly)return defaults();try{const cached=JSON.parse(localStorage.getItem(storageKey));return cached?.local || cached || defaults();}catch{return defaults();}}
 let state=load(), editing, activeDraft='email', drafts=null, recipient='', subject='', toastTimer;
 function notify(message){$('toast').textContent=message;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').textContent='',4500);}
 function save(){
