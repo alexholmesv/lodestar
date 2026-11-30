@@ -12,13 +12,37 @@ The Kotodama Familiar is the portfolio demo and uses fictional records. A downlo
 
 ## Run locally
 
-From the repository root, start a static server with Python 3.
+The current setup runs in your browser and uses Python to open the app on your computer. You can download the files without a GitHub account or Git.
 
-```sh
-python3 -m http.server 8000 --directory client
-```
+1. Open the [Job Hunt repository](https://github.com/alexholmesv/job-hunt-portfolio), click the green **Code** button, and choose **Download ZIP**.
+2. Open **Downloads** and extract the ZIP. On a Mac, double-click it. On Windows, right-click it and select **Extract All**. Open the extracted folder that contains `README.md` and the `client` folder.
+3. Start the app using the instructions for your computer.
 
-Open [the local demo](http://localhost:8000) in a modern browser.
+### macOS
+
+1. Open **Terminal** from Spotlight. Type `cd`, then one space. Drag the extracted folder from Finder into Terminal and press **Return**. This tells Terminal where the app files are.
+2. Paste the command below and press **Return**.
+
+   ```sh
+   python3 -m http.server 8000 --bind 127.0.0.1 --directory client
+   ```
+
+### Windows
+
+1. Open the extracted folder in File Explorer. Click its address bar, type `cmd`, and press **Enter**. A Command Prompt opens in that folder.
+2. Paste the command below and press **Enter**.
+
+   ```bat
+   py -3 -m http.server 8000 --bind 127.0.0.1 --directory client
+   ```
+
+### Open the app and keep your work
+
+Open [http://localhost:8000](http://localhost:8000) in Chrome. Leave Terminal or Command Prompt open while you use the app.
+
+To stop it, return to that window and press **Ctrl+C**. To use it again, repeat the start command and open the same address in the same browser profile. Your workspace is stored in that browser. Use **Export backup** to keep a copy before clearing browser data or switching computers.
+
+If the command says Python is missing, install [Python 3](https://www.python.org/downloads/), reopen Terminal or Command Prompt, and try again. If the browser shows a list of files or a 404, check that you started from the folder containing `client`.
 
 ## Search for your own role
 

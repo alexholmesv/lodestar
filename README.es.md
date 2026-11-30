@@ -12,13 +12,37 @@ El Familiar de Kotodama sirve como demostración del portafolio y utiliza datos 
 
 ## Ejecutar en local
 
-Desde la raíz del repositorio, inicia un servidor de archivos estáticos con Python 3.
+La aplicación se abre en el navegador. La configuración actual utiliza Python para iniciarla en tu ordenador. Puedes descargar los archivos sin cuenta de GitHub y sin instalar Git.
 
-```sh
-python3 -m http.server 8000 --directory client
-```
+1. Abre el [repositorio de Job Hunt](https://github.com/alexholmesv/job-hunt-portfolio), pulsa el botón verde **Code** y elige **Download ZIP**.
+2. Abre **Descargas** y descomprime el ZIP. En Mac, haz doble clic en el archivo. En Windows, haz clic con el botón derecho y selecciona **Extraer todo**. Abre la carpeta extraída que contiene `README.md` y la carpeta `client`.
+3. Sigue los pasos para tu ordenador.
 
-Abre [la demo local](http://localhost:8000) en un navegador actual. Las instrucciones indican los nombres de los controles tal como aparecen en la interfaz en inglés.
+### macOS
+
+1. Abre **Terminal** desde Spotlight. Escribe `cd` y deja un espacio. Arrastra la carpeta extraída desde Finder a Terminal y pulsa **Intro**. Así indicas dónde están los archivos.
+2. Pega el siguiente comando y pulsa **Intro**.
+
+   ```sh
+   python3 -m http.server 8000 --bind 127.0.0.1 --directory client
+   ```
+
+### Windows
+
+1. Abre la carpeta extraída en el Explorador de archivos. Haz clic en la barra de direcciones, escribe `cmd` y pulsa **Intro**. Se abrirá el Símbolo del sistema en esa carpeta.
+2. Pega el siguiente comando y pulsa **Intro**.
+
+   ```bat
+   py -3 -m http.server 8000 --bind 127.0.0.1 --directory client
+   ```
+
+### Abrir la aplicación y conservar tu trabajo
+
+Abre [http://localhost:8000](http://localhost:8000) en Chrome y deja abierta la ventana de Terminal o del Símbolo del sistema mientras usas la aplicación. La interfaz actual está en inglés.
+
+Para detener la aplicación, vuelve a esa ventana y pulsa **Ctrl+C**. Para abrirla otro día, repite el comando de inicio y abre la misma dirección con el mismo perfil del navegador. Los datos se guardan en ese navegador. Pulsa **Export backup** para exportar una copia antes de borrar los datos del navegador o cambiar de ordenador.
+
+Si el comando indica que falta Python, instala [Python 3](https://www.python.org/downloads/), vuelve a abrir Terminal o el Símbolo del sistema e inténtalo otra vez. Si el navegador muestra una lista de archivos o un error 404, comprueba que has iniciado la aplicación desde la carpeta que contiene `client`.
 
 ## Configurar tu búsqueda
 
