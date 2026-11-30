@@ -30,7 +30,7 @@ const defaults = () => ({
 });
 const storageKey = 'job-hunt-portfolio-demo-v1';
 const demoCacheKey = 'job-hunt-temporary-workspace-v1';
-const demoCacheLifetime = 24 * 60 * 60 * 1000;
+const demoCacheLifetime = 7 * 24 * 60 * 60 * 1000;
 const hostedDemo = !['localhost','127.0.0.1','[::1]'].includes(globalThis.location?.hostname||'localhost');
 let demoExpiresAt;
 function load(){
