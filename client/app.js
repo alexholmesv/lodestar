@@ -28,34 +28,19 @@ const defaults = () => ({
  recruiters:seed.map(([company,market,focus,url,email=''],i)=>({id:'agency-'+i,company,market,focus,url,email,contact:'',stage:'To contact',notes:''})),
  jobs:[{id:'demo-job',role:'Technical Delivery Manager',company:'Example Studio',market:'Spain',description:'Lead software releases and coordinate a distributed engineering team.',url:'https://example.com/jobs/delivery',sponsor:'Unknown',evidence:'',sourceCheck:'Matched on employer or authorised recruiter site',officialUrl:'https://example.com/jobs/delivery',sourceNote:'Fictional source match for the demo.',stage:'Saved'}],variants:[{id:'core',name:'Technical PM · Core',body:core}]
 });
-const storageKey = 'job-hunt-portfolio-demo-v1';
-const demoCacheKey = 'job-hunt-temporary-workspace-v1';
-const demoCacheLifetime = 7 * 24 * 60 * 60 * 1000;
-const hostedDemo = !['localhost','127.0.0.1','[::1]'].includes(globalThis.location?.hostname||'localhost');
-let demoExpiresAt;
-function load(){
- try{
-  if(hostedDemo){
-   const cached=JSON.parse(localStorage.getItem(demoCacheKey));
-   if(cached?.workspace&&Number.isFinite(cached.expiresAt)&&cached.expiresAt>Date.now()){
-    demoExpiresAt=cached.expiresAt;
-    return cached.workspace;
-   }
-   if(cached)localStorage.removeItem(demoCacheKey);
-   return defaults();
-  }
-  const cached=JSON.parse(localStorage.getItem(storageKey));
-  return cached?.local||cached||defaults();
- }catch{return defaults();}
-}
-let state=load(), editing, activeDraft='email', drafts=null, recipient='', subject='', toastTimer;
+let state=readWorkspace()||defaults(), editing, activeDraft='email', drafts=null, recipient='', subject='', toastTimer;
 function notify(message){$('toast').textContent=message;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').textContent='',4500);}
 function save(){
- const kept=cacheWorkspace();
- requestSync();
+ const kept=writeWorkspace(state);
+ renderWorkspaceStatus();
  render();
  return kept;
 }
+function renderWorkspaceStatus(){
+ $('sync-status').textContent=hostedDemo?'Temporary browser cache':'Local browser storage';
+}
+$('demo-notice').hidden=!hostedDemo;
+renderWorkspaceStatus();
 function node(tag, value, cls){const el=document.createElement(tag);if(value!==undefined)el.textContent=value;if(cls)el.className=cls;return el;}
 function button(label,action){const el=node('button',label);el.type='button';el.onclick=action;return el;}
 function link(label,href){const el=node('a',label);try{const url=new URL(href);if(['http:','https:'].includes(url.protocol)){el.href=url.href;el.target='_blank';el.rel='noopener noreferrer';}}catch{}return el;}
