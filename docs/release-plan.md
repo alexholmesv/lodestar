@@ -85,6 +85,8 @@ Use the About view and release notes to link technical claims to the architectur
 - Baseline verification started. Six local smoke tests cover approval, export, search and workspace expiry. The proposed GitHub checks live on `release/baseline-checks`. Real-browser layout, installation, backup migration and CI enforcement still need verification.
 - First Phase 2 refactor: workspace storage is now separate from UI rendering on the stacked `release/workspace-storage` branch (`059ca49`). All six baseline tests passed locally. The maintenance branch later added a seventh check and the dependency inventory. GitHub PR checks are still pending.
 
+- The repository root now opens the app at `client/index.html`, preserving the existing local setup. The personal download and production smoke tests remain separate release checks.
+
 ## Estimate
 
 **12–15 working days** from kickoff, assuming hosting and GitHub permissions are available, the existing feature scope stays fixed, and macOS and Windows Chrome are available for verification. At a 1 December 2026 kickoff, the weekday-only estimate is **16–21 December 2026**. Allow up to **23 December** if two local holidays are observed during that window. Re-estimate after the baseline tests and the first successful Familiar-compatible test build. Active effort will depend on review turnaround and any release-blocking regressions.

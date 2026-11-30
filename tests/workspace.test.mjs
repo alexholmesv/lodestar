@@ -130,3 +130,10 @@ test('sponsorship classification distinguishes offers, denials and conditional w
     assert.equal(classifySponsorship('We are hiring a designer.').sponsor, 'Unknown');
   `);
 });
+
+test('the Familiar root links to the executable app entry', () => {
+  const root = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  assert.match(root, /content="0; url=client\/index\.html"/);
+  assert.match(root, /href="client\/index\.html"/);
+  assert.match(html, /<title>Lodestar\b/);
+});
