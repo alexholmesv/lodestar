@@ -48,3 +48,7 @@ Al guardar, se actualizan los enlaces de búsqueda en LinkedIn y en la web, el f
 - [chrome-helper/](chrome-helper/) contiene la extensión opcional, basada en Manifest V3, y su [guía de instalación y uso en español](chrome-helper/README.es.md).
 
 La demo pública funciona en local, dentro de un perfil del navegador. Permite exportar un borrador de correo y abrir el formulario verificado para enviar la candidatura manualmente. La conexión con Gmail, la sincronización entre dispositivos mediante una base de datos y la búsqueda programada forman parte del despliegue privado.
+
+## Contribuir
+
+Consulta las [normas de ingeniería](docs/engineering.es.md) antes de modificar la aplicación o publicar una versión.

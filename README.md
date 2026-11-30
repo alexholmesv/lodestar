@@ -48,3 +48,7 @@ Saving updates the LinkedIn and web search links, the Greenhouse board scanner, 
 - [chrome-helper/](chrome-helper/) contains the optional Manifest V3 extension and its [installation and usage guide](chrome-helper/README.md).
 
 The public demo runs locally in a browser profile. Live Gmail, cross-device database sync, and scheduled discovery belong to the private deployment. The public edition can export an email draft and open a verified application route for manual submission.
+
+## Contributing
+
+Read the [engineering standards](AGENTS.md) before changing the app or releasing a build.
