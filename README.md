@@ -1,5 +1,7 @@
 # Job Hunt
 
+English · [Español](README.es.md)
+
 A job-search workspace for technical project managers. It brings recruiter outreach, vacancy screening, and application documents into one review workflow.
 
 The public edition is a self-contained portfolio demo. It opens with a fictional candidate, two recruiter records, and a sample vacancy. You can run it locally without API keys or a database.

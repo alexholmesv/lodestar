@@ -1,5 +1,7 @@
 # Job Hunt Autofill for Chrome
 
+English · [Español](README.es.md)
+
 The helper fills selected contact fields in an application form after you review the matches.
 
 ## Install

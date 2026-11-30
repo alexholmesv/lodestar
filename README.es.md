@@ -1,0 +1,50 @@
+# Job Hunt
+
+[English](README.md) · Español
+
+Una herramienta de búsqueda de empleo que reúne el contacto con reclutadores, la revisión de ofertas y la preparación de candidaturas. La búsqueda se puede adaptar a cualquier perfil profesional.
+
+La demo pública incluye una persona candidata ficticia, dos contactos de selección y una oferta de ejemplo. Puedes ejecutarla en local sin claves de API ni base de datos.
+
+## Ejecutar en local
+
+Desde la raíz del repositorio, inicia un servidor de archivos estáticos con Python 3.
+
+```sh
+python3 -m http.server 8000 --directory client
+```
+
+Abre [la demo local](http://localhost:8000) en un navegador actual. Las instrucciones indican los nombres de los controles tal como aparecen en la interfaz en inglés.
+
+## Configurar tu búsqueda
+
+Abre **Opportunities → Job search profile**. Indica el puesto que buscas y, si quieres, añade títulos alternativos, palabras clave y una ubicación para los enlaces de búsqueda. La gestión de proyectos tecnológicos es el ejemplo inicial.
+
+Al guardar, se actualizan los enlaces de búsqueda en LinkedIn y en la web, el filtro de portales de Greenhouse y las notas de coincidencia de las ofertas guardadas. El filtro acepta cualquiera de los títulos y, si indicas palabras clave, exige que al menos una aparezca en el título o la descripción. La ubicación se utiliza en los enlaces de búsqueda. Las preferencias se guardan en el navegador y se incluyen en las copias de seguridad.
+
+## Probar una candidatura
+
+1. En **Applications**, despliega la oferta de ejemplo. Revisa su procedencia y las notas sobre autorización de trabajo. Después, aprueba la oferta.
+2. Selecciona **Review CV and cover letter**. Edita los documentos, abre la vista previa del CV en PDF y aprueba cada uno. Si modificas un documento ya aprobado, deberás aprobarlo de nuevo.
+3. Vuelve a **Applications** y selecciona **Apply**. Puedes descargar el CV en PDF o Word, descargar la carta de presentación o copiar el perfil para autocompletar formularios. El enlace de la empresa de ejemplo apunta a `example.com`.
+4. En **Recruiters**, abre un borrador y revisa el correo, la carta de presentación y el CV. Aprueba los tres para exportar un borrador `.eml` con los archivos adjuntos. Cambia el estado a **Contacted** (contactado) o **Replied** (ha respondido) para ver cómo se marca el contacto.
+
+## Funciones de la demo
+
+| Área | Funcionamiento |
+| --- | --- |
+| Seguimiento de reclutadores | Busca y filtra contactos por mercado, registra el estado de cada conversación e identifica de un vistazo a quién has contactado. |
+| Revisión de ofertas | Registra una fuente oficial y las pruebas de que la empresa patrocina visados. La aplicación indica si la oferta coincide con tu búsqueda y señala los datos que faltan o el lenguaje sospechoso. Estas comprobaciones no permiten saber si la empresa sigue contratando. |
+| Preparación de candidaturas | Edita y aprueba cada versión de los documentos. Los cambios en el destinatario, el asunto o el contenido afectan a la aprobación. |
+| Exportación del CV | Previsualiza y exporta un PDF de hasta dos páginas con texto seleccionable. La vista previa y el PDF usan la misma paginación y muestran la formación y las competencias en dos columnas cuando hay espacio. El CV ficticio indica la autorización de trabajo según el mercado. |
+| Extensión de Chrome | Revisa los campos de contacto vacíos que la extensión reconoce y elige cuáles rellenar en el sitio de la candidatura. |
+| Almacenamiento | Guarda los cambios en el navegador y exporta o restaura una copia de seguridad en JSON. |
+
+## Estructura del proyecto
+
+- [client/](client/) contiene la interfaz adaptable y la lógica de la aplicación en HTML, CSS y JavaScript.
+- [client/cv-pdf.js](client/cv-pdf.js) pagina y genera el CV en PDF.
+- [client/mail-format.js](client/mail-format.js) comprueba los documentos y genera los archivos de Word y los borradores de correo.
+- [chrome-helper/](chrome-helper/) contiene la extensión opcional, basada en Manifest V3, y su [guía de instalación y uso en español](chrome-helper/README.es.md).
+
+La demo pública funciona en local, dentro de un perfil del navegador. Permite exportar un borrador de correo y abrir el formulario verificado para enviar la candidatura manualmente. La conexión con Gmail, la sincronización entre dispositivos mediante una base de datos y la búsqueda programada forman parte del despliegue privado.
