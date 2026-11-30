@@ -12,8 +12,41 @@ Job Hunt is a static browser app. The hosted demo uses fictional records and an 
 | Documents | [cv-pdf.js](../client/cv-pdf.js), [mail-format.js](../client/mail-format.js) | Shared CV pagination for preview and export, document checks and attachment creation. |
 | Autofill | [chrome-helper](../chrome-helper/) | Optional extension. The user selects fields to fill on the intended site. |
 
-## Data and deployment
+## From job search to application
 
-The demo and local copy use different storage keys. Workspace backup and restore support manual transfer. Search links and the optional board lookup contact external providers. The app expects the hosted demo to run as a Kotodama Familiar, which serves the static files. Platform internals and deployment-engine documentation live in the Kotodama repository.
+```mermaid
+flowchart LR
+  Search["Search profile"] --> Listing["Saved listing"]
+  Listing --> Review["Source, work authorisation and listing review"]
+  Listing --> Draft["CV and cover letter drafts"]
+  Review --> Queue["Approved application"]
+  Draft --> Queue
+  Queue --> Export["PDF and Word exports"]
+  Queue --> Form["Employer form, submitted by the user"]
+```
+
+A search profile combines a target title, aliases and optional keywords. It drives outbound search links and filters public Greenhouse results when the hosting policy permits that request. A listing can also be added by hand. Fit, source evidence and work authorisation are evaluated separately. For example, a title can match even when the source still needs verification.
+
+The application queue checks that the current listing matches the fields the user approved, that screening permits proceeding, and that the related draft pack has approved documents. The employer form opens in a separate tab. Users review and submit their own applications, then mark the application as submitted in Job Hunt.
+
+Recruiter outreach uses a separate route. Email export requires approval of the email, CV and cover letter. It produces an email draft with attachments for the user to open in their mail client.
+
+## How approval and export stay aligned
+
+Listing approval stores a snapshot of the reviewed listing fields. Each document approval is compared with the current document text, subject and recipient or portal. If those values change, approval is no longer valid. The application panel checks readiness again before opening the employer form or exporting approved documents.
+
+The CV renderer builds the page layout once per render. The on-screen preview draws that layout on canvases and the exporter writes selectable text in a PDF. Both paths use the same pagination rules, including the two-page limit. The document check catches cases such as duplicate headings and unresolved placeholders. The export path uses the same PDF generator when attaching the CV to an email draft.
+
+## How the workspace is stored
+
+The workspace groups recruiter records, listings, CV variants and draft packs with their approvals. A pack links back to a recruiter or listing by ID. The storage module reads and writes a JSON snapshot for the current browser origin. A local copy can restore the earlier storage format.
+
+The hosted demo attaches a fixed expiry to its cache. The browser can restore it within seven days, and the next visit after expiry discards the old snapshot. The local copy uses a separate key and keeps data between sessions. A JSON backup supports manual transfer between computers. Automatic synchronisation and conflict resolution are outside the current public app.
+
+The optional extension receives contact details only when the user copies and pastes the autofill profile. The profile includes the intended site origin. The extension checks that origin against the active tab and fills only the supported fields the user selects.
+
+## Deployment and verification
+
+The app expects the hosted demo to run as a Kotodama Familiar, which serves the static files. Platform internals and deployment-engine documentation live in the Kotodama repository.
 
 Review changes on `staging` and promote an approved revision to `main`. See the [release plan](release-plan.md) for what has been verified and what remains. Run `node --test` for the [workspace regression tests](../tests/). Those tests use a simulated DOM. Browser layout and installation are release checks.
