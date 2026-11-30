@@ -127,28 +127,8 @@ $('export').onclick=()=>{const keys=schemas.recruiters.map(([key])=>key);downloa
 $('restore').onchange=async e=>{
  const file=e.target.files[0];if(!file)return;
  try{const data=JSON.parse(await file.text());const valid=Object.keys(schemas).every(kind=>Array.isArray(data[kind])&&new Set(data[kind].map(r=>r?.id)).size===data[kind].length&&data[kind].every(r=>typeof r?.id==='string'&&schemas[kind].every(([key,,type,required])=>(['sourceCheck','officialUrl','sourceNote'].includes(key)&&r[key]===undefined)||typeof r[key]==='string'&&(!required||r[key].trim())&&(!Array.isArray(type)||type.includes(r[key])))));
- if(!valid||!data.variants.length)throw Error();if(window.confirm('Replace current workspace records with this backup?')){state=data;enrichDirectory();state.packs||=[];resetPack();save();listPacks();notify('Backup restored.');}}catch{notify('This file is not a valid workspace backup.');}finally{e.target.value='';}
+ if(!valid||!data.variants.length)throw Error();if(window.confirm('Replace current workspace records with this backup?')){state=data;enrichDirectory();state.packs||=[];resetPack();save();listPacks();renderSearchProfile();notify('Backup restored.');}}catch{notify('This file is not a valid workspace backup.');}finally{e.target.value='';}
 };
-const roleSearch='("technical project manager" OR "IT project manager" OR "technical programme manager" OR "technical program manager" OR "technical delivery manager")';
-function ukRecruiters(){
- $('market').value='United Kingdom';
- $('query').value='';
- recruiters();
- show('recruiters');
-}
-$('uk-desk').onclick=ukRecruiters;
-const discovery=[
- ['Barcelona · first choice','Barcelona'],
- ['Madrid','Madrid Spain'],['Valencia','Valencia Spain'],['Málaga','(Málaga OR Malaga) Spain'],
- ['Netherlands · Japanese companies & clients','Netherlands ("Japanese company" OR "Japanese clients" OR "Japanese speaking" OR "Japan HQ")'],
- ['Western Europe','(France OR Germany OR Belgium OR Luxembourg OR Austria OR Switzerland OR Ireland OR Portugal)'],
- ['Chile · Santiago & nationwide','Chile (Santiago OR remoto)'],
- ['Japan · sponsorship','Japan ("visa sponsorship" OR "visa support" OR "ビザサポート")']
-];
-for(const [label,query] of discovery){
- $('search-links').append(link(label,'https://www.google.com/search?q='+encodeURIComponent(roleSearch+' '+query+' jobs')));
-}
-$('search-links').append(button('Find UK recruiters',ukRecruiters));
 function classify(description){
  const sentences=description.split(/(?<=[.!?。])\s+|\n+/).map(s=>s.trim());
  const relevant=sentences.filter(s=>/visa|sponsor|ビザ|在留資格/i.test(s));
@@ -182,9 +162,11 @@ $('scan-form').onsubmit=async e=>{
   const response=await fetch('https://boards-api.greenhouse.io/v1/boards/'+encodeURIComponent(slug)+'/jobs?content=true',{signal:AbortSignal.timeout(15000)});
   if(!response.ok)throw Error('HTTP '+response.status);
   const data=await response.json();
-  const hits=data.jobs.filter(j=>/(?:project|program(?:me)?|delivery|implementation) (?:manager|lead)|(?:manager|lead)[, –-]+(?:technical )?(?:project|program(?:me)?|delivery|implementation)/i.test(j.title));
-  for(const j of hits){
-   const description=plain(j.content),location=j.location?.name||'',market=guessMarket(location,description),company=j.company_name||slug;
+  const profile=getSearchProfile();
+  const hits=data.jobs.map(job=>({job,description:plain(job.content)}))
+   .filter(({job,description})=>matchSearchProfile(job.title,description,profile).matches);
+  for(const {job:j,description} of hits){
+   const location=j.location?.name||'',market=guessMarket(location,description),company=j.company_name||slug;
    const record={role:j.title,company,market,url:j.absolute_url,description,stage:'Saved',...classify(description)};
    const row=node('div',undefined,'record'),info=node('div');
    info.append(link(j.title,j.absolute_url),node('p',[location,record.sponsor].filter(Boolean).join(' · '),'muted'));

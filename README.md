@@ -14,6 +14,12 @@ python3 -m http.server 8000 --directory client
 
 Open [the local demo](http://localhost:8000) in a modern browser.
 
+## Search for your own role
+
+Open **Opportunities → Job search profile**. Enter a target role, optional alternate job titles and keywords, and a location for search links. The demo starts with technical project management as an example.
+
+Saving updates the LinkedIn and web search links, the Greenhouse board scanner, and the match notes on saved vacancies. The scanner accepts any saved title and, when keywords are supplied, requires at least one keyword in the title or description. Location is used by the search links. Search preferences are saved in your browser and included in workspace backups.
+
 ## Try an application
 
 1. Open **Applications** and expand the sample listing. Review its source and work-authorisation notes, then approve the listing.
