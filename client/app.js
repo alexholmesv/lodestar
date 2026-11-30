@@ -63,7 +63,7 @@ function options(select,values){for(const value of values)select.add(new Option(
 function uid(){return globalThis.crypto?.randomUUID?.() ?? String(Date.now())+'-'+Math.random();}
 const pages={
  recruiters:['Recruiter pipeline','Build relationships with technology recruiters across your target markets.'],
- jobs:['Opportunity tracker','Find technical PM roles and keep the evidence for visa sponsorship.'],
+ jobs:['Opportunity tracker','Search for your target role and track where you plan to apply.'],
  applications:['Applications','Review listings and documents before opening each application.'],
  studio:['Application studio','Turn a job description or recruiter brief into editable application materials.'],
  profile:['CV library','Keep role-specific CV variants ready for your next application.'],
