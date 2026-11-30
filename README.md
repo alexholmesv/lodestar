@@ -55,7 +55,7 @@ The public demo runs locally in a browser profile. Live Gmail, cross-device data
 
 ## Engineering and privacy
 
-Open **About** in the demo for the project story. The hosted demo keeps workspace changes only for the current page session. Refreshing resets it. A copy run on localhost stores its workspace in the browser. Backup and restore support manual transfer to another browser or computer. Keep exported backups private. Board lookups contact external job sites when used.
+Open **About** in the demo for the project story. The hosted demo caches workspace changes in the same browser for up to 24 hours. Refreshing during that period restores the workspace. On the first visit after expiry, the app discards the expired cache and starts fresh. A copy run on localhost stores its workspace in the browser. Backup and restore support manual transfer to another browser or computer. Keep exported backups private. Board lookups contact external job sites when used.
 
 The release review will verify backup compatibility, data consistency, and the separation between the fictional demo and personal installs. It will document what data each edition handles, external requests and hosting logs, and applicable privacy obligations before publication. [GDPR text](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
 

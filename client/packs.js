@@ -86,7 +86,7 @@ for(const [id,key] of [['pack-to','to'],['pack-subject','subject']])$(id).oninpu
 $('save-pack').onclick=()=>{
  pack.text[activeDraft]=$('draft-text').value;
  const kept=save();
- $('review-state').textContent=sessionOnly?'Draft kept for this session.':kept?'Draft saved locally.':'Draft kept in memory. Browser storage is unavailable.';
+ $('review-state').textContent=kept?(hostedDemo?'Draft saved temporarily in this browser.':'Draft saved locally.'):'Draft kept on this page only.';
 };
 $('approve-part').onclick=()=>{
  if(!$('pack-to').reportValidity()||!$('pack-subject').reportValidity()||!pack.text[activeDraft].trim())return;
