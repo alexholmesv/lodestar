@@ -15,6 +15,11 @@ Estas normas se aplican a todo el Familiar, incluida la aplicación, la extensi�
 - Añade comentarios junto a la lógica que requiera contexto, las condiciones que siempre deben cumplirse, los requisitos de compatibilidad y los límites de seguridad. Explica el motivo. Usa nombres y estructuras claros para las operaciones rutinarias.
 - Mantén actualizadas en español e inglés las instrucciones de instalación, uso, pruebas y publicación. Registra las decisiones que afecten a la arquitectura, incluidos los requisitos y límites del alojamiento como Familiar.
 
+## Revisar el tamaño y las dependencias
+
+- Mantén los archivos propios de JavaScript, HTML, CSS y JSON de la aplicación, la extensión y las pruebas en un máximo de 600 líneas. Divide por responsabilidades antes de llegar al límite. Mantén legibles el marcado y el flujo de control en cada línea.
+- Actualiza el [inventario de dependencias](dependencies.es.md) al añadir o cambiar un entorno de ejecución, paquete, integración o acción de CI. Revisa el soporte y las alternativas para los próximos 12 meses.
+
 ## Probar y revisar antes de publicar
 
 - Prueba el comportamiento modificado y añade pruebas de regresión para los errores que corrijas. Cubre el flujo habitual y los casos límite pertinentes. Usa datos ficticios y simula los servicios externos en las pruebas automatizadas.

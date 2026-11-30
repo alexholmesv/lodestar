@@ -15,6 +15,11 @@ These rules apply to the entire Familiar, including its app, Chrome helper, buil
 - Comment non-obvious logic, invariants, compatibility requirements, and security boundaries next to the relevant code. Explain why the rule exists. Let clear names and structure explain routine statements.
 - Keep setup, usage, testing, and release instructions current in English and Spanish. Record decisions that affect the architecture, including the Familiar hosting contract and limits.
 
+## Review size and dependencies
+
+- Keep authored JavaScript, HTML, CSS, and JSON in the app, helper, and tests at or below 600 lines per file. Split by responsibility before reaching the limit. Keep markup and control flow readable on individual lines.
+- Update the [dependency inventory](docs/dependencies.md) when adding or changing a runtime, package, integration, or CI action. Review its support window and fallback against the next 12 months.
+
 ## Test and review before release
 
 - Test changed behavior and add regression tests for bug fixes. Cover the normal workflow and relevant edge cases. Use fictional fixtures and mock external services in automated checks.

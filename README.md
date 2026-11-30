@@ -85,8 +85,10 @@ The release review will verify backup compatibility, data consistency, and the s
 
 ## Checks
 
-With Node.js 22 installed, run `node --test` from the repository root. The tests cover the application approval flow, PDF and email export, search matching, and workspace expiry. GitHub Actions also checks JavaScript syntax. These checks use a simulated DOM. Browser layout and installation are verified separately.
+With Node.js 24 installed, run `node --test` from the repository root. The tests cover the application approval flow, PDF and email export, search matching, and workspace expiry. GitHub Actions also checks JavaScript syntax. These checks use a simulated DOM. Browser layout and installation are verified separately.
 
 ## Contributing
 
 Read the [engineering standards](AGENTS.md) before changing the app or releasing a build.
+
+See the [dependency inventory](docs/dependencies.md) for runtimes, integrations and support windows.

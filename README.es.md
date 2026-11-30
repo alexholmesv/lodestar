@@ -85,8 +85,10 @@ Antes de publicar, la revisión comprobará la compatibilidad de las copias de s
 
 ## Comprobaciones
 
-Con Node.js 22 instalado, ejecuta `node --test` desde la carpeta principal del repositorio. Las pruebas cubren la aprobación de candidaturas, la exportación de PDF y correo, las coincidencias de búsqueda y la caducidad de los datos de la demo. GitHub Actions también comprueba la sintaxis de JavaScript. Estas pruebas simulan el DOM. El diseño en pantalla y la instalación se verifican por separado.
+Con Node.js 24 instalado, ejecuta `node --test` desde la carpeta principal del repositorio. Las pruebas cubren la aprobación de candidaturas, la exportación de PDF y correo, las coincidencias de búsqueda y la caducidad de los datos de la demo. GitHub Actions también comprueba la sintaxis de JavaScript. Estas pruebas simulan el DOM. El diseño en pantalla y la instalación se verifican por separado.
 
 ## Contribuir
 
 Consulta las [normas de ingeniería](docs/engineering.es.md) antes de modificar la aplicación o publicar una versión.
+
+Consulta el [inventario de dependencias](docs/dependencies.es.md) para conocer los entornos, las integraciones y sus plazos de soporte.
