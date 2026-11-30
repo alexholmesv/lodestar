@@ -48,7 +48,8 @@ const pages={
  jobs:['Opportunity tracker','Find technical PM roles and keep the evidence for visa sponsorship.'],
  applications:['Applications','Review listings and documents before opening each application.'],
  studio:['Application studio','Turn a job description or recruiter brief into editable application materials.'],
- profile:['CV library','Keep role-specific CV variants ready for your next application.']
+ profile:['CV library','Keep role-specific CV variants ready for your next application.'],
+ about:['About the project','How the app is built and where your workspace data lives.']
 };
 function show(tab){for(const key of Object.keys(pages))$(key).hidden=key!==tab;document.querySelectorAll('nav button').forEach(el=>{if(el.dataset.tab===tab)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');});[$('page-title').textContent,$('subtitle').textContent]=pages[tab];if(tab==='applications')renderApplications();}
 document.querySelectorAll('nav button').forEach(el=>el.onclick=()=>show(el.dataset.tab));

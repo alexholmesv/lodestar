@@ -53,6 +53,12 @@ Saving updates the LinkedIn and web search links, the Greenhouse board scanner, 
 
 The public demo runs locally in a browser profile. Live Gmail, cross-device database sync, and scheduled discovery belong to the private deployment. The public edition can export an email draft and open a verified application route for manual submission.
 
+## Engineering and privacy
+
+Open **About** in the demo for the project story. The workspace is stored in the browser. Backup and restore support manual transfer to another browser or computer. Keep exported backups private. Board lookups contact external job sites when used.
+
+The release review will verify backup compatibility, data consistency, and the separation between the fictional demo and personal installs. It will document what data each edition handles, external requests and hosting logs, and applicable privacy obligations before publication. [GDPR text](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
+
 ## Contributing
 
 Read the [engineering standards](AGENTS.md) before changing the app or releasing a build.
