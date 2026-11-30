@@ -1,4 +1,4 @@
-# Job Hunt
+# Lodestar
 
 English · [Español](README.es.md)
 
@@ -18,7 +18,7 @@ The Kotodama Familiar is the portfolio demo and uses fictional records. A downlo
 
 The current setup runs in your browser and uses Python to open the app on your computer. You can download the files without a GitHub account or Git.
 
-1. Open the [Job Hunt repository](https://github.com/alexholmesv/job-hunt-portfolio), click the green **Code** button, and choose **Download ZIP**.
+1. Open the [Lodestar repository](https://github.com/alexholmesv/job-hunt-portfolio), click the green **Code** button, and choose **Download ZIP**.
 2. Open **Downloads** and extract the ZIP. On a Mac, double-click it. On Windows, right-click it and select **Extract All**. Open the extracted folder that contains `README.md` and the `client` folder.
 3. Start the app using the instructions for your computer.
 

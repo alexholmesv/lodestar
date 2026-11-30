@@ -1,4 +1,4 @@
-# Job Hunt
+# Lodestar
 
 [English](README.md) · Español
 
@@ -18,7 +18,7 @@ El Familiar de Kotodama sirve como demostración del portafolio y utiliza datos 
 
 La aplicación se abre en el navegador. La configuración actual utiliza Python para iniciarla en tu ordenador. Puedes descargar los archivos sin cuenta de GitHub y sin instalar Git.
 
-1. Abre el [repositorio de Job Hunt](https://github.com/alexholmesv/job-hunt-portfolio), pulsa el botón verde **Code** y elige **Download ZIP**.
+1. Abre el [repositorio de Lodestar](https://github.com/alexholmesv/job-hunt-portfolio), pulsa el botón verde **Code** y elige **Download ZIP**.
 2. Abre **Descargas** y descomprime el ZIP. En Mac, haz doble clic en el archivo. En Windows, haz clic con el botón derecho y selecciona **Extraer todo**. Abre la carpeta extraída que contiene `README.md` y la carpeta `client`.
 3. Sigue los pasos para tu ordenador.
 

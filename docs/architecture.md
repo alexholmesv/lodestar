@@ -1,8 +1,8 @@
-# Job Hunt architecture
+# Lodestar architecture
 
 [Español](architecture.es.md)
 
-Job Hunt is a static browser app. The hosted demo uses fictional records and an expiring local cache. The current local setup uses persistent browser storage. The standalone personal download is a release milestone.
+Lodestar is a static browser app. The hosted demo uses fictional records and an expiring local cache. The current local setup uses persistent browser storage. The standalone personal download is a release milestone.
 
 | Area | Where to start | Responsibility |
 | --- | --- | --- |
@@ -27,7 +27,7 @@ flowchart LR
 
 A search profile combines a target title, aliases and optional keywords. It drives outbound search links and filters public Greenhouse results when the hosting policy permits that request. A listing can also be added by hand. Fit, source evidence and work authorisation are evaluated separately. For example, a title can match even when the source still needs verification.
 
-The application queue checks that the current listing matches the fields the user approved, that screening permits proceeding, and that the related draft pack has approved documents. The employer form opens in a separate tab. Users review and submit their own applications, then mark the application as submitted in Job Hunt.
+The application queue checks that the current listing matches the fields the user approved, that screening permits proceeding, and that the related draft pack has approved documents. The employer form opens in a separate tab. Users review and submit their own applications, then mark the application as submitted in Lodestar.
 
 Recruiter outreach uses a separate route. Email export requires approval of the email, CV and cover letter. It produces an email draft with attachments for the user to open in their mail client.
 

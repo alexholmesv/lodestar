@@ -1,8 +1,8 @@
-# Arquitectura de Job Hunt
+# Arquitectura de Lodestar
 
 [English](architecture.md)
 
-Job Hunt es una aplicación estática que se ejecuta en el navegador. La demo utiliza registros ficticios y una copia local que caduca. La configuración local actual guarda los datos en el navegador entre sesiones. La edición personal descargable es un objetivo de la publicación.
+Lodestar es una aplicación estática que se ejecuta en el navegador. La demo utiliza registros ficticios y una copia local que caduca. La configuración local actual guarda los datos en el navegador entre sesiones. La edición personal descargable es un objetivo de la publicación.
 
 | Área | Punto de entrada | Responsabilidad |
 | --- | --- | --- |
@@ -27,9 +27,9 @@ flowchart LR
 
 El perfil combina un puesto objetivo, títulos alternativos y palabras clave opcionales. Alimenta los enlaces de búsqueda y filtra las ofertas públicas de Greenhouse cuando la política del alojamiento permite consultarlas. También se pueden introducir ofertas a mano. La coincidencia con el perfil, la procedencia y la autorización de trabajo se evalúan por separado. Por ejemplo, el título puede encajar aunque todavía falte comprobar la fuente.
 
-La cola de candidaturas comprueba que la oferta coincide con los datos aprobados, que el resultado de la revisión permite continuar y que los documentos asociados están aprobados. El formulario de la empresa se abre en otra pestaña. Cada persona revisa y envía su candidatura y después la marca como enviada en Job Hunt.
+La cola de candidaturas comprueba que la oferta coincide con los datos aprobados, que el resultado de la revisión permite continuar y que los documentos asociados están aprobados. El formulario de la empresa se abre en otra pestaña. Cada persona revisa y envía su candidatura y después la marca como enviada en Lodestar.
 
-El contacto con reclutadores sigue otro flujo. Para exportar un borrador de correo hay que aprobar el mensaje, el CV y la carta. Job Hunt genera el borrador con los archivos adjuntos para abrirlo en un cliente de correo.
+El contacto con reclutadores sigue otro flujo. Para exportar un borrador de correo hay que aprobar el mensaje, el CV y la carta. Lodestar genera el borrador con los archivos adjuntos para abrirlo en un cliente de correo.
 
 ## Cómo se mantiene la coherencia entre aprobación y exportación
 

@@ -1,4 +1,4 @@
-# Job Hunt public release plan
+# Lodestar public release plan
 
 [Español](release-plan.es.md)
 
@@ -40,7 +40,7 @@ Use one repository, `alexholmesv/job-hunt-portfolio`, with `staging` for integra
 
 ## Kotodama Familiar deployment
 
-The portfolio demo will ship as a **Kotodama Familiar**. It is already a static app with browser-local storage. Kotodama's `FAMILIARS.md` (§§0, 1.4, 2.1) and the Familiar README describe an independent Git repository served on its own host. Kotodama keeps a hosting registry entry. Job Hunt has no tenant database or Vessel modules. Familiar Git sync follows the remote default branch at boot or on a manual sync, so keep `main` as the stable default and keep development on `staging`.
+The portfolio demo will ship as a **Kotodama Familiar**. It is already a static app with browser-local storage. Kotodama's `FAMILIARS.md` (§§0, 1.4, 2.1) and the Familiar README describe an independent Git repository served on its own host. Kotodama keeps a hosting registry entry. Lodestar has no tenant database or Vessel modules. Familiar Git sync follows the remote default branch at boot or on a manual sync, so keep `main` as the stable default and keep development on `staging`.
 
 1. **Branch and CI.** Base `staging` on the current `main`. Land development PRs on `staging` and require green CI. Build and test locally and in CI, including a smoke test served with the Familiar headers. Use a local build for visual review.
 2. **Package for Familiar hosting.** Prepare a reproducible static layout that serves the app at the root `index.html`. Verify the manifest, icons, worker scope and app asset paths. Review which paths Kotodama will serve and keep private inputs outside the published tree.
@@ -49,7 +49,7 @@ The portfolio demo will ship as a **Kotodama Familiar**. It is already a static 
 
 **Listing integrations:** Track site-specific compatibility separately. Familiar CSP uses `connect-src 'self'`, so the existing direct browser fetch to Greenhouse is expected to fail under its current policy. Keep outbound job-site links and manual intake usable, and show a clear message wherever live scanning is unavailable. Test this in the release build. Resolve individual integrations separately under the Familiar isolation policy.
 
-**Working name:** Lodestar. It fits the navigation imagery of vessels and the discovery theme of the Scrying Pool. Use a descriptive subtitle for audiences outside Kotodama, and confirm the name before changing the UI, repository name or URL.
+**Public name:** Lodestar. The app uses this name while the existing repository URL stays valid.
 
 ## Release checks
 

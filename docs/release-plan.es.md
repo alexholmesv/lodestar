@@ -1,4 +1,4 @@
-# Plan de publicación de Job Hunt
+# Plan de publicación de Lodestar
 
 [English · detalle de fases y calendario](release-plan.md)
 

@@ -13,7 +13,7 @@ The helper fills selected contact fields in an application form after you review
 
 ## Fill an application form
 
-1. In Job Hunt, open a ready application and choose **Copy autofill profile**.
+1. In Lodestar, open a ready application and choose **Copy autofill profile**.
 2. Open the intended HTTPS form. The profile is tied to that site’s exact origin.
 3. Open **Job Hunt Autofill** in the form tab, paste the profile, and choose **Find matching fields**.
 4. Review the proposed fields, select the ones you want, and choose **Fill selected fields**.
