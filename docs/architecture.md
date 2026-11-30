@@ -7,7 +7,7 @@ Lodestar is a static browser app. The hosted demo uses fictional records and an 
 | Area | Where to start | Responsibility |
 | --- | --- | --- |
 | Workspace | [app.js](../client/app.js), [workspace-storage.js](../client/workspace-storage.js) | Navigation and records, with storage reads and writes in a separate module. The demo cache has a fixed seven-day expiry. |
-| Search and screening | [search-profile.js](../client/search-profile.js), [screening.js](../client/screening.js) | Search criteria, listing fit, source and work-authorisation checks. The Greenhouse request currently lives in the app entry point. |
+| Search and screening | [search-profile.js](../client/search-profile.js), [screening.js](../client/screening.js) | Search criteria, listing fit, source and work-authorisation checks. [greenhouse-board.js](../client/greenhouse-board.js) handles the optional Greenhouse lookup. |
 | Approvals | [packs.js](../client/packs.js), [applications.js](../client/applications.js) | Draft review and application gating. Approvals are tied to the reviewed content and route. |
 | Documents | [cv-pdf.js](../client/cv-pdf.js), [mail-format.js](../client/mail-format.js) | Shared CV pagination for preview and export, document checks and attachment creation. |
 | Autofill | [chrome-helper](../chrome-helper/) | Optional extension. The user selects fields to fill on the intended site. |
