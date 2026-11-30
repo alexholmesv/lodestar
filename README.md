@@ -83,6 +83,10 @@ Open **About** in the demo for the project story. The hosted demo caches workspa
 
 The release review will verify backup compatibility, data consistency, and the separation between the fictional demo and personal installs. It will document what data each edition handles, external requests and hosting logs, and applicable privacy obligations before publication. [GDPR text](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
 
+## Checks
+
+With Node.js 22 installed, run `node --test` from the repository root. The tests cover the application approval flow, PDF and email export, search matching, and workspace expiry. GitHub Actions also checks JavaScript syntax. These checks use a simulated DOM. Browser layout and installation are verified separately.
+
 ## Contributing
 
 Read the [engineering standards](AGENTS.md) before changing the app or releasing a build.

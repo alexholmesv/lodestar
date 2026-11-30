@@ -83,6 +83,10 @@ Abre **About** en la demo para conocer el proyecto. La demo alojada conserva los
 
 Antes de publicar, la revisión comprobará la compatibilidad de las copias de seguridad, la coherencia de los datos y la separación entre la demo ficticia y la edición personal. Se documentará qué datos trata cada edición, las solicitudes a servicios externos, los registros del alojamiento y las obligaciones de privacidad aplicables. [Texto del RGPD](https://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=es)
 
+## Comprobaciones
+
+Con Node.js 22 instalado, ejecuta `node --test` desde la carpeta principal del repositorio. Las pruebas cubren la aprobación de candidaturas, la exportación de PDF y correo, las coincidencias de búsqueda y la caducidad de los datos de la demo. GitHub Actions también comprueba la sintaxis de JavaScript. Estas pruebas simulan el DOM. El diseño en pantalla y la instalación se verifican por separado.
+
 ## Contribuir
 
 Consulta las [normas de ingeniería](docs/engineering.es.md) antes de modificar la aplicación o publicar una versión.
