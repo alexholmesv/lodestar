@@ -6,6 +6,10 @@ A job-search workspace for technical project managers. It brings recruiter outre
 
 The public edition is a self-contained portfolio demo. It opens with a fictional candidate, two recruiter records, and a sample vacancy. You can run it locally without API keys or a database.
 
+## Review the project
+
+[Architecture](docs/architecture.md) · [Automated tests](tests/) · [Dependencies and support](docs/dependencies.md) · [Release plan and status](docs/release-plan.md)
+
 ## Demo and personal use
 
 The Kotodama Familiar is the portfolio demo and uses fictional records. A downloadable personal edition is planned for GitHub Releases. It will run independently of Kotodama, with its own local workspace. For now, the repository can be run locally using the steps below.
