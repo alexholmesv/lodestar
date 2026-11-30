@@ -6,6 +6,10 @@ Una herramienta de búsqueda de empleo que reúne el contacto con reclutadores, 
 
 La demo pública incluye una persona candidata ficticia, dos contactos de selección y una oferta de ejemplo. Puedes ejecutarla en local sin claves de API ni base de datos.
 
+## Demo y uso personal
+
+El Familiar de Kotodama sirve como demostración del portafolio y utiliza datos ficticios. La edición descargable para uso personal se publicará en GitHub Releases. Funcionará de forma independiente de Kotodama, con su propio espacio de trabajo local. Por ahora, puedes ejecutar el repositorio en local siguiendo los pasos que se indican a continuación.
+
 ## Ejecutar en local
 
 Desde la raíz del repositorio, inicia un servidor de archivos estáticos con Python 3.
