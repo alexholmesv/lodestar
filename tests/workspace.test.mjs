@@ -121,3 +121,12 @@ test('local workspace persists beyond the demo window', () => {
     "assert.equal(getSearchProfile().role,'Designer');"
   );
 });
+
+test('sponsorship classification distinguishes offers, denials and conditional wording', () => {
+  openWorkspace()(`
+    assert.equal(classifySponsorship('We offer visa sponsorship.').sponsor, 'Explicitly offered');
+    assert.equal(classifySponsorship('Visa sponsorship is not available.').sponsor, 'Explicitly unavailable');
+    assert.equal(classifySponsorship('Visa sponsorship may be considered.').sponsor, 'Conditional / verify');
+    assert.equal(classifySponsorship('We are hiring a designer.').sponsor, 'Unknown');
+  `);
+});
