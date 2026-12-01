@@ -2,7 +2,7 @@
 
 [English](README.md) · Español
 
-Una herramienta de búsqueda de empleo que reúne el contacto con reclutadores, la revisión de ofertas y la preparación de candidaturas. La búsqueda se puede adaptar a cualquier perfil profesional.
+Lodestar es un espacio de búsqueda de empleo para cualquier profesión. Empieza en **Oportunidades → Perfil de búsqueda de empleo** y define el puesto que buscas, los títulos alternativos, las palabras clave y la ubicación. Lodestar adapta los enlaces de búsqueda y la evaluación de ofertas a tu perfil, y reúne el contacto con reclutadores y la preparación de candidaturas en el mismo flujo. La demo ficticia usa la gestión de proyectos tecnológicos como ejemplo.
 
 La demo pública incluye una persona candidata ficticia, dos contactos de selección y una oferta de ejemplo. Puedes ejecutarla en local sin claves de API ni base de datos.
 
