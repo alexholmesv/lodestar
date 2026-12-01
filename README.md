@@ -1,4 +1,4 @@
-# Job Hunt
+# Lodestar
 
 English · [Español](README.es.md)
 
@@ -6,15 +6,47 @@ A job-search workspace for technical project managers. It brings recruiter outre
 
 The public edition is a self-contained portfolio demo. It opens with a fictional candidate, two recruiter records, and a sample vacancy. You can run it locally without API keys or a database.
 
+## Review the project
+
+[Architecture](docs/architecture.md) · [Automated tests](tests/) · [Dependencies and support](docs/dependencies.md) · [Release plan and status](docs/release-plan.md)
+
+## Demo and personal use
+
+The Kotodama Familiar is the portfolio demo and uses fictional records. A downloadable personal edition is planned for GitHub Releases. It will run independently of Kotodama, with its own local workspace. For now, the repository can be run locally using the steps below.
+
 ## Run locally
 
-From the repository root, start a static server with Python 3.
+The current setup runs in your browser and uses Python to open the app on your computer. You can download the files without a GitHub account or Git.
 
-```sh
-python3 -m http.server 8000 --directory client
-```
+1. Open the [Lodestar repository](https://github.com/alexholmesv/job-hunt-portfolio), click the green **Code** button, and choose **Download ZIP**.
+2. Open **Downloads** and extract the ZIP. On a Mac, double-click it. On Windows, right-click it and select **Extract All**. Open the extracted folder that contains `README.md` and the `client` folder.
+3. Start the app using the instructions for your computer.
 
-Open [the local demo](http://localhost:8000) in a modern browser.
+### macOS
+
+1. Open **Terminal** from Spotlight. Type `cd`, then one space. Drag the extracted folder from Finder into Terminal and press **Return**. This tells Terminal where the app files are.
+2. Paste the command below and press **Return**.
+
+   ```sh
+   python3 -m http.server 8000 --bind 127.0.0.1 --directory client
+   ```
+
+### Windows
+
+1. Open the extracted folder in File Explorer. Click its address bar, type `cmd`, and press **Enter**. A Command Prompt opens in that folder.
+2. Paste the command below and press **Enter**.
+
+   ```bat
+   py -3 -m http.server 8000 --bind 127.0.0.1 --directory client
+   ```
+
+### Open the app and keep your work
+
+Open [http://localhost:8000](http://localhost:8000) in Chrome. Leave Terminal or Command Prompt open while you use the app.
+
+To stop it, return to that window and press **Ctrl+C**. To use it again, repeat the start command and open the same address in the same browser profile. Your workspace is stored in that browser. Use **Export backup** to keep a copy before clearing browser data or switching computers.
+
+If the command says Python is missing, install [Python 3](https://www.python.org/downloads/), reopen Terminal or Command Prompt, and try again. If the browser shows a list of files or a 404, check that you started from the folder containing `client`.
 
 ## Search for your own role
 
@@ -48,3 +80,19 @@ Saving updates the LinkedIn and web search links, the Greenhouse board scanner, 
 - [chrome-helper/](chrome-helper/) contains the optional Manifest V3 extension and its [installation and usage guide](chrome-helper/README.md).
 
 The public demo runs locally in a browser profile. Live Gmail, cross-device database sync, and scheduled discovery belong to the private deployment. The public edition can export an email draft and open a verified application route for manual submission.
+
+## Engineering and privacy
+
+Open **About** in the demo for the project story. The hosted demo caches workspace changes in the same browser for up to 7 days. Refreshing during that period restores the workspace. On the first visit after expiry, the app discards the expired cache and starts fresh. A copy run on localhost stores its workspace in the browser. Backup and restore support manual transfer to another browser or computer. Keep exported backups private. Board lookups contact external job sites when used.
+
+The release review will verify backup compatibility, data consistency, and the separation between the fictional demo and personal installs. It will document what data each edition handles, external requests and hosting logs, and applicable privacy obligations before publication. [GDPR text](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
+
+## Checks
+
+With Node.js 24 installed, run `node --test` from the repository root. The tests cover the application approval flow, PDF and email export, search matching, and workspace expiry. GitHub Actions also checks JavaScript syntax. These checks use a simulated DOM. Browser layout and installation are verified separately.
+
+## Contributing
+
+Read the [engineering standards](AGENTS.md) before changing the app or releasing a build.
+
+See the [dependency inventory](docs/dependencies.md) for runtimes, integrations and support windows.

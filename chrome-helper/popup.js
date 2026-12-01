@@ -12,7 +12,7 @@ get('review').onclick=async()=>{
  try{
   get('fill').disabled=true;get('matches').replaceChildren();preview=null;
   const data=JSON.parse(get('profile').value);
-  if(data.version!==1||!data.fields||typeof data.fields!=='object')throw Error('Paste the autofill profile from Job Hunt.');
+  if(data.version!==1||!data.fields||typeof data.fields!=='object')throw Error('Paste the autofill profile from Lodestar.');
   const [tab]=await chrome.tabs.query({active:true,currentWindow:true});
   if(!tab?.url||new URL(tab.url).protocol!=='https:'||new URL(tab.url).origin!==data.targetOrigin)throw Error('Open the exact application website first.');
   const matches=await run(tab,'review',data);

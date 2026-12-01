@@ -1,0 +1,18 @@
+# Dependencias y mantenimiento
+
+[English](dependencies.md)
+
+Este inventario cubre la aplicación pública, la extensión de Chrome, la configuración local y la integración continua (CI). La aplicación y la extensión no incluyen paquetes de terceros, JavaScript externo ni fuentes descargadas. El repositorio genera sus propios PDF, archivos Word y borradores de correo. Kotodama y el espacio privado tienen sus propias dependencias y procesos de publicación.
+
+| Dependencia | Uso y mantenimiento |
+| --- | --- |
+| Navegador | HTML, CSS y JavaScript. El DOM y las API de almacenamiento local, Canvas, Blob y portapapeles permiten gestionar el espacio de trabajo y las exportaciones. Verificar Chrome en macOS y Windows. Documentar las API con compatibilidad más limitada. |
+| Chrome Extensions Manifest V3 | Extensión opcional para formularios con los permisos `activeTab` y `scripting`. Revisar las guías de migración de Chrome y comprobar la carga y el autocompletado tras cambios en el navegador. [Documentación de Chrome](https://developer.chrome.com/docs/extensions/develop/migrate/what-is-mv3) |
+| Python 3 | Servidor HTTP de la biblioteca estándar para la configuración manual actual. Recomendar una versión con soporte, como Python 3.13, con correcciones de seguridad previstas hasta octubre de 2029. [Ciclo de soporte de Python](https://devguide.python.org/versions/) |
+| Node.js 24 LTS | Solo para pruebas de desarrollo y CI. Fin de soporte previsto en abril de 2028. La versión anterior, Node 22, pierde soporte en abril de 2027. Verificar Node 24 en GitHub CI antes de aprobar el cambio. [Calendario de Node.js](https://github.com/nodejs/Release#release-schedule) |
+| GitHub Actions | Checkout v6.0.2 y Setup Node v6.3.0 están fijadas a commits concretos. Dependabot propondrá actualizaciones mensuales cuando la configuración llegue a la rama predeterminada. Revisarlas y ejecutar CI antes de integrarlas. [Versiones de Checkout](https://github.com/actions/checkout/releases) · [Versiones de Setup Node](https://github.com/actions/setup-node/releases) |
+| API de ofertas de Greenhouse | Consulta opcional de ofertas públicas sin credenciales. Verificar la respuesta y el acceso desde el navegador en el entorno de destino. La política predeterminada de los Familiars bloquea esta consulta externa. Como alternativa, se pueden introducir ofertas a mano o seguir los enlaces de búsqueda. [API de Greenhouse](https://docs.greenhouse.io/job-board.html) |
+| LinkedIn, Google y portales regionales | Enlaces externos. Comprobarlos antes de publicar. Si cambia un destino, se pueden introducir ofertas a mano. |
+| Kotodama Familiar | Alojamiento previsto para la demo. Verificar la raíz de publicación, las cabeceras y la revisión desplegada. La edición personal tendrá su propio método de inicio local. |
+
+Revisar el inventario antes de cada publicación y cada trimestre entre versiones. Para cualquier dependencia nueva, registrar su finalidad, versión o API, soporte oficial, compatibilidad y posible sustitución. Señalar las que pierdan soporte en los próximos 12 meses. Si el proveedor no publica un plazo, documentar la incertidumbre y comprobar una alternativa. Volver a probar el flujo afectado tras cada actualización.

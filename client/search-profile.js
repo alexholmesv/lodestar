@@ -65,6 +65,6 @@ searchForm.onsubmit=event=>{
  const kept=save();
  renderSearchProfile();
  if(!$('applications').hidden)renderApplications();
- $('search-profile-status').textContent=kept?'Search profile saved.':'Search profile applied. Browser storage is unavailable.';
+ $('search-profile-status').textContent=kept?(hostedDemo?'Search profile saved temporarily in this browser.':'Search profile saved.'):'Search profile applied on this page only.';
 };
 renderSearchProfile();

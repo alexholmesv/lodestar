@@ -1,0 +1,139 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import { createContext, runInContext } from 'node:vm';
+
+const client = new URL('../client/', import.meta.url);
+const html = readFileSync(new URL('index.html', client), 'utf8');
+const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(([, id]) => id);
+const scripts = [...html.matchAll(/<script defer src="([^"]+)"/g)].map(([, name]) => name);
+
+// Minimal DOM for workflow smoke tests. Layout, focus and actual downloads need browser tests.
+class TestElement {
+  children = [];
+  dataset = {};
+  value = '';
+  classList = { add() {}, toggle() {} };
+  elements = new Proxy({}, { get: () => new TestElement() });
+
+  append(...elements) { this.children.push(...elements); }
+  replaceChildren(...elements) { this.children = elements; }
+  get cells() { return this.children; }
+  closest() {
+    return { tHead: { rows: [{ cells: Array.from({ length: 8 }, () => ({ textContent: 'Heading' })) }] } };
+  }
+  querySelector() { return new TestElement(); }
+  add(element) { this.append(element); }
+  setAttribute() {}
+  removeAttribute() {}
+  addEventListener() {}
+  reportValidity() { return true; }
+}
+
+function openWorkspace({ hostname = 'localhost', storage = new Map(), now = 1000 } = {}) {
+  const elements = new Map(ids.map(id => [id, new TestElement()]));
+  const document = {
+    getElementById: id => elements.get(id) ?? null,
+    createElement: () => new TestElement(),
+    createTextNode: value => value,
+    querySelector: () => new TestElement(),
+    querySelectorAll: () => []
+  };
+  const context = createContext({
+    assert, document, URL, TextEncoder, crypto, btoa,
+    location: { hostname },
+    Date: { now: () => now },
+    Option: TestElement,
+    localStorage: {
+      getItem: key => storage.get(key) ?? null,
+      setItem: (key, value) => storage.set(key, value),
+      removeItem: key => storage.delete(key)
+    },
+    setTimeout() {},
+    clearTimeout() {}
+  });
+  for (const name of scripts) {
+    runInContext(readFileSync(new URL(name, client), 'utf8'), context, { filename: name });
+  }
+  return code => runInContext(code, context);
+}
+
+test('the app boots with unique document IDs', () => {
+  assert.equal(new Set(ids).size, ids.length);
+  openWorkspace();
+});
+
+test('listing and document approvals gate the application workspace', () => {
+  openWorkspace()(`
+    const job=state.jobs[0];
+    assert(screenPosting(job).canApply);
+    assert(!screenPosting({...job,market:'United Kingdom'}).canApply);
+    startDraft(job,false);
+    for(const kind of ['cv','letter']){selectDraft(kind);$('approve-part').onclick();}
+    assert(!applicationState(job).ready);
+    job.listingApproval=listingSnapshot(job);
+    assert(applicationState(job).ready);
+    pack.text.cv+='\\nA later edit';
+    assert(!applicationState(job).ready);
+  `);
+});
+
+test('PDF export removes duplicate profiles and EML includes the PDF attachment', () => {
+  openWorkspace()(`
+    startDraft(state.recruiters[0],true);
+    for(const kind of docKinds){selectDraft(kind);$('approve-part').onclick();}
+    assert(docKinds.every(kind=>isApproved(pack,kind)));
+    const cv=pack.text.cv;
+    const profile=cv.slice(cv.indexOf('PROFESSIONAL PROFILE'),cv.indexOf('PROFESSIONAL EXPERIENCE'));
+    const duplicated=cv.replace('PROFESSIONAL EXPERIENCE',profile+'PROFESSIONAL EXPERIENCE');
+    assert.deepEqual(cvPdf(duplicated),cvPdf(cv));
+    assert(reviewedMessage(pack,true).includes('filename="Jamie-Morgan-CV.pdf"'));
+  `);
+});
+
+test('search aliases and literal keywords change vacancy matching', () => {
+  openWorkspace()(`
+    state.searchProfile={role:'Product Designer',titles:'UX Designer',keywords:'C++, Figma',location:'Amsterdam'};
+    assert(matchSearchProfile('Senior UX Designer','Uses Figma').matches);
+    assert(matchSearchProfile('Product Designer','Prototyping with C++').matches);
+    assert(!matchSearchProfile('Product Designer','Prototyping with C').matches);
+    assert(!matchSearchProfile('Technical PM','Uses Figma').matches);
+  `);
+});
+
+test('the hosted cache restores within the week and expires without extending on edits', () => {
+  const hostname = 'demo.example.com';
+  const storage = new Map();
+  const day = 24 * 60 * 60 * 1000;
+  openWorkspace({ hostname, storage })("state.searchProfile={role:'Designer'}; assert(save());");
+  openWorkspace({ hostname, storage, now: 1000 + day })(
+    "assert.equal(getSearchProfile().role,'Designer'); assert(save());"
+  );
+  openWorkspace({ hostname, storage, now: 1000 + 7 * day })(
+    "assert.equal(getSearchProfile().role,'Technical Project Manager');"
+  );
+});
+
+test('local workspace persists beyond the demo window', () => {
+  const storage = new Map();
+  openWorkspace({ storage })("state.searchProfile={role:'Designer'}; assert(save());");
+  openWorkspace({ storage, now: 1000 + 8 * 24 * 60 * 60 * 1000 })(
+    "assert.equal(getSearchProfile().role,'Designer');"
+  );
+});
+
+test('sponsorship classification distinguishes offers, denials and conditional wording', () => {
+  openWorkspace()(`
+    assert.equal(classifySponsorship('We offer visa sponsorship.').sponsor, 'Explicitly offered');
+    assert.equal(classifySponsorship('Visa sponsorship is not available.').sponsor, 'Explicitly unavailable');
+    assert.equal(classifySponsorship('Visa sponsorship may be considered.').sponsor, 'Conditional / verify');
+    assert.equal(classifySponsorship('We are hiring a designer.').sponsor, 'Unknown');
+  `);
+});
+
+test('the Familiar root links to the executable app entry', () => {
+  const root = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  assert.match(root, /content="0; url=client\/index\.html"/);
+  assert.match(root, /href="client\/index\.html"/);
+  assert.match(html, /<title>Lodestar\b/);
+});

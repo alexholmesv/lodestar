@@ -1,0 +1,94 @@
+# Lodestar public release plan
+
+[Español](release-plan.es.md)
+
+**Target:** A bilingual portfolio demo that a recruiter can open from a link, plus a separate downloadable edition for personal use. The repository should show how the application was designed, tested, reviewed, staged and released.
+
+**Baseline, 30 November 2026:** Public portfolio repository at `64c62fd`. The working tree was clean at review. It contains a static HTML/CSS/JavaScript client, local workspace storage, fictional sample data, a configurable search profile, Greenhouse scanning, document approvals, PDF/Word/email export, a Chrome helper and bilingual guides. No test suite, CI or deployment configuration is checked in. The client currently combines some UI, state and business rules in the same scripts. The interface is in English. An installable public build has not been verified.
+
+## Scope and decisions
+
+- Host a **portfolio demo** as the Kotodama Familiar. Label it clearly as a demo, cache edits in the same browser for up to 7 days with a fixed expiry, and point visitors to GitHub Releases for personal use. Place the bilingual notice on the first-run screen when onboarding is added. Let visitors try the workflow with sample data. Keep installation prompts on the personal edition.
+- Publish a **personal edition** as a versioned download from the same GitHub repository. Use one codebase with explicit demo and personal build settings. The personal edition runs independently of Kotodama, starts with a clean workspace and lets users enter their own profile. Verify a simple local launch and Chrome installation path. Keep the Chrome form helper optional.
+- Keep the private job-hunt workspace, recruiter records, credentials and live Gmail integration outside the public build and its fixtures.
+- Retain the static architecture. Separate the parts that have demonstrated maintenance or testing needs. Keep a thin UI layer, pure domain rules where feasible, and a small storage boundary. Choose tools in a short decision record.
+- Make onboarding, search, application review, install instructions and error states available in English and Spanish. Keep both documentation versions aligned. Use the existing dark theme and improve hierarchy, mobile layout, empty states and keyboard interaction.
+- Production release requires a build verified from the staging branch and a go/no-go review. LinkedIn publication follows production verification.
+
+## Delivery sequence
+
+| Phase | Work and proposed GitHub commits | Evidence required to advance |
+| --- | --- | --- |
+| 1. Establish the baseline · Days 1–2 | `docs: record release scope and architecture` · `test: capture current workspace and export behavior` · `ci: run checks on pull requests` | Inventory the app at the current commit. Reproduce critical workflows using fictional fixtures. Document the local workflow and make syntax, lint and automated tests runnable in one command and in CI. |
+| 2. Separate business rules from the UI · Days 3–5 | `refactor: separate search and screening rules` · `refactor: isolate workspace persistence and approval state` · `refactor: separate document exports from preview controls` | Move one boundary at a time. Preserve existing workspace data and exports. Keep diffs focused and tests green. Document module responsibilities and storage format. |
+| 3. Polish and localize · Days 6–8 | `feat: add English and Spanish interface strings` · `fix: improve responsive layout and keyboard access` · `docs: align bilingual onboarding and screenshots` | Complete the core flow in both languages at desktop and mobile widths. Check focus, forms, feedback and empty states. Review on a real phone where available. |
+| 4. Add installation and validate locally · Days 9–10 | `feat: separate demo and personal builds` · `feat: package the personal edition for Chrome` · `ci: validate versioned builds from staging` | Validate the demo label and download link. Have a first-time user follow the English or Spanish GitHub guide on a clean machine without coaching. Document expected screens, common errors and how to reopen the app. Confirm it opens without a Kotodama account and retains the workspace on relaunch. Limit offline caching to the public app shell if implemented. Verify updates replace stale assets and the local test workspace is isolated from production. Test offline messaging for live search. |
+| 5. Release candidate · Days 11–12 | `test: cover staging workflows and release regressions` · Narrow fixes as needed · `docs: record release evidence and rollback steps` | Run the release matrix from the staging branch, record the tested commit and results in the release PR, and verify rollback against a previous build. Review the public artifact for private data and secrets. |
+| 6. Production and portfolio · Days 13–15 | `docs: finalize release notes and portfolio walkthrough` · tag `v1.0.0` after go/no-go | Promote the tested staging revision to main and deploy that public build. Verify the hosted demo, publish the tested personal download to GitHub Releases, and check the download and install flow. Confirm bilingual docs and links, then share the project and GitHub link on LinkedIn as separately authorized. |
+
+## Standing engineering standard
+
+The Familiar demonstrates the app and Kotodama’s hosting capability. Apply the repo’s [engineering standards](../AGENTS.md) to every change. During Phase 2, review each existing module for a clear responsibility, readable control flow, useful public interface documentation, and comments where constraints or intent need explanation. Check for dead code, repeated decision logic, and avoidable dependencies. Preserve stored data and existing behavior through focused refactors backed by tests. Record readability, documentation and test evidence in the PR and treat unresolved findings that affect maintainability as release review items.
+
+## Dependency and source review
+
+Maintain a bilingual inventory of runtime tools, CI actions, browser APIs and external integrations. Review upstream support at release and quarterly, and flag anything with less than 12 months of announced support. Pin CI Actions and review automated update proposals. Check source files against the 600-line limit in CI. During refactors, also break up dense code and document public interfaces where names alone do not explain behavior. Current HTML still has long lines despite passing the file-size check.
+
+## GitHub branch and deployment workflow
+
+Use one repository, `alexholmesv/job-hunt-portfolio`, with `staging` for integration and `main` for production. Open focused PRs into `staging`, require CI, and capture test evidence on the PR. Test the release candidate in CI and on localhost from the staged revision. No separately hosted staging site is needed. Promote via a reviewed `staging → main` release. If merging produces a different SHA, verify the generated assets match the tested build and rerun the required checks on the merge result. Tag the production revision and document rollback through the previous known-good release. This follows the branch roles in Kotodama's `GIT_WORKFLOW.md` without adopting Vessel submodule rules.
+
+## Kotodama Familiar deployment
+
+The portfolio demo will ship as a **Kotodama Familiar**. It is already a static app with browser-local storage. Kotodama's `FAMILIARS.md` (§§0, 1.4, 2.1) and the Familiar README describe an independent Git repository served on its own host. Kotodama keeps a hosting registry entry. Lodestar has no tenant database or Vessel modules. Familiar Git sync follows the remote default branch at boot or on a manual sync, so keep `main` as the stable default and keep development on `staging`.
+
+1. **Branch and CI.** Base `staging` on the current `main`. Land development PRs on `staging` and require green CI. Build and test locally and in CI, including a smoke test served with the Familiar headers. Use a local build for visual review.
+2. **Package for Familiar hosting.** Prepare a reproducible static layout that serves the app at the root `index.html`. Verify the manifest, icons, worker scope and app asset paths. Review which paths Kotodama will serve and keep private inputs outside the published tree.
+3. **Release and connect.** Review the `staging → main` release PR, confirm CI and the generated assets, and tag the approved revision. Keep `main` as the default branch. The owner links the public GitHub repository when creating the Familiar in Kotodama. Confirm the Familiar serves the tagged revision after the first sync.
+4. **Verify and roll back.** Check the production demo URL and primary workflows before sharing with employers. Verify that the download link points to the matching personal release. For subsequent releases, coordinate the manual sync and remember Familiar sync can also run at Kotodama boot. If a release breaks, revert the release changes on `main` through a reviewed PR, sync the Familiar and verify the recovery.
+
+**Listing integrations:** Track site-specific compatibility separately. Familiar CSP uses `connect-src 'self'`, so the existing direct browser fetch to Greenhouse is expected to fail under its current policy. Keep outbound job-site links and manual intake usable, and show a clear message wherever live scanning is unavailable. Test this in the release build. Resolve individual integrations separately under the Familiar isolation policy.
+
+**Public name:** Lodestar. The app uses this name while the existing repository URL stays valid.
+
+## Release checks
+
+| Area | Required checks |
+| --- | --- |
+| Search and screening | Saved queries drive links and board matches, including punctuation, accented terms and alternate titles. Missing sponsorship evidence, unknown location, unverified sources and suspicious wording are rendered correctly. The demo explains what screening can establish. |
+| Approvals | Editing a document, subject, recipient or reviewed listing invalidates the relevant approval. Export uses the approved content. Changes persist after reopening. |
+| Documents | Regression cases cover duplicated headings and repeated profile paragraphs. Check selectable text, no duplicate profile, readable pagination, and the two-page cap. Compare preview with exported PDF and confirm the email draft contains the intended attachments. |
+| Storage and failure handling | Test old workspace data, backup/restore, invalid backups, blocked storage, board request failures and offline behavior. |
+| Accessibility and localization | Keyboard navigation and focus, visible labels and errors, contrast, narrow mobile widths, and English/Spanish parity for the main flows and docs. |
+| Installation and safety | Install, relaunch and update the downloaded personal edition in Chrome on macOS and Windows. Confirm personal setup starts clean and the hosted demo resumes from its temporary browser cache before expiry and discards it on the next visit after expiry. Check both artifacts for private data. Check that the optional helper fills only selected fields on the intended origin and leaves form submission to the user. |
+| Deployment | Test the staging revision in CI and locally. Track artifact identity and release tag. Require a production approval step, run smoke tests after promotion, and keep the previous artifact available for rollback. |
+
+Automate deterministic rules and the main browser workflows. Reserve manual review for visual quality, OS installation behavior, keyboard and screen-reader checks, and release verification.
+
+## Privacy and portfolio evidence
+
+Use the About view and release notes to link technical claims to the architecture, tests and reviewed releases.
+
+- Map data flows for both editions, including browser storage, backups, logs, network requests and extension access. Record which parties handle each flow and assess applicable legal duties before launch. Apply data minimisation and retention limits, and verify export, deletion/reset and recovery controls. Document remaining limits and applicable user rights in a bilingual notice. [GDPR, Articles 5, 25 and 32](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
+- Test backup validation and migrations with representative workspaces and verify that failed imports preserve existing data. Explain that backup and restore is manual transfer. If automatic sync is later added, design identity, conflict handling and deletion propagation before rollout.
+- Show the engineering work through the demo’s About view, bilingual documentation and links to real PRs, tests and release notes. Claims about scalability, privacy, security and production readiness must match the evidence for the released version.
+
+## Keeping work and token use bounded
+
+- Maintain one release issue with phase, current commit, next action, open decisions and links to CI evidence. Record durable decisions in the repo so each turn can start from that state.
+- Work on one narrow PR at a time. Read relevant modules and git diffs, run targeted checks while editing, and run the full suite before merge. Return test summaries and pertinent failure excerpts.
+- Reuse fixtures, scripts and staging checks. Avoid repeating broad audits when the changed files and CI results explain the impact. Bring in heavier investigation only for unresolved defects or release decisions.
+- Keep a brief checkpoint after each phase with completed work, remaining risks and any revised estimate.
+
+## Execution checkpoint
+
+- Baseline verification started. Six local smoke tests cover approval, export, search and workspace expiry. The proposed GitHub checks live on `release/baseline-checks`. Real-browser layout, installation, backup migration and CI enforcement still need verification.
+- First Phase 2 refactor: workspace storage is now separate from UI rendering on the stacked `release/workspace-storage` branch (`059ca49`). All six baseline tests passed locally. The maintenance branch later added a seventh check and the dependency inventory. GitHub PR checks are still pending.
+
+- The repository root now opens the app at `client/index.html`, preserving the existing local setup. The personal download and production smoke tests remain separate release checks.
+
+## Estimate
+
+**12–15 working days** from kickoff, assuming hosting and GitHub permissions are available, the existing feature scope stays fixed, and macOS and Windows Chrome are available for verification. At a 1 December 2026 kickoff, the weekday-only estimate is **16–21 December 2026**. Allow up to **23 December** if two local holidays are observed during that window. Re-estimate after the baseline tests and the first successful Familiar-compatible test build. Active effort will depend on review turnaround and any release-blocking regressions.
+
+Release is ready when the artifact tested from the staging branch has passed the matrix, production promotion and rollback are documented, and the live demo opens with fictional data and the GitHub download can be installed independently. Build and release execution are separate from this plan.

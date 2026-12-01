@@ -1,4 +1,4 @@
-# Job Hunt
+# Lodestar
 
 [English](README.md) · Español
 
@@ -6,15 +6,47 @@ Una herramienta de búsqueda de empleo que reúne el contacto con reclutadores, 
 
 La demo pública incluye una persona candidata ficticia, dos contactos de selección y una oferta de ejemplo. Puedes ejecutarla en local sin claves de API ni base de datos.
 
+## Revisar el proyecto
+
+[Arquitectura](docs/architecture.es.md) · [Pruebas automatizadas](tests/) · [Dependencias y soporte](docs/dependencies.es.md) · [Plan y estado de publicación](docs/release-plan.es.md)
+
+## Demo y uso personal
+
+El Familiar de Kotodama sirve como demostración del portafolio y utiliza datos ficticios. La edición descargable para uso personal se publicará en GitHub Releases. Funcionará de forma independiente de Kotodama, con su propio espacio de trabajo local. Por ahora, puedes ejecutar el repositorio en local siguiendo los pasos que se indican a continuación.
+
 ## Ejecutar en local
 
-Desde la raíz del repositorio, inicia un servidor de archivos estáticos con Python 3.
+La aplicación se abre en el navegador. La configuración actual utiliza Python para iniciarla en tu ordenador. Puedes descargar los archivos sin cuenta de GitHub y sin instalar Git.
 
-```sh
-python3 -m http.server 8000 --directory client
-```
+1. Abre el [repositorio de Lodestar](https://github.com/alexholmesv/job-hunt-portfolio), pulsa el botón verde **Code** y elige **Download ZIP**.
+2. Abre **Descargas** y descomprime el ZIP. En Mac, haz doble clic en el archivo. En Windows, haz clic con el botón derecho y selecciona **Extraer todo**. Abre la carpeta extraída que contiene `README.md` y la carpeta `client`.
+3. Sigue los pasos para tu ordenador.
 
-Abre [la demo local](http://localhost:8000) en un navegador actual. Las instrucciones indican los nombres de los controles tal como aparecen en la interfaz en inglés.
+### macOS
+
+1. Abre **Terminal** desde Spotlight. Escribe `cd` y deja un espacio. Arrastra la carpeta extraída desde Finder a Terminal y pulsa **Intro**. Así indicas dónde están los archivos.
+2. Pega el siguiente comando y pulsa **Intro**.
+
+   ```sh
+   python3 -m http.server 8000 --bind 127.0.0.1 --directory client
+   ```
+
+### Windows
+
+1. Abre la carpeta extraída en el Explorador de archivos. Haz clic en la barra de direcciones, escribe `cmd` y pulsa **Intro**. Se abrirá el Símbolo del sistema en esa carpeta.
+2. Pega el siguiente comando y pulsa **Intro**.
+
+   ```bat
+   py -3 -m http.server 8000 --bind 127.0.0.1 --directory client
+   ```
+
+### Abrir la aplicación y conservar tu trabajo
+
+Abre [http://localhost:8000](http://localhost:8000) en Chrome y deja abierta la ventana de Terminal o del Símbolo del sistema mientras usas la aplicación. La interfaz actual está en inglés.
+
+Para detener la aplicación, vuelve a esa ventana y pulsa **Ctrl+C**. Para abrirla otro día, repite el comando de inicio y abre la misma dirección con el mismo perfil del navegador. Los datos se guardan en ese navegador. Pulsa **Export backup** para exportar una copia antes de borrar los datos del navegador o cambiar de ordenador.
+
+Si el comando indica que falta Python, instala [Python 3](https://www.python.org/downloads/), vuelve a abrir Terminal o el Símbolo del sistema e inténtalo otra vez. Si el navegador muestra una lista de archivos o un error 404, comprueba que has iniciado la aplicación desde la carpeta que contiene `client`.
 
 ## Configurar tu búsqueda
 
@@ -48,3 +80,19 @@ Al guardar, se actualizan los enlaces de búsqueda en LinkedIn y en la web, el f
 - [chrome-helper/](chrome-helper/) contiene la extensión opcional, basada en Manifest V3, y su [guía de instalación y uso en español](chrome-helper/README.es.md).
 
 La demo pública funciona en local, dentro de un perfil del navegador. Permite exportar un borrador de correo y abrir el formulario verificado para enviar la candidatura manualmente. La conexión con Gmail, la sincronización entre dispositivos mediante una base de datos y la búsqueda programada forman parte del despliegue privado.
+
+## Ingeniería y privacidad
+
+Abre **About** en la demo para conocer el proyecto. La demo alojada conserva los cambios en el mismo navegador durante un máximo de 7 días. Si recargas la página durante ese plazo, se recupera el espacio de trabajo. En la primera visita después de que venza el plazo, la aplicación borra la copia caducada y vuelve a empezar. Una copia ejecutada en localhost guarda el espacio de trabajo en el navegador. Puedes trasladarlo a otro navegador u ordenador exportando y restaurando una copia de seguridad. Guarda las copias en un lugar privado. Las consultas a portales de empleo se conectan con sitios externos cuando las utilizas.
+
+Antes de publicar, la revisión comprobará la compatibilidad de las copias de seguridad, la coherencia de los datos y la separación entre la demo ficticia y la edición personal. Se documentará qué datos trata cada edición, las solicitudes a servicios externos, los registros del alojamiento y las obligaciones de privacidad aplicables. [Texto del RGPD](https://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=es)
+
+## Comprobaciones
+
+Con Node.js 24 instalado, ejecuta `node --test` desde la carpeta principal del repositorio. Las pruebas cubren la aprobación de candidaturas, la exportación de PDF y correo, las coincidencias de búsqueda y la caducidad de los datos de la demo. GitHub Actions también comprueba la sintaxis de JavaScript. Estas pruebas simulan el DOM. El diseño en pantalla y la instalación se verifican por separado.
+
+## Contribuir
+
+Consulta las [normas de ingeniería](docs/engineering.es.md) antes de modificar la aplicación o publicar una versión.
+
+Consulta el [inventario de dependencias](docs/dependencies.es.md) para conocer los entornos, las integraciones y sus plazos de soporte.

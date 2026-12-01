@@ -28,16 +28,19 @@ const defaults = () => ({
  recruiters:seed.map(([company,market,focus,url,email=''],i)=>({id:'agency-'+i,company,market,focus,url,email,contact:'',stage:'To contact',notes:''})),
  jobs:[{id:'demo-job',role:'Technical Delivery Manager',company:'Example Studio',market:'Spain',description:'Lead software releases and coordinate a distributed engineering team.',url:'https://example.com/jobs/delivery',sponsor:'Unknown',evidence:'',sourceCheck:'Matched on employer or authorised recruiter site',officialUrl:'https://example.com/jobs/delivery',sourceNote:'Fictional source match for the demo.',stage:'Saved'}],variants:[{id:'core',name:'Technical PM · Core',body:core}]
 });
-const storageKey = 'job-hunt-portfolio-demo-v1';
-function load(){try{const cached=JSON.parse(localStorage.getItem(storageKey));return cached?.local || cached || defaults();}catch{return defaults();}}
-let state=load(), editing, activeDraft='email', drafts=null, recipient='', subject='', toastTimer;
+let state=readWorkspace()||defaults(), editing, activeDraft='email', drafts=null, recipient='', subject='', toastTimer;
 function notify(message){$('toast').textContent=message;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').textContent='',4500);}
 function save(){
- const kept=cacheWorkspace();
- requestSync();
+ const kept=writeWorkspace(state);
+ renderWorkspaceStatus();
  render();
  return kept;
 }
+function renderWorkspaceStatus(){
+ $('sync-status').textContent=hostedDemo?'Temporary browser cache':'Local browser storage';
+}
+$('demo-notice').hidden=!hostedDemo;
+renderWorkspaceStatus();
 function node(tag, value, cls){const el=document.createElement(tag);if(value!==undefined)el.textContent=value;if(cls)el.className=cls;return el;}
 function button(label,action){const el=node('button',label);el.type='button';el.onclick=action;return el;}
 function link(label,href){const el=node('a',label);try{const url=new URL(href);if(['http:','https:'].includes(url.protocol)){el.href=url.href;el.target='_blank';el.rel='noopener noreferrer';}}catch{}return el;}
@@ -45,10 +48,11 @@ function options(select,values){for(const value of values)select.add(new Option(
 function uid(){return globalThis.crypto?.randomUUID?.() ?? String(Date.now())+'-'+Math.random();}
 const pages={
  recruiters:['Recruiter pipeline','Build relationships with technology recruiters across your target markets.'],
- jobs:['Opportunity tracker','Find technical PM roles and keep the evidence for visa sponsorship.'],
+ jobs:['Opportunity tracker','Search for your target role and track where you plan to apply.'],
  applications:['Applications','Review listings and documents before opening each application.'],
  studio:['Application studio','Turn a job description or recruiter brief into editable application materials.'],
- profile:['CV library','Keep role-specific CV variants ready for your next application.']
+ profile:['CV library','Keep role-specific CV variants ready for your next application.'],
+ about:['About the project','How the app is built and where your workspace data lives.']
 };
 function show(tab){for(const key of Object.keys(pages))$(key).hidden=key!==tab;document.querySelectorAll('nav button').forEach(el=>{if(el.dataset.tab===tab)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');});[$('page-title').textContent,$('subtitle').textContent]=pages[tab];if(tab==='applications')renderApplications();}
 document.querySelectorAll('nav button').forEach(el=>el.onclick=()=>show(el.dataset.tab));
@@ -128,52 +132,5 @@ $('restore').onchange=async e=>{
  const file=e.target.files[0];if(!file)return;
  try{const data=JSON.parse(await file.text());const valid=Object.keys(schemas).every(kind=>Array.isArray(data[kind])&&new Set(data[kind].map(r=>r?.id)).size===data[kind].length&&data[kind].every(r=>typeof r?.id==='string'&&schemas[kind].every(([key,,type,required])=>(['sourceCheck','officialUrl','sourceNote'].includes(key)&&r[key]===undefined)||typeof r[key]==='string'&&(!required||r[key].trim())&&(!Array.isArray(type)||type.includes(r[key])))));
  if(!valid||!data.variants.length)throw Error();if(window.confirm('Replace current workspace records with this backup?')){state=data;enrichDirectory();state.packs||=[];resetPack();save();listPacks();renderSearchProfile();notify('Backup restored.');}}catch{notify('This file is not a valid workspace backup.');}finally{e.target.value='';}
-};
-function classify(description){
- const sentences=description.split(/(?<=[.!?。])\s+|\n+/).map(s=>s.trim());
- const relevant=sentences.filter(s=>/visa|sponsor|ビザ|在留資格/i.test(s));
- const offered=relevant.find(s=>/\b(?:offer|provide|available|sponsor|supported|support provided|eligible for)\b/i.test(s)&&/visa|skilled worker/i.test(s));
- const denied=relevant.find(s=>/\b(?:no|not|cannot|unable|without|won't|do not|don’t)\b.{0,65}\b(?:visa|sponsor)|(?:visa|sponsor).{0,65}\b(?:not available|not provided|unavailable|cannot|do not|not offered|without)\b/i.test(s));
- const conditional=relevant.find(s=>/may|might|case.by.case|depending|subject to|if eligible|consider|where applicable/i.test(s));
- if(denied)return {sponsor:sponsorship[2],evidence:denied};
- if(conditional&&offered)return {sponsor:sponsorship[3],evidence:conditional};
- if(offered&&/(?:we (?:can |will )?(?:offer|provide|sponsor)|visa (?:sponsorship|support) (?:is |will be )?(?:available|provided|offered)|(?:offer|provide) visa (?:sponsorship|support))/i.test(offered))return {sponsor:sponsorship[1],evidence:offered};
- return relevant.length?{sponsor:sponsorship[3],evidence:relevant[0]}:{sponsor:sponsorship[0],evidence:''};
-}
-function plain(html){
- const parsed=new DOMParser().parseFromString(html||'','text/html');
- parsed.querySelectorAll('script,style').forEach(el=>el.remove());
- const raw=parsed.body.textContent;
- if(!/<[a-z][\s\S]*>/i.test(raw))return raw.trim();
- const decoded=new DOMParser().parseFromString(raw.replace(/<\/(?:p|div|li|h[1-6])>|<br\s*\/?>/gi,'$&\n'),'text/html');
- decoded.querySelectorAll('script,style').forEach(el=>el.remove());
- return decoded.body.textContent.trim();
-}
-function guessMarket(location,description){
- const locations=[['Chile',/chile|santiago/i],['Japan',/japan|tokyo|osaka|日本|東京/i],['United Kingdom',/united kingdom|\buk\b|london|england|scotland|manchester|cambridge/i],['Spain',/spain|españa|barcelona|madrid|valencia/i],['Netherlands',/netherlands|amsterdam|rotterdam|utrecht|eindhoven/i]];
- return (locations.find(([,pattern])=>pattern.test(location))||locations.find(([,pattern])=>pattern.test(description)))?.[0]||'Location unverified';
-}
-$('scan-form').onsubmit=async e=>{
- e.preventDefault();const form=e.currentTarget,submit=form.querySelector('button'),status=$('scan-status'),results=$('scan-results');let slug=form.elements.board.value.trim();
- try{const url=new URL(slug);if(!['boards.greenhouse.io','job-boards.greenhouse.io','boards-api.greenhouse.io'].includes(url.hostname))throw Error();slug=url.pathname.split('/').filter(Boolean).at(url.hostname==='boards-api.greenhouse.io'?2:0)||'';}catch{if(!/^[a-z0-9_-]+$/i.test(slug)){status.textContent='Enter a Greenhouse board slug or a public Greenhouse board URL.';return;}}
- if(!/^[a-z0-9_-]+$/i.test(slug)){status.textContent='This URL does not contain a board slug.';return;}
- submit.disabled=true;results.replaceChildren();status.textContent='Scanning public postings…';
- try{
-  const response=await fetch('https://boards-api.greenhouse.io/v1/boards/'+encodeURIComponent(slug)+'/jobs?content=true',{signal:AbortSignal.timeout(15000)});
-  if(!response.ok)throw Error('HTTP '+response.status);
-  const data=await response.json();
-  const profile=getSearchProfile();
-  const hits=data.jobs.map(job=>({job,description:plain(job.content)}))
-   .filter(({job,description})=>matchSearchProfile(job.title,description,profile).matches);
-  for(const {job:j,description} of hits){
-   const location=j.location?.name||'',market=guessMarket(location,description),company=j.company_name||slug;
-   const record={role:j.title,company,market,url:j.absolute_url,description,stage:'Saved',...classify(description)};
-   const row=node('div',undefined,'record'),info=node('div');
-   info.append(link(j.title,j.absolute_url),node('p',[location,record.sponsor].filter(Boolean).join(' · '),'muted'));
-   if(record.evidence)info.append(node('small',record.evidence,'evidence'));
-   row.append(info,button('Review & save',()=>edit('jobs',record,true)));results.append(row);
-  }
-  status.textContent=hits.length+' potential matches across '+data.jobs.length+' public postings. Review location and visa wording before saving.';
- }catch(error){status.textContent='Could not read this board. Check its slug or add the vacancy manually.';}finally{submit.disabled=false;}
 };
 render();

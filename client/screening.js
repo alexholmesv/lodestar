@@ -1,4 +1,18 @@
 'use strict';
+
+// Classify only explicit evidence in the listing. Ambiguous wording needs review.
+function classifySponsorship(description){
+ const sentences=description.split(/(?<=[.!?。])\s+|\n+/).map(s=>s.trim());
+ const relevant=sentences.filter(s=>/visa|sponsor|ビザ|在留資格/i.test(s));
+ const offered=relevant.find(s=>/\b(?:offer|provide|available|sponsor|supported|support provided|eligible for)\b/i.test(s)&&/visa|skilled worker/i.test(s));
+ const denied=relevant.find(s=>/\b(?:no|not|cannot|unable|without|won't|do not|don’t)\b.{0,65}\b(?:visa|sponsor)|(?:visa|sponsor).{0,65}\b(?:not available|not provided|unavailable|cannot|do not|not offered|without)\b/i.test(s));
+ const conditional=relevant.find(s=>/may|might|case.by.case|depending|subject to|if eligible|consider|where applicable/i.test(s));
+ if(denied)return {sponsor:sponsorship[2],evidence:denied};
+ if(conditional&&offered)return {sponsor:sponsorship[3],evidence:conditional};
+ if(offered&&/(?:we (?:can |will )?(?:offer|provide|sponsor)|visa (?:sponsorship|support) (?:is |will be )?(?:available|provided|offered)|(?:offer|provide) visa (?:sponsorship|support))/i.test(offered))return {sponsor:sponsorship[1],evidence:offered};
+ return relevant.length?{sponsor:sponsorship[3],evidence:relevant[0]}:{sponsor:sponsorship[0],evidence:''};
+}
+
 function screenPosting(job){
  const text=job.description||'';
  const {titleMatch,keywords,hasKeywords,matches}=matchSearchProfile(job.role,text);
@@ -49,6 +63,6 @@ intake.onsubmit=e=>{
  e.preventDefault();
  const data=Object.fromEntries(new FormData(intake));
  if(!formURL(data.url)){notify('Enter an HTTPS posting URL.');return;}
- const status=classify(data.description);
+ const status=classifySponsorship(data.description);
  edit('jobs',{...data,...status,stage:'Saved',sourceCheck:'Unverified'},true);
 };
