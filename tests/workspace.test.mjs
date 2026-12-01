@@ -78,6 +78,28 @@ test('listing and document approvals gate the application workspace', () => {
   `);
 });
 
+test('form-only recruiters get an approved document and Chrome helper route', () => {
+  openWorkspace()(`
+    const recruiter=state.recruiters[0];
+    recruiter.email='';
+    recruiter.portal='https://recruiter.example/apply';
+    startDraft(recruiter,true);
+    assert.equal(activeDraft,'cv');
+    assert.equal($('form-submission').hidden,false);
+    assert.equal($('open-email').hidden,true);
+    assert.equal($('recruiter-autofill').disabled,true);
+    for(const kind of ['cv','letter']){selectDraft(kind);$('approve-part').onclick();}
+    assert.equal($('review-state').textContent,'2 of 2 approved');
+    assert.equal($('recruiter-autofill').disabled,false);
+    assert.equal(applicationProfile(packFormRoute(pack)).targetOrigin,'https://recruiter.example');
+    $('draft-text').oninput({target:{value:'Revised cover letter'}});
+    assert.equal($('recruiter-autofill').disabled,true);
+    assert.equal(packFormRoute({...pack,to:'apply@example.com'}),'');
+    assert.equal(packFormRoute({...pack,portal:'http://recruiter.example/apply'}),'');
+    assert.equal(packFormRoute({...pack,data:{...pack.data,audience:'company'}}),'');
+  `);
+});
+
 test('PDF export removes duplicate profiles and EML includes the PDF attachment', () => {
   openWorkspace()(`
     startDraft(state.recruiters[0],true);

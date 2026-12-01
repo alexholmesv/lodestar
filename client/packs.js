@@ -5,23 +5,27 @@ let pack=null;
 const form=$('draft-form');
 function listPacks(){
  const list=$('pack-list');list.replaceChildren(new Option('New application',''));
- for(const item of state.packs)list.add(new Option([item.data.contact,item.data.company,item.data.role,item.approved?'Approved':'Draft'].filter(Boolean).join(' · '),item.id));
+ for(const item of state.packs)list.add(new Option([item.data.contact,item.data.company,item.data.role,packRouteApproved(item)?'Approved':'Draft'].filter(Boolean).join(' · '),item.id));
  list.value=pack?.id||'';
 }
 function snapshot(item){return JSON.stringify([item.to||item.portal||'',item.subject,item.data,item.text.email,item.text.letter,item.text.cv]);}
 function updateApproval(){
- const complete=docKinds.every(k=>isApproved(pack,k));
- const count=docKinds.filter(k=>isApproved(pack,k)).length;
- $('review-state').textContent=count+' of 3 approved';
+ const portalOnly=Boolean(packFormRoute(pack));
+ const required=packDocumentKinds(pack);
+ const complete=packRouteApproved(pack);
+ const count=required.filter(kind=>isApproved(pack,kind)).length;
+ $('review-state').textContent=count+' of '+required.length+' approved';
  const names={email:'email',letter:'cover letter',cv:'CV'};
  $('approve-part').textContent=isApproved(pack,activeDraft)?'Approved · '+names[activeDraft]:'Approve '+names[activeDraft];
  $('approve-part').disabled=Boolean(pack.sentId)||isApproved(pack,activeDraft);
- const portalOnly=!pack.to&&pack.portal;
- const autofill=$('recruiter-autofill');
- if(autofill)autofill.disabled=!isApproved(pack,'cv')||!isApproved(pack,'letter');
+ $('form-submission').hidden=!portalOnly;
+ $('mail-fields').hidden=portalOnly;
+ $('review-email-tab').hidden=portalOnly;
  $('pack-to').required=!portalOnly;
- $('open-email').disabled=!complete;
- $('open-email').textContent=portalOnly?'Download CV and letter':'Download email with attachments';
+ $('open-email').hidden=portalOnly;
+ $('open-email').disabled=!complete||!pack.to?.trim();
+ $('open-submission-site').textContent=pack.data.audience==='recruiter'?'Open recruiter site':'Open employer form';
+ for(const id of ['download-form-cv','download-form-letter','recruiter-autofill'])$(id).disabled=!complete;
 
 }
 function persistPack(){
@@ -47,19 +51,11 @@ function openPack(item){
  for(const id of ['pack-to','pack-subject','save-pack'])$(id).disabled=Boolean(item.sentId);
  drafts=item.text;$('pack-to').value=item.to;$('pack-subject').value=item.subject;$('draft-output').hidden=false;
  $('route-detail').replaceChildren();
- if(item.portal){
+ if(formURL(item.portal)&&!packFormRoute(item)){
   $('route-detail').append(link('Open candidate submission page',item.portal));
-  if(item.record?.startsWith('recruiter:')){
-   const autofill=button('Copy autofill profile',async()=>{
-    if(pack?.id!==item.id||!isApproved(item,'cv')||!isApproved(item,'letter'))return;
-    await copyAutofillProfile(item.portal);
-   });
-   autofill.id='recruiter-autofill';
-   $('route-detail').append(document.createTextNode(' '),autofill);
-  }
  }
  if(item.source)$('route-detail').append(document.createTextNode(' '),link('Published contact details',item.source));
- selectDraft('email');listPacks();updateApproval();show('studio');
+ selectDraft(packFormRoute(item)?'cv':'email');listPacks();updateApproval();show('studio');
 }
 function resetPack(){pack=null;drafts=null;form.reset();syncLanguage();$('draft-output').hidden=true;listPacks();}
 $('pack-list').onchange=e=>{const found=state.packs.find(item=>item.id===e.target.value);if(found)openPack(found);else resetPack();};
@@ -89,7 +85,8 @@ $('save-pack').onclick=()=>{
  $('review-state').textContent=kept?(hostedDemo?'Draft saved temporarily in this browser.':'Draft saved locally.'):'Draft kept on this page only.';
 };
 $('approve-part').onclick=()=>{
- if(!$('pack-to').reportValidity()||!$('pack-subject').reportValidity()||!pack.text[activeDraft].trim())return;
+ if(!packDocumentKinds(pack).includes(activeDraft)||!pack.text[activeDraft].trim())return;
+ if(!packFormRoute(pack)&&(!$('pack-to').reportValidity()||!$('pack-subject').reportValidity()))return;
  if(activeDraft!=='email'){
   const issue=documentIssue(pack.text[activeDraft],activeDraft);
   if(issue){notify(issue);return;}
@@ -106,14 +103,30 @@ $('approve-part').onclick=()=>{
   pack.text.email=signedEmail(pack.text.email);selectDraft('email');persistPack();notify('Signature restored. Review the email before approving.');return;
  }
  pack.reviews||={};pack.reviews[activeDraft]=approvalValue(pack,activeDraft);
- pack.approved=docKinds.every(k=>isApproved(pack,k))?snapshot(pack):null;
+ pack.approved=packRouteApproved(pack)?snapshot(pack):null;
  persistPack();
 };
+$('open-submission-site').onclick=()=>{
+ const portal=packFormRoute(pack);
+ if(portal)window.open(portal,'_blank','noopener,noreferrer');
+};
+$('download-form-cv').onclick=()=>{
+ if(!packFormRoute(pack)||!packRouteApproved(pack))return;
+ try{download('Jamie-Morgan-CV.pdf','application/pdf',cvPdf(pack.text.cv));}
+ catch(error){notify(error.message);}
+};
+$('download-form-letter').onclick=()=>{
+ if(!packFormRoute(pack)||!packRouteApproved(pack))return;
+ download('Jamie-Morgan-Cover-Letter.docx','application/vnd.openxmlformats-officedocument.wordprocessingml.document',wordDocument(pack.text.letter));
+};
+$('recruiter-autofill').onclick=()=>{
+ const portal=packFormRoute(pack);
+ if(portal&&packRouteApproved(pack))return copyAutofillProfile(portal);
+};
 $('open-email').onclick=()=>{
- if(!pack||!docKinds.every(k=>isApproved(pack,k)))return;
- if(!pack.to&&pack.portal){download('Jamie-Morgan-Application.docx','application/vnd.openxmlformats-officedocument.wordprocessingml.document',wordDocument(pack.text.letter+'\n\n'+pack.text.cv));return;}
+ if(!pack?.to?.trim()||!docKinds.every(kind=>isApproved(pack,kind)))return;
  try{download('Jamie-Morgan-Application.eml','message/rfc822',reviewedMessage(pack,true));}
- catch(e){notify(e.message);}
+ catch(error){notify(error.message);}
 };
 function hydrate(item){
  if(item.sentId)return;

@@ -3,10 +3,6 @@ const formDocumentType='application/vnd.openxmlformats-officedocument.wordproces
 function listingSnapshot(job){
  return JSON.stringify([job.role,job.company,job.market,job.url,job.description,job.sponsor,job.evidence,job.sourceCheck,job.officialUrl,job.sourceNote]);
 }
-function formURL(value){
- try{const url=new URL(value);if(url.protocol==='https:'&&!url.username&&!url.password)return url.href;}catch{}
- return '';
-}
 function applicationState(job){
  const item=state.packs.find(p=>p.record==='job:'+job.id);
  const listing=job.listingApproval===listingSnapshot(job);

@@ -117,3 +117,6 @@ dialog::backdrop { background: #080605cf; }
  #draft-tabs, #cv-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
  #toast { left: 1rem; }
 }
+
+.submission-route { border-left: 3px solid #ff9559; padding: .5rem 1rem; margin-block: 1rem; }
+.submission-route h3 { margin: 0; }
