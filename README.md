@@ -2,7 +2,7 @@
 
 English · [Español](README.es.md)
 
-A job-search workspace for technical project managers. It brings recruiter outreach, vacancy screening, and application documents into one review workflow.
+Lodestar is a job-search workspace for any profession. Start with **Opportunities → Job search profile** to set your target role, alternate titles, keywords, and location. Lodestar uses that profile to tailor search links and vacancy matching, and brings recruiter outreach and application documents into the same workflow. The fictional demo uses technical project management as an example.
 
 The public edition is a self-contained portfolio demo. It opens with a fictional candidate, two recruiter records, and a sample vacancy. You can run it locally without API keys or a database.
 
