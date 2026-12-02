@@ -25,3 +25,5 @@ jobs:
           done
       - name: Run workspace tests
         run: node --test
+      - name: Smoke-test the personal ZIP
+        run: python3 -B packaging/check.py

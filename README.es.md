@@ -14,6 +14,14 @@ La demo pública incluye una persona candidata ficticia, dos contactos de selecc
 
 El Familiar de Kotodama sirve como demostración del portafolio y utiliza datos ficticios. La edición descargable para uso personal se publicará en GitHub Releases. Funcionará de forma independiente de Kotodama, con su propio espacio de trabajo local. Por ahora, puedes ejecutar el repositorio en local siguiendo los pasos que se indican a continuación.
 
+## Abrir el ZIP de uso personal
+
+Descomprime el ZIP antes de abrir Lodestar. En la carpeta descomprimida, haz doble clic en **Open Lodestar.command** en Mac o en **Open Lodestar.cmd** en Windows. El iniciador abre la aplicación en el navegador. Deja abierta la ventana del iniciador mientras uses Lodestar. Si te pide Python, instala [Python 3](https://www.python.org/downloads/) y vuelve a intentarlo.
+
+El iniciador utiliza siempre la misma dirección local. Tus datos estarán disponibles cuando vuelvas a abrir la aplicación con el mismo perfil del navegador. Usa **Export backup** antes de borrar los datos del navegador o cambiar de ordenador.
+
+Para generar el ZIP, ejecuta `python3 packaging/build.py dist/Lodestar.zip`. Compruébalo con `python3 packaging/check.py`.
+
 ## Ejecutar en local
 
 La aplicación se abre en el navegador. La configuración actual utiliza Python para iniciarla en tu ordenador. Puedes descargar los archivos sin cuenta de GitHub y sin instalar Git.

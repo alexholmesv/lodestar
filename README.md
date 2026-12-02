@@ -14,6 +14,14 @@ The public edition is a self-contained portfolio demo. It opens with a fictional
 
 The Kotodama Familiar is the portfolio demo and uses fictional records. A downloadable personal edition is planned for GitHub Releases. It will run independently of Kotodama, with its own local workspace. For now, the repository can be run locally using the steps below.
 
+## Open the personal ZIP
+
+Extract the ZIP before opening Lodestar. In the extracted folder, double-click **Open Lodestar.command** on Mac or **Open Lodestar.cmd** on Windows. The launcher opens the app in your browser. Leave the launcher window open while you use Lodestar. If the launcher asks for Python, install [Python 3](https://www.python.org/downloads/) and try again.
+
+The launcher keeps the same local address so your workspace is there when you reopen it in the same browser profile. Use **Export backup** before clearing browser data or moving to a different computer.
+
+Developers can build the ZIP with `python3 packaging/build.py dist/Lodestar.zip` and check it with `python3 packaging/check.py`.
+
 ## Run locally
 
 The current setup runs in your browser and uses Python to open the app on your computer. You can download the files without a GitHub account or Git.
