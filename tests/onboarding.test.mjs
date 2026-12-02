@@ -1,0 +1,83 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import { createContext, runInContext } from 'node:vm';
+
+const markup = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const scripts = ['workspace-storage.js', 'onboarding-preview.js'].map(name =>
+  readFileSync(new URL('../client/' + name, import.meta.url), 'utf8'));
+
+function openPreview(storage, now = 1000, hostname = 'demo.example.test') {
+  const elements = new Map([...markup.matchAll(/\bid="([^"]+)"/g)].map(([, id]) => [id, {
+    fields: {},
+    elements: { role: { focus() {} }, name: {}, background: {} },
+    focus() { this.focused = true; },
+    showModal() { this.open = true; },
+    addEventListener(event, callback) { this[event] = callback; }
+  }]));
+  const document = { documentElement: {}, getElementById: id => elements.get(id) };
+  const context = createContext({
+    document, URL, location: { hostname }, Date: { now: () => now },
+    FormData: class {
+      constructor(form) { this.fields = form.fields; }
+      [Symbol.iterator]() { return Object.entries(this.fields)[Symbol.iterator](); }
+    },
+    localStorage: {
+      getItem: key => storage.get(key) ?? null,
+      setItem: (key, value) => storage.set(key, value),
+      removeItem: key => storage.delete(key)
+    }
+  });
+  for (const script of scripts) runInContext(script, context);
+  return elements;
+}
+
+test('custom onboarding requires a role and keeps sample records out', () => {
+  const storage = new Map([['unrelated-browser-data', 'unrelated fixture']]);
+  const ui = openPreview(storage);
+  const event = { preventDefault() {} };
+  ui.get('setup').submit(event);
+  assert.match(ui.get('status').textContent, /Enter the role/);
+
+  ui.get('setup').fields = { role: ' Designer ', name: 'Fictional Alex' };
+  ui.get('setup').submit(event);
+  assert.equal(ui.get('target-role').textContent, 'Designer');
+  assert.equal(ui.get('example-listing').hidden, true);
+  assert.equal(ui.get('open-workspace').href, 'client/index.html');
+  assert.equal(storage.get('unrelated-browser-data'), 'unrelated fixture');
+});
+
+test('Spanish sample setup reopens and expires after seven days', () => {
+  const storage = new Map();
+  const ui = openPreview(storage);
+  ui.get('language').value = 'es';
+  ui.get('language').change();
+  assert.equal(ui.get('start').textContent, 'Empezar mi búsqueda');
+  ui.get('sample').click();
+  assert.equal(ui.get('example-listing').hidden, false);
+  assert.equal(openPreview(storage, 2000).get('workspace-title').textContent, 'Tu búsqueda');
+
+  const expired = openPreview(storage, 1000 + 7 * 24 * 60 * 60 * 1000);
+  assert.equal(expired.get('welcome').hidden, false);
+  assert.equal(storage.size, 0);
+});
+
+test('privacy details open on request, follow the UI language and return focus', () => {
+  const ui = openPreview(new Map());
+  const link = ui.get('privacy-open');
+  const dialog = ui.get('privacy-dialog');
+  assert.equal(dialog.open, undefined);
+  link.click();
+  assert.equal(dialog.open, true);
+  assert.match(ui.get('privacy-storage').textContent, /7 days/);
+  ui.get('language').value = 'es';
+  ui.get('language').change();
+  assert.equal(ui.get('privacy-title').textContent, 'Información de privacidad');
+  dialog.close();
+  assert.equal(link.focused, true);
+});
+
+test('the installed edition explains that data stays until cleared', () => {
+  const ui = openPreview(new Map(), 1000, 'localhost');
+  assert.match(ui.get('privacy-storage').textContent, /until you clear them/);
+});
