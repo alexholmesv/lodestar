@@ -16,13 +16,22 @@ function guessMarket(location,description){
 let currentBoardScan = 0;
 
 async function checkCompanyBoard(company, button) {
- const slug=companyBoardSlug(company);
- if(!slug)return;
+ const feed=companyCareersFeed(company);
+ if(!feed)return;
  show('jobs');
- await scanGreenhouseBoard(slug,button,company);
+ await scanCareersFeed(feed,button,company);
 }
 
-async function scanGreenhouseBoard(slug,submit,company) {
+function scanGreenhouseBoard(slug,submit,company) {
+ return scanCareersFeed({provider:'greenhouse',slug},submit,company);
+}
+
+async function scanCareersFeed(feed,submit,company) {
+ const {provider,slug}=feed;
+ const isAshby=provider==='ashby';
+ const feedKey=careersFeedKey(feed);
+ const endpoint=isAshby?'https://api.ashbyhq.com/posting-api/job-board/'+encodeURIComponent(slug):
+  'https://boards-api.greenhouse.io/v1/boards/'+encodeURIComponent(slug)+'/jobs?content=true';
  const status=$('scan-status'),results=$('scan-results');
  if(submit.disabled)return;
  const scan=++currentBoardScan;
@@ -30,7 +39,7 @@ async function scanGreenhouseBoard(slug,submit,company) {
  results.replaceChildren();
  status.textContent=company?'Checking '+company.name+' careers…':'Scanning public postings…';
  try{
-  const response=await fetch('https://boards-api.greenhouse.io/v1/boards/'+encodeURIComponent(slug)+'/jobs?content=true',{signal:AbortSignal.timeout(15000)});
+  const response=await fetch(endpoint,{signal:AbortSignal.timeout(15000)});
   if(!response.ok)throw Error('HTTP '+response.status);
   const data=await response.json();
   if(scan!==currentBoardScan)return;
@@ -38,12 +47,16 @@ async function scanGreenhouseBoard(slug,submit,company) {
   const profile=getSearchProfile();
   const matching=[];
   for(const posting of data.jobs){
-   if(typeof posting?.title!=='string'||!formURL(posting.absolute_url))continue;
-   const description=boardDescription(posting.content);
+   if(typeof posting?.title!=='string'||(isAshby&&posting.isListed!==true))continue;
+   const listingURL=formURL(isAshby?posting.jobUrl:posting.absolute_url);
+   if(!listingURL)continue;
+   const description=isAshby&&typeof posting.descriptionPlain==='string'?posting.descriptionPlain:
+    boardDescription(isAshby?posting.descriptionHtml:posting.content);
    if(!matchSearchProfile(posting.title,description,profile).matches)continue;
-   const location=posting.location?.name||'';
+   const location=(isAshby?posting.location:posting.location?.name)||'';
    matching.push({role:posting.title,company:company?.name||posting.company_name||slug,
-    market:guessMarket(location,description),url:posting.absolute_url,description,stage:'Saved',location,
+    market:guessMarket([location,posting.address?.postalAddress?.addressCountry].filter(Boolean).join(' '),isAshby?'':description),
+    url:listingURL,officialUrl:isAshby?formURL(posting.applyUrl):'',description,stage:'Saved',location,
     ...classifySponsorship(description)});
   }
   const hits=prioritiseCompanyJobs(matching,state.companies,true);
@@ -60,8 +73,8 @@ async function scanGreenhouseBoard(slug,submit,company) {
    results.append(row);
   }
   const current=company&&state.companies.find(entry=>entry.id===company.id);
-  if(current&&companyBoardSlug(current)===slug){
-   current.boardCheck={slug,checkedAt:new Date().toISOString()};
+  if(current&&careersFeedKey(companyCareersFeed(current))===feedKey){
+   current.boardCheck={slug:feedKey,checkedAt:new Date().toISOString()};
    save();
   }
   status.textContent=hits.length+' potential matches across '+data.jobs.length+' public postings. Review location and visa wording before saving.';

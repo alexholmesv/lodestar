@@ -16,3 +16,7 @@ Este inventario cubre la aplicación pública, la extensión de Chrome, la confi
 | Kotodama Familiar | Alojamiento previsto para la demo. Verificar la raíz de publicación, las cabeceras y la revisión desplegada. La edición personal tendrá su propio método de inicio local. |
 
 Revisar el inventario antes de cada publicación y cada trimestre entre versiones. Para cualquier dependencia nueva, registrar su finalidad, versión o API, soporte oficial, compatibilidad y posible sustitución. Señalar las que pierdan soporte en los próximos 12 meses. Si el proveedor no publica un plazo, documentar la incertidumbre y comprobar una alternativa. Volver a probar el flujo afectado tras cada actualización.
+
+### Ashby
+
+La consulta de [ofertas públicas de Ashby](https://developers.ashbyhq.com/docs/public-job-posting-api) se inicia en el navegador. Si la fuente falla, se conserva la última comprobación correcta y se puede abrir la página de empleo.

@@ -41,6 +41,25 @@ function greenhouseBoardSlug(value = '') {
  return '';
 }
 
-function companyBoardSlug(company) {
- return greenhouseBoardSlug(company.board || company.careers);
+// A bare slug continues to mean Greenhouse. Ashby requires a supported HTTPS URL.
+function careersFeed(value='') {
+ try {
+  const url=new URL(value);
+  const parts=url.pathname.split('/').filter(Boolean);
+  if(url.protocol==='https:'&&!url.username&&!url.password&&!url.port){
+   const ashbySlug=url.hostname==='jobs.ashbyhq.com'?parts[0]:
+    url.hostname==='api.ashbyhq.com'&&parts[0]==='posting-api'&&parts[1]==='job-board'?parts[2]:'';
+   if(/^[a-z0-9_-]+$/i.test(ashbySlug||''))return {provider:'ashby',slug:ashbySlug};
+  }
+ }catch{}
+ const slug=greenhouseBoardSlug(value);
+ return slug?{provider:'greenhouse',slug}:null;
+}
+
+function companyCareersFeed(company) {
+ return careersFeed(company.board||company.careers);
+}
+
+function careersFeedKey(feed) {
+ return feed?.provider==='ashby'?'ashby:'+feed.slug:feed?.slug||'';
 }

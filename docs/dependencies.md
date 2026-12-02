@@ -16,3 +16,7 @@ Scope covers the public app, Chrome helper, local setup and CI. The browser app 
 | Kotodama Familiar | Planned host for the demo. Test the publish root, headers and deployed revision before launch. The personal edition has its own local launch path. |
 
 Check this inventory at each release and quarterly between releases. For new dependencies, record the purpose, version or API, official lifecycle or maintenance status, compatibility, and replacement path. Flag anything scheduled to lose support within 12 months. If an upstream publishes no support window, document that uncertainty and verify a fallback. Re-run the affected workflow after an update.
+
+### Ashby
+
+The browser requests the [Ashby public job feed](https://developers.ashbyhq.com/docs/public-job-posting-api) when the user checks a company. If the feed fails, the last successful check is kept and the careers page remains available.

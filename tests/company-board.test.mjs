@@ -29,6 +29,8 @@ test('company feed records only successful checks against the current board', as
   assert.equal(saved,1);
   assert.equal(company.boardCheck.slug,'example');
   assert.ok(Date.parse(company.boardCheck.checkedAt));
+  assert.equal(context.careersFeed('https://jobs.ashbyhq.com/Example').provider,'ashby');
+  assert.equal(context.careersFeed('https://jobs.ashbyhq.com.evil.test/Example'),null);
   const previous = company.boardCheck;
 
   response = {ok:false,status:503};
@@ -41,4 +43,32 @@ test('company feed records only successful checks against the current board', as
   await context.scanGreenhouseBoard('example',button,company);
   assert.equal(saved,1);
   assert.equal(company.boardCheck,previous);
+});
+
+test('Ashby shows only listed roles and keeps the separate employer application URL', async () => {
+  const role = {title:'Service Designer',location:'London',isListed:true,descriptionPlain:'Fictional description',
+    jobUrl:'https://jobs.ashbyhq.com/example/role',applyUrl:'https://jobs.ashbyhq.com/example/role/application'};
+  const elements = new Map(['scan-form','scan-status','scan-results'].map(id=>[id,{replaceChildren(){},append(row){this.row=row;}}]));
+  const element = () => ({append(...children){this.children=children;}});
+  let prepared;
+  const context = createContext({
+    URL, AbortSignal, $:id=>elements.get(id), state:{companies:[],jobs:[]}, node:element, link:element,
+    formURL:value=>value||'', getSearchProfile:()=>({role:'Designer'}), matchSearchProfile:()=>({matches:true}),
+    classifySponsorship:()=>({sponsor:'Unknown'}), button:(_label,click)=>({click}),
+    edit:(_kind,record)=>{prepared=record;},
+    fetch:async url=>{
+      assert.equal(url,'https://api.ashbyhq.com/posting-api/job-board/example');
+      return {ok:true,json:async()=>({jobs:[role,{...role,isListed:false}]})};
+    }
+  });
+  for(const name of ['target-companies.js','greenhouse-board.js']){
+    runInContext(readFileSync(new URL(name,client),'utf8'),context);
+  }
+  await context.scanCareersFeed(context.careersFeed('https://jobs.ashbyhq.com/example'),{});
+  assert.match(elements.get('scan-status').textContent,/1 potential matches across 2/);
+  elements.get('scan-results').row.children[1].click();
+  assert.equal(prepared.url,role.jobUrl);
+  assert.equal(prepared.officialUrl,role.applyUrl);
+  assert.equal(prepared.market,'United Kingdom');
+  assert.equal(prepared.sponsor,'Unknown');
 });

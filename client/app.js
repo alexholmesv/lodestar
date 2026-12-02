@@ -87,13 +87,13 @@ function companies(){
  const records=[...state.companies].sort((a,b)=>a.country.localeCompare(b.country)||a.name.localeCompare(b.name));
  table($('company-rows'),records.map(company=>[
   [node('strong',company.name),node('br'),node('small',company.focus||''),...(company.careers?[node('br'),link('Careers site',company.careers)]:[]),
-   ...(company.boardCheck?.slug===companyBoardSlug(company)&&company.boardCheck?.checkedAt?[node('br'),node('small','Careers feed checked '+company.boardCheck.checkedAt.slice(0,10))]:[])],
+   ...(company.boardCheck?.slug===careersFeedKey(companyCareersFeed(company))&&company.boardCheck?.checkedAt?[node('br'),node('small','Careers feed checked '+company.boardCheck.checkedAt.slice(0,10))]:[])],
   company.country,node('span',company.preference,'pill'),
   [node('strong',company.contact||'Contact to verify'),node('br'),node('small',[company.contactRole,company.email].filter(Boolean).join(' · ')),
    ...(company.source?[node('br'),link('Contact source',company.source)]:[]),
    ...(company.checked?[node('br'),node('small','Checked '+company.checked)]:[])],
   [button('Edit',()=>edit('companies',company)),
-   ...(companyBoardSlug(company)&&company.preference!=='Exclude'?[document.createTextNode(' '),button('Check careers feed',event=>checkCompanyBoard(company,event.currentTarget))]:[])]
+   ...(careersFeedKey(companyCareersFeed(company))&&company.preference!=='Exclude'?[document.createTextNode(' '),button('Check careers feed',event=>checkCompanyBoard(company,event.currentTarget))]:[])]
  ]),5,'No target companies yet.');
 }
 function jobs(){
@@ -116,7 +116,7 @@ $('query').oninput=recruiters;$('market').onchange=recruiters;$('jobs-market').o
 const sourceChecks=['Unverified','Matched on employer or authorised recruiter site','Verified official application form','Closed or removed','Company or listing details conflict'];
 const schemas={
  companies:[['name','Company name','text',true],['country','Country','text',true],['market','Opportunity market',markets],
-  ['focus','What the company does','area'],['careers','Careers page','url'],['board','Greenhouse board URL or slug'],['preference','Preference',companyPreferences],
+  ['focus','What the company does','area'],['careers','Careers page','url'],['board','Greenhouse or Ashby board URL'],['preference','Preference',companyPreferences],
   ['contact','Hiring contact'],['contactRole','Contact role'],['email','Published work email','email'],
   ['source','Contact source URL','url'],['checked','Last checked','date']],
  recruiters:[['company','Agency / company','text',true],['contact','Recruiter name'],['market','Market',markets],['focus','Specialty'],['email','Published email','email'],['portal','Application form URL (HTTPS)','url'],['url','Source URL','url'],['stage','Outreach stage',recruiterStages],['notes','Notes','area']],
@@ -135,7 +135,7 @@ $('record-form').onsubmit=e=>{
  e.preventDefault();const {kind,current,isNew,afterSave}=editing;
  const values=Object.fromEntries([...new FormData(e.currentTarget)].map(([key,value])=>[key,value.trim()]));
  if(kind==='recruiters'&&values.portal&&!formURL(values.portal)){notify('Use an HTTPS application form URL.');return;}
- if(kind==='companies'&&values.board&&!greenhouseBoardSlug(values.board)){notify('Use a Greenhouse board URL or slug.');return;}
+ if(kind==='companies'&&values.board&&!careersFeed(values.board)){notify('Use a Greenhouse or Ashby board URL.');return;}
  if(kind==='companies'&&state.companies.some(company=>company.id!==current.id&&companyKey(company.name,company.market)===companyKey(values.name,values.market))){notify('This company is already tracked in that market.');return;}
  if(kind==='jobs'&&values.sponsor!==sponsorship[0]&&!values.evidence){notify('Add source evidence for this sponsorship status.');return;}
  const duplicate=isNew&&kind==='jobs'&&values.url&&state.jobs.some(j=>j.url===values.url);
