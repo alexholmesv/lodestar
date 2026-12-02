@@ -15,6 +15,14 @@
 - Make onboarding, search, application review, install instructions and error states available in English and Spanish. Keep both documentation versions aligned. Use the existing dark theme and improve hierarchy, mobile layout, empty states and keyboard interaction.
 - Production release requires a build verified from the staging branch and a go/no-go review. LinkedIn publication follows production verification.
 
+## Target Companies
+
+1. **Company index.** Save companies by country, with what they do, why they fit, their careers page, and the hiring contact's role, published work email, source and last-checked date where known. Use Priority, Watch or Exclude. Rank priority matches first and omit excluded companies from new discovery while retaining tracked records.
+2. **Discovery and scheduled refresh.** Start with employer careers pages and supported feeds. Use public professional profiles and authorised integrations for relevant recruiters or hiring managers. Record where each detail came from and when it was checked. Queue changes for review and keep the last known details if a source is unavailable. Leave unverified contact details blank.
+3. **Opportunity alerts.** Prioritise verified openings at saved priority companies. Retain the source and sponsorship evidence for each vacancy. Test country matching, stale sources, duplicate listings, and preservation of user edits. Keep scheduled checks and notifications optional.
+
+The current slice covers the manual index and ranking. Automated discovery and refresh depend on supported sources and a place to run scheduled checks.
+
 ## Delivery sequence
 
 | Phase | Work and proposed GitHub commits | Evidence required to advance |

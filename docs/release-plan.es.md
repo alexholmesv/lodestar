@@ -14,3 +14,11 @@ La demo de portafolio se alojará en Kotodama con datos ficticios. Guarda cambio
 El inventario bilingüe de dependencias registra los plazos de soporte. La revisión de privacidad documentará el almacenamiento, las copias de seguridad, las solicitudes externas, los registros del alojamiento y las obligaciones aplicables. El escáner de Greenhouse se verificará por separado frente a la política de alojamiento del Familiar.
 
 **Estado.** Las pruebas iniciales, la separación del almacenamiento y las comprobaciones de mantenimiento están en ramas de revisión. Quedan pendientes las comprobaciones de GitHub, las pruebas en navegador y la verificación de instalación y despliegue. La estimación inicial es de 12 a 15 días laborables, sujeta al acceso a los entornos y a los resultados de las pruebas.
+
+## Empresas objetivo
+
+1. **Índice de empresas.** Guarda las empresas por país, con su actividad, el motivo por el que te interesan y su página de empleo. Añade el cargo, el correo profesional publicado, la fuente y la fecha de comprobación del contacto cuando estén disponibles. Marca cada empresa como prioritaria, en seguimiento o excluida. Las prioritarias aparecen primero. Las excluidas se omiten en las nuevas búsquedas y se conservan en el historial.
+2. **Búsqueda y actualización programada.** Empieza por las páginas de empleo de las empresas y las fuentes compatibles. Consulta perfiles profesionales públicos e integraciones autorizadas para encontrar a la persona adecuada. Registra la fuente y la fecha de cada comprobación. Deja los cambios pendientes de revisión y conserva los datos anteriores si falla una fuente. Deja en blanco los datos de contacto sin verificar.
+3. **Avisos de ofertas.** Da prioridad a las ofertas verificadas de empresas prioritarias. Conserva la fuente y las pruebas sobre patrocinio de visado de cada oferta. Prueba las coincidencias por país, las fuentes desactualizadas, los duplicados y la conservación de los cambios del usuario. Mantén opcionales las comprobaciones programadas y los avisos.
+
+La primera entrega cubre el índice manual y el orden de las ofertas. Las actualizaciones automáticas dependen de las fuentes disponibles y de dónde se ejecuten las comprobaciones.

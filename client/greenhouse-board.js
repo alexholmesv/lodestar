@@ -23,13 +23,19 @@ $('scan-form').onsubmit=async e=>{
   if(!response.ok)throw Error('HTTP '+response.status);
   const data=await response.json();
   const profile=getSearchProfile();
-  const hits=data.jobs.map(job=>({job,description:boardDescription(job.content)}))
-   .filter(({job,description})=>matchSearchProfile(job.title,description,profile).matches);
-  for(const {job:j,description} of hits){
-   const location=j.location?.name||'',market=guessMarket(location,description),company=j.company_name||slug;
-   const record={role:j.title,company,market,url:j.absolute_url,description,stage:'Saved',...classifySponsorship(description)};
+  const matching=[];
+  for(const posting of data.jobs){
+   const description=boardDescription(posting.content);
+   if(!matchSearchProfile(posting.title,description,profile).matches)continue;
+   const location=posting.location?.name||'';
+   matching.push({role:posting.title,company:posting.company_name||slug,
+    market:guessMarket(location,description),url:posting.absolute_url,description,stage:'Saved',location,
+    ...classifySponsorship(description)});
+  }
+  const hits=prioritiseCompanyJobs(matching,state.companies,true);
+  for(const {location,...record} of hits){
    const row=node('div',undefined,'record'),info=node('div');
-   info.append(link(j.title,j.absolute_url),node('p',[location,record.sponsor].filter(Boolean).join(' · '),'muted'));
+   info.append(link(record.role,record.url),node('p',[location,record.sponsor].filter(Boolean).join(' · '),'muted'));
    if(record.evidence)info.append(node('small',record.evidence,'evidence'));
    row.append(info,button('Review & save',()=>edit('jobs',record,true)));results.append(row);
   }

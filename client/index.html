@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#100e0d"><title>Lodestar | Job Search &amp; Applications</title><link rel="stylesheet" href="style.css"><script defer src="workspace-storage.js"></script><script defer src="app.js"></script><script defer src="personal-profile.js"></script><script defer src="contacts.js"></script><script defer src="outreach.js"></script><script defer src="cv-pdf.js"></script><script defer src="mail-format.js"></script><script defer src="submission-route.js"></script><script defer src="packs.js"></script><script defer src="discovery.js"></script><script defer src="applications.js"></script><script defer src="screening.js"></script><script defer src="search-profile.js"></script><script defer src="greenhouse-board.js"></script></head>
-<body><aside><div class="brand"><span aria-hidden="true">✦</span> Lodestar</div><nav aria-label="Workspace"><button data-tab="recruiters" aria-current="page">Recruiters</button><button data-tab="jobs">Opportunities</button><button data-tab="applications">Applications</button><button data-tab="studio">Application studio</button><button data-tab="profile">CV library</button><button data-tab="about">About</button><a class="setup-link" href="../index.html">Workspace setup</a></nav><div class="sidefoot">Lodestar</div></aside>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#100e0d"><title>Lodestar | Job Search &amp; Applications</title><link rel="stylesheet" href="style.css"><script defer src="workspace-storage.js"></script><script defer src="target-companies.js"></script><script defer src="app.js"></script><script defer src="personal-profile.js"></script><script defer src="contacts.js"></script><script defer src="outreach.js"></script><script defer src="cv-pdf.js"></script><script defer src="mail-format.js"></script><script defer src="submission-route.js"></script><script defer src="packs.js"></script><script defer src="discovery.js"></script><script defer src="applications.js"></script><script defer src="screening.js"></script><script defer src="search-profile.js"></script><script defer src="greenhouse-board.js"></script></head>
+<body><aside><div class="brand"><span aria-hidden="true">✦</span> Lodestar</div><nav aria-label="Workspace"><button data-tab="recruiters" aria-current="page">Recruiters</button><button data-tab="companies">Target companies</button><button data-tab="jobs">Opportunities</button><button data-tab="applications">Applications</button><button data-tab="studio">Application studio</button><button data-tab="profile">CV library</button><button data-tab="about">About</button><a class="setup-link" href="../index.html">Workspace setup</a></nav><div class="sidefoot">Lodestar</div></aside>
 <main>
 <section id="demo-notice" class="panel" aria-labelledby="demo-notice-title" hidden>
  <h2 id="demo-notice-title">Demo only</h2>
@@ -15,6 +15,16 @@
 <header><div><p class="eyebrow" id="candidate-name">JAMIE MORGAN</p><h1 id="page-title">Recruiter pipeline</h1><p id="subtitle">Build relationships with technology recruiters across your target markets.</p></div><div><p id="sync-status" role="status">Local browser storage</p><button class="outline" id="backup">Export backup</button></div></header>
 
 <section id="recruiters"><div class="metrics" id="metrics"></div><div class="panel"><div class="toolbar"><h2>Recruiter directory</h2><button class="primary" id="add-recruiter">Add recruiter</button></div><p id="sample-recruiter-note" class="muted">Fictional recruiter contacts for exploring the workflow.</p><div class="filters"><input id="query" type="search" placeholder="Search recruiters" aria-label="Search recruiters"><select id="market" aria-label="Filter recruiter market"><option value="">All markets</option></select><button class="outline" id="export">Export CSV</button></div><div class="scroll"><table><thead><tr><th>Recruiter / agency</th><th>Market</th><th>Focus</th><th>Outreach</th><th>Actions</th></tr></thead><tbody id="recruiter-rows"></tbody></table></div></div></section>
+<section id="companies" hidden>
+ <div class="panel">
+  <div class="toolbar"><h2>Company index</h2><button class="primary" id="add-company">Add company</button></div>
+  <p class="muted">Add companies you want to follow. Priority companies appear first in Opportunities. Excluded companies stay in your index.</p>
+  <div class="scroll"><table>
+   <thead><tr><th>Company</th><th>Country</th><th>Preference</th><th>Hiring contact</th><th>Actions</th></tr></thead>
+   <tbody id="company-rows"></tbody>
+  </table></div>
+ </div>
+</section>
 <section id="jobs" hidden>
 <div class="panel"><h2>Job search profile</h2>
 <form id="search-profile" class="grid">

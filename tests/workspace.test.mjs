@@ -194,3 +194,20 @@ test('custom onboarding isolates sample data and generates drafts from the candi
   storage.set('lodestar-setup-v1:local', JSON.stringify({profile:{mode:'sample',role:'Product Manager'}}));
   assert.equal(openWorkspace({ storage })('state.recruiters[0].company'), 'Sample Technical Search');
 });
+test('target companies prioritise matching markets and exclude only from discovery', () => {
+  openWorkspace()(`
+    const targetFixtures=[{name:'Example Studio',market:'Spain',preference:'Priority'},
+      {name:'Example Studio',market:'Japan',preference:'Exclude'}];
+    const postings=[
+      {role:'US lead',company:'Example Studio',market:'Other non-EU'},
+      {role:'Tokyo lead',company:'Example Studio',market:'Japan'},
+      {role:'Barcelona lead',company:' example   studio ',market:'Spain'}
+    ];
+    assert.equal(state.companies.length,0);
+    assert.deepEqual(prioritiseCompanyJobs(postings,targetFixtures).map(job=>job.role),
+      ['Barcelona lead','US lead','Tokyo lead']);
+    assert.deepEqual(prioritiseCompanyJobs(postings,targetFixtures,true).map(job=>job.role),
+      ['Barcelona lead','US lead']);
+    assert.equal(postings.length,3);
+  `);
+});
