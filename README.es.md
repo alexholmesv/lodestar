@@ -48,6 +48,8 @@ Para detener la aplicación, vuelve a esa ventana y pulsa **Ctrl+C**. Para abrir
 
 Si el comando indica que falta Python, instala [Python 3](https://www.python.org/downloads/), vuelve a abrir Terminal o el Símbolo del sistema e inténtalo otra vez. Si el navegador muestra una lista de archivos o un error 404, comprueba que has iniciado la aplicación desde la carpeta que contiene `client`.
 
+En **Target companies**, añade la URL pública o el identificador de Greenhouse de una empresa. **Check careers feed** muestra las ofertas que coinciden con tu búsqueda y registra la última consulta completada. Revisa la oferta y la información sobre patrocinio de visado antes de guardarla.
+
 ## Configurar tu búsqueda
 
 En la pantalla de bienvenida, indica el puesto que buscas o elige **Probar con datos de ejemplo**. Tu espacio personal empieza vacío. Para preparar una candidatura, abre **CV library** y guarda tu perfil. Los borradores se crean con la experiencia y los datos de contacto de ese perfil.

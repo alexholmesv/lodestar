@@ -48,6 +48,8 @@ To stop it, return to that window and press **Ctrl+C**. To use it again, repeat 
 
 If the command says Python is missing, install [Python 3](https://www.python.org/downloads/), reopen Terminal or Command Prompt, and try again. If the browser shows a list of files or a 404, check that you started from the folder containing `client`.
 
+In **Target companies**, add a public Greenhouse board URL or slug to a company. **Check careers feed** shows openings that match your search and records the last successful check. Review the listing and sponsorship evidence before saving.
+
 ## Search for your own role
 
 On the welcome screen, enter a target role or choose **Try with sample data**. Your own workspace starts empty. Before drafting an application, open **CV library** and save a candidate profile. The profile supplies the experience and contact details for your drafts.
