@@ -2,9 +2,9 @@
 
 English · [Español](README.es.md)
 
-A job-search workspace for technical project managers. It brings recruiter outreach, vacancy screening, and application documents into one review workflow.
+Lodestar brings recruiter outreach, job screening, and application documents into one workspace. Set your own target role, organise your search, and review each application before sending it.
 
-The public edition is a self-contained portfolio demo. It opens with a fictional candidate, two recruiter records, and a sample vacancy. You can run it locally without API keys or a database.
+A well-organised job search should be within reach of anyone. Lodestar is built to be free to use, with a personal edition you can run on your own computer. You can try the public demo with sample data or start with your own search. The core workflow runs without API keys or a database.
 
 ## Review the project
 
