@@ -26,25 +26,15 @@ function scanGreenhouseBoard(slug,submit,company) {
  return scanCareersFeed({provider:'greenhouse',slug},submit,company);
 }
 
-async function scanCareersFeed(feed,submit,company) {
+async function readCareersFeed(feed,company,profile=getSearchProfile()) {
  const {provider,slug}=feed;
  const isAshby=provider==='ashby';
- const feedKey=careersFeedKey(feed);
  const endpoint=isAshby?'https://api.ashbyhq.com/posting-api/job-board/'+encodeURIComponent(slug):
   'https://boards-api.greenhouse.io/v1/boards/'+encodeURIComponent(slug)+'/jobs?content=true';
- const status=$('scan-status'),results=$('scan-results');
- if(submit.disabled)return;
- const scan=++currentBoardScan;
- submit.disabled=true;
- results.replaceChildren();
- status.textContent=company?'Checking '+company.name+' careers…':'Scanning public postings…';
- try{
   const response=await fetch(endpoint,{signal:AbortSignal.timeout(15000)});
   if(!response.ok)throw Error('HTTP '+response.status);
   const data=await response.json();
-  if(scan!==currentBoardScan)return;
   if(!Array.isArray(data.jobs))throw Error('Unexpected board response');
-  const profile=getSearchProfile();
   const matching=[];
   for(const posting of data.jobs){
    if(typeof posting?.title!=='string'||(isAshby&&posting.isListed!==true))continue;
@@ -59,6 +49,20 @@ async function scanCareersFeed(feed,submit,company) {
     url:listingURL,officialUrl:isAshby?formURL(posting.applyUrl):'',description,stage:'Saved',location,
     ...classifySponsorship(description)});
   }
+ return {matching,total:data.jobs.length};
+}
+
+async function scanCareersFeed(feed,submit,company) {
+ const feedKey=careersFeedKey(feed);
+ const status=$('scan-status'),results=$('scan-results');
+ if(submit.disabled)return;
+ const scan=++currentBoardScan;
+ submit.disabled=true;
+ results.replaceChildren();
+ status.textContent=company?'Checking '+company.name+' careers…':'Scanning public postings…';
+ try{
+  const {matching,total}=await readCareersFeed(feed,company);
+  if(scan!==currentBoardScan)return;
   const hits=prioritiseCompanyJobs(matching,state.companies,true);
   for(const {location,...record} of hits){
    const row=node('div',undefined,'record'),info=node('div');
@@ -77,7 +81,7 @@ async function scanCareersFeed(feed,submit,company) {
    current.boardCheck={slug:feedKey,checkedAt:new Date().toISOString()};
    save();
   }
-  status.textContent=hits.length+' potential matches across '+data.jobs.length+' public postings. Review location and visa wording before saving.';
+  status.textContent=hits.length+' potential matches across '+total+' public postings. Review location and visa wording before saving.';
  }catch(error){
   if(scan===currentBoardScan)status.textContent='Could not read this board. Your previous successful check is unchanged.';
  }finally{

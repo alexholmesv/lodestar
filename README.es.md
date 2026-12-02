@@ -50,6 +50,8 @@ Si el comando indica que falta Python, instala [Python 3](https://www.python.org
 
 En **Target companies**, añade la URL pública de Greenhouse o Ashby de una empresa. **Check careers feed** muestra las ofertas que coinciden con tu búsqueda y registra la última consulta completada. Revisa la oferta y la información sobre patrocinio de visado antes de guardarla.
 
+Pulsa **Check priority companies** para buscar ofertas entre tus empresas prioritarias. También puedes activar una consulta diaria mientras Lodestar está abierto. El navegador conserva los últimos resultados aunque falle una fuente.
+
 ## Configurar tu búsqueda
 
 En la pantalla de bienvenida, indica el puesto que buscas o elige **Probar con datos de ejemplo**. Tu espacio personal empieza vacío. Para preparar una candidatura, abre **CV library** y guarda tu perfil. Los borradores se crean con la experiencia y los datos de contacto de ese perfil.

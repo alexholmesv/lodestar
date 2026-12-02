@@ -34,6 +34,7 @@ function openWorkspace({ hostname = 'localhost', storage = new Map(), now = 1000
   const elements = new Map(ids.map(id => [id, new TestElement()]));
   const document = {
     getElementById: id => elements.get(id) ?? null,
+    addEventListener() {},
     createElement: () => new TestElement(),
     createTextNode: value => value,
     querySelector: () => new TestElement(),
@@ -42,13 +43,14 @@ function openWorkspace({ hostname = 'localhost', storage = new Map(), now = 1000
   const context = createContext({
     assert, document, URL, TextEncoder, crypto, btoa,
     location: { hostname },
-    Date: { now: () => now },
+    Date: class extends Date { static now() { return now; } },
     Option: TestElement,
     localStorage: {
       getItem: key => storage.get(key) ?? null,
       setItem: (key, value) => storage.set(key, value),
       removeItem: key => storage.delete(key)
     },
+    setInterval() {},
     setTimeout() {},
     clearTimeout() {}
   });
@@ -209,5 +211,30 @@ test('target companies prioritise matching markets and exclude only from discove
     assert.deepEqual(prioritiseCompanyJobs(postings,targetFixtures,true).map(job=>job.role),
       ['Barcelona lead','US lead']);
     assert.equal(postings.length,3);
+  `);
+});
+test('priority refresh is opt-in, respects its daily window and keeps results after failure', async () => {
+  const run=openWorkspace();
+  await run(`
+    (async()=>{
+      state.companies=[{id:'p',country:'Spain',name:'Example Studio',market:'Spain',preference:'Priority',board:'sample'},
+        {id:'w',country:'Spain',name:'Watch Studio',market:'Spain',preference:'Watch',board:'watch'}];
+      let checks=0;
+      const match={role:'Designer',company:'Example Studio',market:'Spain',url:'https://example.test/role',description:'Example'};
+      readCareersFeed=async()=>{checks++;return {matching:[match]};};
+      await refreshPriorityCompanies();
+      assert.equal(checks,0);
+      state.autoRefreshPriority=true;
+      await refreshPriorityCompanies();
+      assert.equal(checks,1);
+      const snapshot=state.companies[0].priorityFeed;
+      assert.equal(snapshot.matches.length,1);
+      await refreshPriorityCompanies();
+      assert.equal(checks,1);
+      readCareersFeed=async()=>{throw Error('offline');};
+      await refreshPriorityCompanies(true);
+      assert.equal(state.companies[0].priorityFeed.matches[0],match);
+      assert.equal(state.companies[1].priorityFeed,undefined);
+    })()
   `);
 });

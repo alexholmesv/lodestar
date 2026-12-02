@@ -50,6 +50,8 @@ If the command says Python is missing, install [Python 3](https://www.python.org
 
 In **Target companies**, add a public Greenhouse or Ashby board URL to a company. **Check careers feed** shows openings that match your search and records the last successful check. Review the listing and sponsorship evidence before saving.
 
+Use **Check priority companies** to look for matching postings across your saved priority companies. You can also enable a daily check while Lodestar is open. The browser keeps the latest results and preserves them if a feed becomes unavailable.
+
 ## Search for your own role
 
 On the welcome screen, enter a target role or choose **Try with sample data**. Your own workspace starts empty. Before drafting an application, open **CV library** and save a candidate profile. The profile supplies the experience and contact details for your drafts.
