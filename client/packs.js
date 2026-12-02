@@ -15,6 +15,11 @@ function updateApproval(){
  const complete=packRouteApproved(pack);
  const count=required.filter(kind=>isApproved(pack,kind)).length;
  $('review-state').textContent=count+' of '+required.length+' approved';
+ for(const tab of document.querySelectorAll('#draft-tabs [data-draft]')){
+  const approved=isApproved(pack,tab.dataset.draft);
+  tab.dataset.approved=String(approved);
+  tab.querySelector('.document-status').textContent=approved?'Approved':'To review';
+ }
  const names={email:'email',letter:'cover letter',cv:'CV'};
  $('approve-part').textContent=isApproved(pack,activeDraft)?'Approved · '+names[activeDraft]:'Approve '+names[activeDraft];
  $('approve-part').disabled=Boolean(pack.sentId)||isApproved(pack,activeDraft);

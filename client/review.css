@@ -1,0 +1,67 @@
+/* Warmer surfaces and a single emphasis colour for the review workflow. */
+.review-panel {
+ --review-border: #6f5446;
+ --review-ink: #fff3e9;
+ background: radial-gradient(ellipse at 2% 0%, #43291f80, transparent 70%), #211b19;
+ border-color: #5a4439;
+ box-shadow: 0 20px 55px #08050470, inset 0 1px #ffcfad16;
+ color: var(--review-ink);
+}
+.review-heading { padding-bottom: .85rem; border-bottom: 1px solid #ebc6af26; }
+.review-heading h2 { font-size: clamp(1.35rem, 3vw, 1.75rem); }
+.review-documents {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+ gap: .55rem;
+ margin-block: 1.1rem .75rem;
+}
+#draft-tabs.review-documents > button {
+ display: grid;
+ gap: .25rem;
+ min-height: 3.8rem;
+ padding: .65rem .8rem;
+ border: 1px solid var(--review-border);
+ border-radius: .65rem;
+ background: #e7b3940d;
+ color: var(--review-ink);
+ text-align: left;
+}
+#draft-tabs.review-documents > button[aria-pressed=true] {
+ border-color: #ffa164;
+ background: #ff955923;
+ box-shadow: inset 0 1px #ffc39c30, 0 4px 14px #11080540;
+}
+.document-status { color: #dec8bb; font-size: .75rem; font-weight: 500; }
+[data-approved=true] .document-status { color: #b6eec9; }
+#draft-text {
+ margin-top: .75rem;
+ padding: clamp(.85rem, 3vw, 1.25rem);
+ border-color: var(--review-border);
+ background: #120e0de0;
+ color: var(--review-ink);
+ font-size: 1rem;
+ line-height: 1.7;
+ box-shadow: inset 0 2px 6px #0005;
+}
+.review-actions { margin-top: .85rem; }
+.review-actions #approve-part:not(:disabled) {
+ background: #ff9858;
+ color: #261209;
+ border-color: #ffae79;
+ box-shadow: 0 4px 14px #2b1408a0, inset 0 1px #ffd0af80;
+}
+#review-state { font-variant-numeric: tabular-nums; }
+#apply-dialog, #cv-preview-dialog {
+ background: #251e1af5;
+ border-color: #6d5142;
+ box-shadow: 0 22px 70px #000b, inset 0 1px #ffccac20;
+}
+#apply-dialog::backdrop, #cv-preview-dialog::backdrop {
+ background: #100a07b8;
+ backdrop-filter: blur(5px);
+}
+@media (max-width: 600px) {
+ #draft-tabs.review-documents { grid-template-columns: repeat(auto-fit, minmax(min(100%, 5rem), 1fr)); }
+ #draft-tabs.review-documents > button { padding: .55rem .5rem; }
+ .review-actions > button { flex: 1 1 8rem; }
+}
