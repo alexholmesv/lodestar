@@ -15,6 +15,12 @@ El inventario bilingüe de dependencias registra los plazos de soporte. La revis
 
 **Estado.** Las pruebas iniciales, la separación del almacenamiento y las comprobaciones de mantenimiento están en ramas de revisión. Quedan pendientes las comprobaciones de GitHub, las pruebas en navegador y la verificación de instalación y despliegue. La estimación inicial es de 12 a 15 días laborables, sujeta al acceso a los entornos y a los resultados de las pruebas.
 
+## Avance · 2 de diciembre de 2026
+
+- La vista previa alojada consultó en Chrome la fuente de Ashby de Hiya. Las empresas prioritarias se pueden consultar en grupo y se puede activar una comprobación diaria mientras Lodestar está abierto. Si una fuente falla, se conserva su resultado anterior. Queda pendiente la comprobación con Lodestar cerrado.
+- El ZIP de uso personal arrancó en una carpeta recién descomprimida. Incluye iniciadores para macOS y Windows y requiere Python 3.
+- La rama de integración reúne el aviso de privacidad, la restauración de copias, la búsqueda por empresa y el ZIP. Antes de publicar quedan las comprobaciones de GitHub, el arranque en equipos limpios con macOS y Windows y las pruebas de navegador.
+
 ## Empresas objetivo
 
 1. **Índice de empresas.** Guarda las empresas por país, con su actividad, el motivo por el que te interesan y su página de empleo. Añade el cargo, el correo profesional publicado, la fuente y la fecha de comprobación del contacto cuando estén disponibles. Marca cada empresa como prioritaria, en seguimiento o excluida. Las prioritarias aparecen primero. Las excluidas se omiten en las nuevas búsquedas y se conservan en el historial.

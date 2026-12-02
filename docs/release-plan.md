@@ -15,6 +15,12 @@
 - Make onboarding, search, application review, install instructions and error states available in English and Spanish. Keep both documentation versions aligned. Use the existing dark theme and improve hierarchy, mobile layout, empty states and keyboard interaction.
 - Production release requires a build verified from the staging branch and a go/no-go review. LinkedIn publication follows production verification.
 
+## Checkpoint · 2 December 2026
+
+- Verified the live Hiya Ashby feed from the hosted preview in Chrome. Priority companies can be checked together and can opt into a daily check while Lodestar is open. A failed source preserves its prior result. Checking when Lodestar is closed remains open.
+- Built and smoke-tested the portable personal ZIP from a clean extracted folder. The package includes macOS and Windows launchers and requires Python 3.
+- The integration branch includes the privacy dialog, backup recovery, company discovery and the portable ZIP. The staging review still needs GitHub CI, a clean-machine launcher check on macOS and Windows, and browser release checks before public promotion.
+
 ## Target Companies
 
 1. **Company index.** Save companies by country, with what they do, why they fit, their careers page, and the hiring contact's role, published work email, source and last-checked date where known. Use Priority, Watch or Exclude. Rank priority matches first and omit excluded companies from new discovery while retaining tracked records.
