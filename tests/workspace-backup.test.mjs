@@ -60,3 +60,16 @@ test('a failed storage write leaves the current workspace in place', () => {
   assert.equal(restoreWorkspaceBackup(candidate, next => next === candidate, replace), true);
   assert.equal(current, candidate);
 });
+
+test('older backups acquire an empty company index and never import refresh opt-in', () => {
+  const fullSchemas = {...schemas,companies:[['name','Company','text',true]]};
+  const old = parseWorkspaceBackup(JSON.stringify(sample()), 'sample', fullSchemas);
+  assert.equal(old.companies.length, 0);
+  const recent = {...sample(),autoRefreshPriority:true,
+    companies:[{id:'employer',name:'Example Studio',priorityFeed:{matches:[]},boardCheck:{slug:'old'}}]};
+  const restored = parseWorkspaceBackup(backupJSON(recent, 'sample'), 'sample', fullSchemas);
+  assert.equal(restored.companies[0].name, 'Example Studio');
+  assert.equal(restored.companies[0].priorityFeed, undefined);
+  assert.equal(restored.companies[0].boardCheck, undefined);
+  assert.equal(restored.autoRefreshPriority, undefined);
+});
