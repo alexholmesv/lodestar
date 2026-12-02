@@ -77,4 +77,33 @@ function openApplication(id){
  }));
  $('apply-actions').replaceChildren(employer,instructions,cv,cvWord,letter,details,structured,submitted);dialog.showModal();
 }
+function goToApplication(job){
+ show('applications');
+ const row=job&&document.getElementById('application-'+job.id);
+ if(row){
+  row.tabIndex=-1;
+  row.focus();
+ }else{
+  $('page-title').tabIndex=-1;
+  $('page-title').focus();
+ }
+}
+
+function showPreparedOpportunity(job, cardAction){
+ const status=$('opportunity-saved');
+ status.textContent=job.role+' at '+job.company+' is ready to review in Applications. Nothing has been submitted.';
+ status.hidden=false;
+ const next=$('continue-applications');
+ next.textContent='Continue in Applications';
+ next.onclick=event=>{event.preventDefault();goToApplication(job);};
+ if(cardAction){
+  cardAction.textContent='Continue in Applications';
+  cardAction.onclick=()=>goToApplication(job);
+ }
+ next.focus();
+}
+$('continue-applications').onclick=event=>{
+ event.preventDefault();
+ goToApplication();
+};
 $('find-opportunities').onclick=()=>{show('jobs');showDailyLeads();};

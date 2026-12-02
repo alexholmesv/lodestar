@@ -103,7 +103,7 @@ function jobs(){
  table($('job-rows'),records.map(r=>[
   [r.url?link(r.role,r.url):node('strong',r.role),node('br'),node('small',r.company),...(companyPreference(r,companyPreferences)?[node('br'),node('small',companyPreference(r,companyPreferences)+' company')]:[])],r.market,
   [node('span',r.sponsor,'pill '+(r.sponsor===sponsorship[1]?'positive':r.sponsor===sponsorship[2]?'negative':'')),node('small',r.evidence,'evidence')],
-  r.stage,[button('Review application',()=>{show('applications');document.getElementById('application-'+r.id)?.scrollIntoView({block:'nearest'});}),document.createTextNode(' '),button('Edit',()=>edit('jobs',r))]
+  r.stage,[button('Continue in Applications',()=>goToApplication(r)),document.createTextNode(' '),button('Edit',()=>edit('jobs',r))]
  ]),5,'No matching opportunities. Add a vacancy or scan a public job board below.');
 }
 function render(){
@@ -123,8 +123,8 @@ const schemas={
  jobs:[['role','Role','text',true],['company','Company','text',true],['market','Market',markets],['url','Posting URL','url'],['sponsor','Sponsorship',sponsorship],['evidence','Exact visa wording or source note','area'],['sourceCheck','Source verification',sourceChecks],['officialUrl','Official posting or application URL','url'],['sourceNote','Source evidence','area'],['stage','Application stage',jobStages],['description','Job description','area']],
  variants:[['name','Variant name','text',true],['body','CV text','area',true]]
 };
-function edit(kind,current={},isNew=false){
- editing={kind,current,isNew:isNew||!current.id};$('dialog-title').textContent=(editing.isNew?'Add ':'Edit ')+({companies:'company',recruiters:'recruiter',jobs:'opportunity',variants:'CV variant'}[kind]);
+function edit(kind,current={},isNew=false,afterSave){
+ editing={kind,current,isNew:isNew||!current.id,afterSave};$('dialog-title').textContent=(editing.isNew?'Add ':'Edit ')+({companies:'company',recruiters:'recruiter',jobs:'opportunity',variants:'CV variant'}[kind]);
  $('fields').replaceChildren(...schemas[kind].map(([key,label,type='text',required])=>{
   const wrap=node('label',label),input=node(Array.isArray(type)?'select':type==='area'?'textarea':'input');
   if(Array.isArray(type))options(input,type);else if(type==='area')input.rows=key==='body'?13:4;else input.type=type;
@@ -132,7 +132,7 @@ function edit(kind,current={},isNew=false){
  }));$('remove').hidden=editing.isNew||(kind==='variants'&&state.variants.length===1);$('dialog').showModal();
 }
 $('record-form').onsubmit=e=>{
- e.preventDefault();const {kind,current,isNew}=editing;
+ e.preventDefault();const {kind,current,isNew,afterSave}=editing;
  const values=Object.fromEntries([...new FormData(e.currentTarget)].map(([key,value])=>[key,value.trim()]));
  if(kind==='recruiters'&&values.portal&&!formURL(values.portal)){notify('Use an HTTPS application form URL.');return;}
  if(kind==='companies'&&values.board&&!greenhouseBoardSlug(values.board)){notify('Use a Greenhouse board URL or slug.');return;}
@@ -151,6 +151,7 @@ $('record-form').onsubmit=e=>{
   resetPack();
  }
  $('dialog').close();save();
+ afterSave?.(record);
 };
 $('add-company').onclick=()=>edit('companies',{preference:'Watch'});
 $('cancel').onclick=()=>$('dialog').close();

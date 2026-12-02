@@ -51,8 +51,12 @@ async function scanGreenhouseBoard(slug,submit,company) {
    const row=node('div',undefined,'record'),info=node('div');
    info.append(link(record.role,record.url),node('p',[location,record.sponsor].filter(Boolean).join(' · '),'muted'));
    if(record.evidence)info.append(node('small',record.evidence,'evidence'));
-   const known=state.jobs.some(job=>job.url===record.url);
-   row.append(info,known?node('span','Already tracked','pill'):button('Review & save',()=>edit('jobs',record,true)));
+   const known=state.jobs.find(job=>job.url===record.url);
+   const action=button(known?'Continue in Applications':'Prepare application',()=>{
+    if(known)goToApplication(known);
+    else edit('jobs',record,true,saved=>showPreparedOpportunity(saved,action));
+   });
+   row.append(info,action);
    results.append(row);
   }
   const current=company&&state.companies.find(entry=>entry.id===company.id);
