@@ -1,0 +1,78 @@
+'use strict';
+
+const workspaceBackupVersion = 1;
+
+function backupJSON(workspace, mode) {
+ return JSON.stringify({...workspace, workspaceMode: mode, backupVersion: workspaceBackupVersion}, null, 2);
+}
+
+function backupObject(value) {
+ return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
+function backupTextFields(value, fields) {
+ return backupObject(value) && fields.every(field => typeof value[field] === 'string');
+}
+
+function validateBackupRecords(records, validRecord) {
+ if(!Array.isArray(records))throw Error('The backup is missing a record list.');
+ const ids = new Set();
+ for(const record of records){
+  if(!backupObject(record) || typeof record.id !== 'string' || !record.id.trim() || ids.has(record.id) || !validRecord(record)){
+   throw Error('The backup contains an invalid or duplicate record.');
+  }
+  ids.add(record.id);
+ }
+}
+
+// Parse and validate a detached workspace before the caller can replace existing data.
+function parseWorkspaceBackup(text, mode, schemas) {
+ const data = JSON.parse(text);
+ if(!backupObject(data) || (data.backupVersion !== undefined && data.backupVersion !== workspaceBackupVersion)){
+  throw Error('This backup version is unsupported.');
+ }
+ if((data.workspaceMode ?? 'sample') !== mode)throw Error('Choose a backup from the same workspace mode.');
+ for(const [kind, fields] of Object.entries(schemas)){
+  validateBackupRecords(data[kind], record => fields.every(([key,,type,required]) => {
+   const value = record[key];
+   if(value === undefined && !required)return true;
+   return typeof value === 'string' && (!required || value.trim()) && (!Array.isArray(type) || type.includes(value));
+  }));
+ }
+ if(mode === 'sample' && !data.variants.length)throw Error('The backup is missing its CV variant.');
+
+ if(data.packs === undefined)data.packs = [];
+ validateBackupRecords(data.packs, item =>
+  backupTextFields(item.data, ['role','company']) &&
+  ['company','recruiter'].includes(item.data.audience) &&
+  backupTextFields(item.text, ['email','letter','cv']) &&
+  ['record','subject','to','portal','sentId'].every(field => item[field] === undefined || typeof item[field] === 'string') &&
+  (item.profileRevision === undefined || Number.isSafeInteger(item.profileRevision) && item.profileRevision >= 0)
+ );
+ if(data.candidateProfile !== undefined && !backupTextFields(data.candidateProfile,['name','email','background'])){
+  throw Error('The backup contains an invalid candidate profile.');
+ }
+ if(data.candidateProfile && ['phone','city','linkedin'].some(field => data.candidateProfile[field] !== undefined && typeof data.candidateProfile[field] !== 'string')){
+  throw Error('The backup contains invalid contact details.');
+ }
+ if(data.candidateRevision !== undefined && (!Number.isSafeInteger(data.candidateRevision) || data.candidateRevision < 0)){
+  throw Error('The backup contains an invalid candidate profile revision.');
+ }
+ if(data.searchProfile !== undefined && !backupTextFields(data.searchProfile,['role'])){
+  throw Error('The backup contains an invalid search profile.');
+ }
+
+ // Imported approval flags are untrusted. Keep drafts and tracking history for review.
+ for(const item of data.packs){item.reviews = {}; item.approved = null;}
+ for(const job of data.jobs)delete job.listingApproval;
+ delete data.backupVersion;
+ delete data.workspaceMode;
+ return data;
+}
+
+// Persist first so quota errors and expired demo storage leave the current workspace intact.
+function restoreWorkspaceBackup(candidate, persist, replace) {
+ if(!persist(candidate))return false;
+ replace(candidate);
+ return true;
+}

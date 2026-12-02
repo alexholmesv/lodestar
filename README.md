@@ -48,6 +48,8 @@ To stop it, return to that window and press **Ctrl+C**. To use it again, repeat 
 
 If the command says Python is missing, install [Python 3](https://www.python.org/downloads/), reopen Terminal or Command Prompt, and try again. If the browser shows a list of files or a 404, check that you started from the folder containing `client`.
 
+To restore a backup, open the same workspace mode and choose the file in **CV library**. Lodestar checks the file before replacing your workspace. Imported drafts keep their text and require fresh approval.
+
 ## Search for your own role
 
 On the welcome screen, enter a target role or choose **Try with sample data**. Your own workspace starts empty. Before drafting an application, open **CV library** and save a candidate profile. The profile supplies the experience and contact details for your drafts.

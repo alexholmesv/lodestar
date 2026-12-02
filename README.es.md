@@ -48,6 +48,8 @@ Para detener la aplicación, vuelve a esa ventana y pulsa **Ctrl+C**. Para abrir
 
 Si el comando indica que falta Python, instala [Python 3](https://www.python.org/downloads/), vuelve a abrir Terminal o el Símbolo del sistema e inténtalo otra vez. Si el navegador muestra una lista de archivos o un error 404, comprueba que has iniciado la aplicación desde la carpeta que contiene `client`.
 
+Para restaurar una copia, abre el mismo modo de trabajo y selecciona el archivo en **CV library**. Lodestar valida la copia antes de sustituir tu espacio. Los borradores importados conservan su texto y requieren una nueva aprobación.
+
 ## Configurar tu búsqueda
 
 En la pantalla de bienvenida, indica el puesto que buscas o elige **Probar con datos de ejemplo**. Tu espacio personal empieza vacío. Para preparar una candidatura, abre **CV library** y guarda tu perfil. Los borradores se crean con la experiencia y los datos de contacto de ese perfil.

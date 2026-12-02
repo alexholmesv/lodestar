@@ -138,13 +138,36 @@ $('draft-text').oninput=e=>{drafts[activeDraft]=e.target.value;};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('draft-text').value);$('draft-status').textContent='Copied';}catch{$('draft-text').select();$('draft-status').textContent='Text selected. Use your browser’s copy command.';}};
 function download(name,mime,body){const url=URL.createObjectURL(new Blob([body],{type:mime}));const el=node('a');el.href=url;el.download=name;el.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}
 $('download-draft').onclick=()=>{if(currentCandidateDraft(pack))download(exportStem()+'-'+activeDraft+'.txt','text/plain;charset=utf-8',drafts[activeDraft]);};
-$('backup').onclick=()=>download('job-hunt-backup.json','application/json',JSON.stringify({...state,workspaceMode:customPreview?'custom':'sample'},null,2));
+$('backup').onclick=()=>download('lodestar-backup.json','application/json',backupJSON(state,customPreview?'custom':'sample'));
 const csvCell=value=>'"'+String(value??'').replace(/^[\s]*[=+@-]/,"'$&").replaceAll('"','""')+'"';
 $('export').onclick=()=>{const keys=schemas.recruiters.map(([key])=>key);download('recruiters.csv','text/csv;charset=utf-8',[keys,...state.recruiters.map(r=>keys.map(k=>r[k]))].map(row=>row.map(csvCell).join(',')).join('\r\n'));};
-$('restore').onchange=async e=>{
- const file=e.target.files[0];if(!file)return;
- try{const data=JSON.parse(await file.text());const valid=Object.keys(schemas).every(kind=>Array.isArray(data[kind])&&new Set(data[kind].map(r=>r?.id)).size===data[kind].length&&data[kind].every(r=>typeof r?.id==='string'&&schemas[kind].every(([key,,type,required])=>(['sourceCheck','officialUrl','sourceNote'].includes(key)&&r[key]===undefined)||typeof r[key]==='string'&&(!required||r[key].trim())&&(!Array.isArray(type)||type.includes(r[key])))));
- if(!valid||(data.workspaceMode||'sample')!==(customPreview?'custom':'sample')||(!customPreview&&!data.variants.length))throw Error();if(window.confirm('Replace current workspace records with this backup?')){state=data;enrichDirectory();state.packs||=[];resetPack();save();listPacks();renderSearchProfile();notify('Backup restored.');}}catch{notify('This file is not a valid workspace backup.');}finally{e.target.value='';}
+$('restore').onchange=async event=>{
+ const input=event.currentTarget;
+ const file=input.files[0];
+ if(!file)return;
+ input.disabled=true;
+ try{
+  let candidate;
+  try{candidate=parseWorkspaceBackup(await file.text(),customPreview?'custom':'sample',schemas);}
+  catch{notify('Choose a valid Lodestar backup from this workspace mode.');return;}
+  if(!window.confirm('Replace this workspace with the backup? Imported drafts and listings will need fresh approval.'))return;
+  if(customPreview){
+   candidate.onboardingRole=previewSetup.profile.role;
+   candidate.searchProfile ||= {role:candidate.onboardingRole};
+  }
+  const restored=restoreWorkspaceBackup(candidate,writeWorkspace,next=>{
+   state=next;
+   resetPack();
+   render();
+   renderWorkspaceStatus();
+   renderSearchProfile();
+   if(customPreview)renderCandidateProfile();
+  });
+  notify(restored?'Backup restored. Review imported drafts before using them.':'The browser could not save the import. Your current workspace was kept.');
+ }finally{
+  input.value='';
+  input.disabled=false;
+ }
 };
 render();
 if(customPreview){

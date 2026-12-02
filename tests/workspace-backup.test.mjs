@@ -1,0 +1,62 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import { createContext, runInContext } from 'node:vm';
+
+const url = new URL('../client/workspace-backup.js', import.meta.url);
+const parser = createContext();
+runInContext(readFileSync(url, 'utf8'), parser);
+const { parseWorkspaceBackup, backupJSON, restoreWorkspaceBackup } = parser;
+const schemas = {
+  recruiters: [['company','Agency','text',true],['portal','Application URL','url']],
+  jobs: [['role','Role','text',true]],
+  variants: [['body','CV text','text',true]]
+};
+const sample = () => ({
+  recruiters: [{id:'agency',company:'Example Agency'}],
+  jobs: [{id:'job',role:'Product Lead',listingApproval:'reviewed'}],
+  variants: [{id:'variant',body:'Fictional CV'}],
+  packs: [{id:'pack',data:{role:'Product Lead',company:'Example Agency',audience:'recruiter'},
+    text:{email:'Email draft',letter:'Letter draft',cv:'CV draft'},reviews:{cv:'approved'},approved:'snapshot'}]
+});
+
+test('legacy backups restore without a form URL and imported approvals are cleared', () => {
+  const restored = parseWorkspaceBackup(JSON.stringify(sample()), 'sample', schemas);
+  assert.equal(restored.recruiters[0].company, 'Example Agency');
+  assert.equal(restored.packs[0].text.cv, 'CV draft');
+  assert.equal(restored.packs[0].approved, null);
+  assert.equal(Object.keys(restored.packs[0].reviews).length, 0);
+  assert.equal(restored.jobs[0].listingApproval, undefined);
+});
+
+test('empty custom workspaces round-trip and cannot be imported into sample mode', () => {
+  const personal = {recruiters:[],jobs:[],variants:[],packs:[],
+    candidateProfile:{name:'Riley Chen',email:'riley@example.test',background:'Coordinated research.'}};
+  const text = backupJSON(personal, 'custom');
+  const decoded = parseWorkspaceBackup(text, 'custom', schemas);
+  assert.deepEqual(JSON.parse(JSON.stringify(decoded)), personal);
+  assert.throws(() => parseWorkspaceBackup(text, 'sample', schemas), /same workspace mode/);
+});
+
+test('invalid data is rejected before replacement', () => {
+  for(const candidate of [
+    {...sample(), backupVersion:99},
+    {...sample(), packs:[null]},
+    {...sample(), packs:[{...sample().packs[0],text:{cv:42}}]},
+    {...sample(), recruiters:[sample().recruiters[0],sample().recruiters[0]]},
+    {...sample(), candidateProfile:{name:123}}
+  ]){
+    assert.throws(() => parseWorkspaceBackup(JSON.stringify(candidate), 'sample', schemas));
+  }
+});
+
+test('a failed storage write leaves the current workspace in place', () => {
+  const before = sample();
+  const candidate = parseWorkspaceBackup(JSON.stringify({...sample(),recruiters:[]}), 'sample', schemas);
+  let current = before;
+  const replace = next => { current = next; };
+  assert.equal(restoreWorkspaceBackup(candidate, () => false, replace), false);
+  assert.equal(current, before);
+  assert.equal(restoreWorkspaceBackup(candidate, next => next === candidate, replace), true);
+  assert.equal(current, candidate);
+});
