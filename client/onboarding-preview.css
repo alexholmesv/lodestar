@@ -89,3 +89,27 @@ aside p, article p { color: var(--muted); margin: .3rem 0 0; }
   main { padding-top: 1rem; }
   .actions { display: grid; }
 }
+
+.privacy-link {
+  padding: .35rem 0;
+  background: transparent;
+  border: 0;
+  color: var(--yellow);
+  font-size: .9rem;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+.privacy-dialog {
+  box-sizing: border-box;
+  width: min(30rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: #211c16;
+  color: #fff4e8;
+}
+
+.privacy-dialog::backdrop { background: #100d0bc7; }
+.privacy-dialog form { display: flex; justify-content: flex-end; }

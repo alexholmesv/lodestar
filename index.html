@@ -19,6 +19,7 @@
         <option value="es">Español</option>
       </select>
     </header>
+    <button class="privacy-link" type="button" id="privacy-open" aria-haspopup="dialog">Privacy details</button>
 
     <section id="welcome" aria-labelledby="heading">
       <h1 id="heading">What role are you looking for?</h1>
@@ -63,6 +64,15 @@
       <strong id="preview-title">Isolated preview</strong>
       <p id="preview-note">Use fictional details here. This preview remembers your setup in this browser for up to 7 days and is separate from your Job Hunt workspace.</p>
     </aside>
+    <dialog class="privacy-dialog" id="privacy-dialog" aria-labelledby="privacy-title">
+      <h2 id="privacy-title">Privacy details</h2>
+      <p id="privacy-storage"></p>
+      <p id="privacy-sharing"></p>
+      <p id="privacy-clear"></p>
+      <form method="dialog">
+        <button id="privacy-close" class="secondary" autofocus>Close</button>
+      </form>
+    </dialog>
     <p id="status" role="status"></p>
   </main>
 </body>
