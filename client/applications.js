@@ -1,12 +1,15 @@
 'use strict';
 const formDocumentType='application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+function employerFormURL(job){
+ return formURL(job.officialUrl)||formURL(job.url);
+}
 function listingSnapshot(job){
  return JSON.stringify([job.role,job.company,job.market,job.url,job.description,job.sponsor,job.evidence,job.sourceCheck,job.officialUrl,job.sourceNote]);
 }
 function applicationState(job){
  const item=state.packs.find(p=>p.record==='job:'+job.id);
  const listing=job.listingApproval===listingSnapshot(job);
- const ready=Boolean(listing&&screenPosting(job).canApply&&item?.portal===job.url&&isApproved(item,'cv')&&isApproved(item,'letter')&&formURL(job.url));
+ const ready=Boolean(listing&&screenPosting(job).canApply&&item?.portal===job.url&&isApproved(item,'cv')&&isApproved(item,'letter')&&employerFormURL(job));
  return {item,listing,ready};
 }
 function renderApplications(){
@@ -49,9 +52,17 @@ function openApplication(id){
  const withCurrent=(action)=>()=>{
   const latest=state.jobs.find(r=>r.id===id),check=latest&&applicationState(latest);
   if(!check?.ready||!currentCandidateDraft(check.item)||latest.stage==='Applied'){dialog.close();renderApplications();notify('This application needs fresh approval.');return;}
-  action(latest,check.item);
+  return action(latest,check.item);
  };
- const employer=button('Open employer form',withCurrent(latest=>window.open(formURL(latest.officialUrl||latest.url),'_blank','noopener,noreferrer')));
+ const employer=button('Open form & copy autofill profile',withCurrent(latest=>{
+  const url=employerFormURL(latest);
+  // Start the clipboard write and open the tab within the same user gesture.
+  const copying=copyAutofillProfile(url);
+  window.open(url,'_blank','noopener,noreferrer');
+  return copying;
+ }));
+ employer.className='primary';
+ const instructions=node('p','On the employer tab, open Job Hunt Autofill in desktop Chrome, paste the profile, and review the fields. Attach your approved documents and submit on the employer site.','muted');
  const cv=button('Download approved CV PDF',withCurrent((_,item)=>{
   try{download(exportStem()+'-CV.pdf','application/pdf',cvPdf(item.text.cv));}
   catch(e){notify(e.message);}
@@ -59,11 +70,11 @@ function openApplication(id){
  const cvWord=button('Download CV in Word',withCurrent((_,item)=>download(exportStem()+'-CV.docx',formDocumentType,wordDocument(item.text.cv))));
  const letter=button('Download approved cover letter',withCurrent((_,item)=>download(exportStem()+'-Cover-Letter.docx',formDocumentType,wordDocument(item.text.letter))));
  const details=button('Copy application details',()=>$('copy-application-details').click());
- const structured=button('Copy autofill profile',withCurrent(latest=>copyAutofillProfile(latest.officialUrl||latest.url)));
+ const structured=button('Copy autofill profile',withCurrent(latest=>copyAutofillProfile(employerFormURL(latest))));
  const submitted=button('Mark submitted',withCurrent(latest=>{
   if(!confirm('Record this application as submitted to '+latest.company+'?'))return;
   latest.stage='Applied';latest.submittedAt=new Date().toISOString();save();dialog.close();renderApplications();
  }));
- $('apply-actions').replaceChildren(employer,cv,cvWord,letter,details,structured,submitted);dialog.showModal();
+ $('apply-actions').replaceChildren(employer,instructions,cv,cvWord,letter,details,structured,submitted);dialog.showModal();
 }
 $('find-opportunities').onclick=()=>{show('jobs');showDailyLeads();};

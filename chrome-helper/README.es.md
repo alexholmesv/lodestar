@@ -13,6 +13,8 @@ La extensión rellena los campos de contacto que selecciones después de revisar
 
 ## Rellenar un formulario de candidatura
 
+Tras aprobar una candidatura en Lodestar, pulsa **Open form & copy autofill profile** para abrir el formulario y copiar el perfil en un solo paso.
+
 1. En Lodestar, aprueba el CV y la carta de presentación y selecciona **Copy autofill profile**. Si la agencia recibe candidaturas mediante un formulario, pulsa **Open recruiter site** y descarga los documentos aprobados desde el mismo panel.
 2. Abre el formulario HTTPS al que va dirigida la candidatura. El perfil está vinculado al origen exacto del sitio.
 3. Abre **Job Hunt Autofill** en la pestaña del formulario, pega el perfil y selecciona **Find matching fields** para buscar coincidencias.
