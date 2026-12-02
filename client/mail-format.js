@@ -5,6 +5,7 @@ function approvalValue(item,kind){
 }
 function isApproved(item,kind){return item.reviews?.[kind]===approvalValue(item,kind);}
 function cvCitizenship(text,market){
+ if(customPreview)return text;
  const lines=text.replace(/\r\n?/g,'\n').trimStart().split('\n');
  if(!lines[0])return text;
  const spanish=/^\s*(?:perfil profesional|experiencia profesional|formación académica)\s*:?\s*$/im.test(text);
@@ -145,7 +146,7 @@ function reviewedMessage(item,unsent=false){
  lines.push('To: '+item.to,'Subject: =?UTF-8?B?'+bytes64(utf8(item.subject))+'?=','MIME-Version: 1.0','Content-Type: multipart/mixed; boundary="'+boundary+'"','');
  function part(headers,bytes){lines.push('--'+boundary,...headers,'Content-Transfer-Encoding: base64','',...bytes64(bytes).match(/.{1,76}/g),'');}
  part(['Content-Type: text/plain; charset=UTF-8'],utf8(item.text.email));
- part(['Content-Type: application/pdf','Content-Disposition: attachment; filename="Jamie-Morgan-CV.pdf"'],cvPdf(item.text.cv));
- part(['Content-Type: application/vnd.openxmlformats-officedocument.wordprocessingml.document','Content-Disposition: attachment; filename="Jamie-Morgan-Cover-Letter.docx"'],wordDocument(item.text.letter));
+ part(['Content-Type: application/pdf','Content-Disposition: attachment; filename="'+exportStem()+'-CV.pdf"'],cvPdf(item.text.cv));
+ part(['Content-Type: application/vnd.openxmlformats-officedocument.wordprocessingml.document','Content-Disposition: attachment; filename="'+exportStem()+'-Cover-Letter.docx"'],wordDocument(item.text.letter));
  return [...lines,'--'+boundary+'--',''].join('\r\n');
 }

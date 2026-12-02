@@ -1,0 +1,49 @@
+'use strict';
+
+const personalProfileForm = $('personal-profile');
+const profileFields = ['name', 'email', 'background', 'phone', 'city', 'linkedin'];
+
+function candidateProfile(){
+ return state.candidateProfile ?? {
+  name:previewSetup?.profile.name || '',
+  background:previewSetup?.profile.background || ''
+ };
+}
+
+function requireCandidateProfile(){
+ if(!customPreview)return true;
+ const {name,email,background}=candidateProfile();
+ if((!hostedDemo || previewSetup?.expiresAt > Date.now()) && name && email && background)return true;
+ show('profile');
+ personalProfileForm.reportValidity();
+ notify('Save your name, email and experience in your candidate profile first.');
+ return false;
+}
+
+function currentCandidateDraft(item){
+ if(!customPreview)return true;
+ if(!requireCandidateProfile())return false;
+ if(item?.profileRevision===(state.candidateRevision || 0))return true;
+ notify('Generate fresh drafts from your updated candidate profile before continuing.');
+ return false;
+}
+
+function exportStem(){return customPreview?(candidateProfile().name.replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'')||'Lodestar'):'Jamie-Morgan';}
+
+if(customPreview){
+ personalProfileForm.hidden=!previewSetup;
+ for(const field of profileFields)personalProfileForm.elements[field].value=candidateProfile()[field] || '';
+ personalProfileForm.onsubmit=event=>{
+  event.preventDefault();
+  const values=new FormData(personalProfileForm);
+  const next=Object.fromEntries(profileFields.map(field=>[field,String(values.get(field)).trim()]));
+  if(!next.name||!next.email||!next.background){notify('Enter your name and experience.');return;}
+  if(JSON.stringify(next)!==JSON.stringify(candidateProfile())){
+   state.candidateProfile=next;
+   state.candidateRevision=(state.candidateRevision || 0)+1;
+   for(const item of state.packs){item.reviews={};item.approved=null;}
+  }
+  $('candidate-name').textContent=next.name;
+  notify(save()?'Candidate profile saved.':'Candidate profile kept on this page only.');
+ };
+}

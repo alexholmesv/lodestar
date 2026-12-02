@@ -4,22 +4,39 @@ const storageKey = 'job-hunt-portfolio-demo-v1';
 const demoCacheKey = 'job-hunt-temporary-workspace-v1';
 const demoCacheLifetime = 7 * 24 * 60 * 60 * 1000;
 const hostedDemo = !['localhost', '127.0.0.1', '[::1]'].includes(globalThis.location?.hostname || 'localhost');
-let demoExpiresAt;
+const setupKey = 'lodestar-setup-v1:' + (hostedDemo ? 'demo' : 'local');
+function readSetup() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(setupKey));
+    const profile = saved?.profile;
+    if (['sample', 'custom'].includes(profile?.mode) && typeof profile.role === 'string'
+      && (!hostedDemo || (Number.isFinite(saved.expiresAt) && saved.expiresAt > Date.now()))) return saved;
+    if (saved) localStorage.removeItem(setupKey);
+  } catch {
+    // Older installs and browsers without storage can still load the sample workspace.
+  }
+  return null;
+}
+const previewSetup = readSetup();
+const customPreview = previewSetup?.profile.mode === 'custom';
+const localWorkspaceKey = storageKey + (customPreview ? ':custom' : '');
+const hostedWorkspaceKey = demoCacheKey + (customPreview ? ':custom' : '');
+let demoExpiresAt = previewSetup?.expiresAt;
 
 // Return null for an unavailable workspace so the caller can load its sample data.
 function readWorkspace() {
   try {
     if (!hostedDemo) {
-      const cached = JSON.parse(localStorage.getItem(storageKey));
+      const cached = JSON.parse(localStorage.getItem(localWorkspaceKey));
       return cached?.local || cached;
     }
 
-    const cached = JSON.parse(localStorage.getItem(demoCacheKey));
-    if (cached?.workspace && Number.isFinite(cached.expiresAt) && cached.expiresAt > Date.now()) {
+    const cached = JSON.parse(localStorage.getItem(hostedWorkspaceKey));
+    if (cached?.workspace && Number.isFinite(cached.expiresAt) && cached.expiresAt > Date.now() && (!customPreview || cached.expiresAt === previewSetup.expiresAt)) {
       demoExpiresAt = cached.expiresAt;
       return cached.workspace;
     }
-    if (cached) localStorage.removeItem(demoCacheKey);
+    if (cached) localStorage.removeItem(hostedWorkspaceKey);
     return null;
   } catch {
     return null;
@@ -30,7 +47,7 @@ function readWorkspace() {
 function writeWorkspace(workspace) {
   try {
     if (!hostedDemo) {
-      localStorage.setItem(storageKey, JSON.stringify(workspace));
+      localStorage.setItem(localWorkspaceKey, JSON.stringify(workspace));
       return true;
     }
 
@@ -38,7 +55,7 @@ function writeWorkspace(workspace) {
     const now = Date.now();
     demoExpiresAt ??= now + demoCacheLifetime;
     if (demoExpiresAt <= now) return false;
-    localStorage.setItem(demoCacheKey, JSON.stringify({ expiresAt: demoExpiresAt, workspace }));
+    localStorage.setItem(hostedWorkspaceKey, JSON.stringify({ expiresAt: demoExpiresAt, workspace }));
     return true;
   } catch {
     return false;

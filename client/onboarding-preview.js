@@ -1,0 +1,161 @@
+'use strict';
+
+const onboardingCopy = {
+  en: {
+    'language-label': 'Language',
+    heading: 'What role are you looking for?',
+    intro: 'Start with a role. You can add the rest later.',
+    'role-label': 'Target role',
+    'name-label': 'What should we call you? (optional)',
+    'background-label': 'What do you do now? (optional)',
+    start: 'Start my search',
+    sample: 'Try with sample data',
+    'preview-title': 'Isolated preview',
+    'preview-note': 'Use fictional details in the hosted demo. Setup is kept in this browser for up to 7 days. Use a local installation to keep your workspace.',
+    'workspace-title': 'Your search',
+    'example-title': 'Sample opportunity',
+    'example-details': 'Technical Delivery Manager · Example Studio',
+    'open-workspace': 'Open workspace',
+    'edit-setup': 'Change setup',
+    sampleSummary: 'This example uses fictional records so you can try the search setup.',
+    customSummary: 'Your search starts with a clean workspace and no sample records.',
+    roleRequired: 'Enter the role you want to search for.',
+    storageUnavailable: 'This browser could not save the preview. Your setup will stay on this page.'
+  },
+  es: {
+    'language-label': 'Idioma',
+    heading: '¿Qué puesto estás buscando?',
+    intro: 'Empieza por el puesto. Puedes añadir el resto más adelante.',
+    'role-label': 'Puesto objetivo',
+    'name-label': '¿Cómo te llamas? (opcional)',
+    'background-label': '¿A qué te dedicas? (opcional)',
+    start: 'Empezar mi búsqueda',
+    sample: 'Probar con datos de ejemplo',
+    'preview-title': 'Vista de prueba independiente',
+    'preview-note': 'Usa datos ficticios en la demo. La configuración se guarda en este navegador durante un máximo de 7 días. Instala Lodestar en tu ordenador para conservar tu espacio.',
+    'workspace-title': 'Tu búsqueda',
+    'example-title': 'Oferta de ejemplo',
+    'example-details': 'Responsable de proyectos tecnológicos · Example Studio',
+    'open-workspace': 'Abrir espacio de trabajo',
+    'edit-setup': 'Cambiar configuración',
+    sampleSummary: 'Este recorrido usa datos ficticios para que puedas probar la búsqueda.',
+    customSummary: 'Tu búsqueda empieza en un espacio vacío, sin datos de ejemplo.',
+    roleRequired: 'Indica el puesto que quieres buscar.',
+    storageUnavailable: 'El navegador no ha podido guardar la configuración. Se conservará mientras esta página siga abierta.'
+  }
+};
+const copyIds = [
+  'language-label', 'heading', 'intro', 'role-label', 'name-label', 'background-label',
+  'start', 'sample', 'preview-title', 'preview-note', 'workspace-title', 'example-title',
+  'example-details', 'open-workspace', 'edit-setup'
+];
+const element = id => document.getElementById(id);
+const setup = element('setup');
+const language = element('language');
+
+// Only custom inputs enter the profile. The example listing is a separate, fixed fixture.
+function makePreview(mode, fields, locale) {
+  if (mode === 'sample') return { mode, locale, role: 'Technical Project Manager', name: '', background: '' };
+  const role = String(fields.role || '').trim().slice(0, 100);
+  if (!role) return null;
+  return {
+    mode: 'custom',
+    locale,
+    role,
+    name: String(fields.name || '').trim().slice(0, 80),
+    background: String(fields.background || '').trim().slice(0, 240)
+  };
+}
+
+function loadPreview() {
+  try {
+    const saved = readSetup();
+    if (saved) {
+      const current = saved.profile;
+      if (current && ['sample', 'custom'].includes(current.mode) && Object.hasOwn(onboardingCopy, current.locale)) {
+        const profile = makePreview(current.mode, current, current.locale);
+        if (profile) return { profile, expiresAt: saved.expiresAt };
+      }
+    }
+  } catch {
+    // A disabled or corrupt preview cache means the welcome screen starts fresh.
+  }
+  return null;
+}
+
+let savedPreview = loadPreview();
+let profile = savedPreview?.profile || null;
+language.value = profile?.locale || 'en';
+
+function renderPreview(focus = false) {
+  const copy = onboardingCopy[language.value];
+  document.documentElement.lang = language.value;
+  for (const id of copyIds) element(id).textContent = copy[id];
+  if (!hostedDemo) {
+    element('preview-title').textContent = language.value === 'es' ? 'Instalación local' : 'Local installation';
+    element('preview-note').textContent = language.value === 'es'
+      ? 'El espacio se guarda en este navegador. Exporta una copia para conservar tus datos.'
+      : 'Your workspace is saved in this browser. Export a backup to keep a copy.';
+  }
+  element('welcome').hidden = Boolean(profile);
+  element('workspace').hidden = !profile;
+  if (!profile) return;
+
+  if (profile.name) element('workspace-title').textContent += ' · ' + profile.name;
+  element('target-role').textContent = profile.role;
+  element('candidate-background').textContent = profile.background;
+  element('candidate-background').hidden = !profile.background;
+  element('example-listing').hidden = profile.mode !== 'sample';
+  element('workspace-summary').textContent = profile.mode === 'sample' ? copy.sampleSummary : copy.customSummary;
+  const openWorkspace = element('open-workspace');
+  openWorkspace.href = 'client/index.html';
+  openWorkspace.hidden = !savedPreview;
+  if (focus) element('workspace-title').focus();
+}
+
+function savePreview(next) {
+  const now = Date.now();
+  // Updating the setup does not extend an existing demo window.
+  const expiresAt = hostedDemo ? (savedPreview?.expiresAt ?? now + demoCacheLifetime) : null;
+  profile = next;
+  try {
+    if (hostedDemo && expiresAt <= now) throw new Error('Preview expired');
+    localStorage.setItem(setupKey, JSON.stringify({ profile, expiresAt }));
+    savedPreview = { profile, expiresAt };
+  } catch {
+    savedPreview = null;
+    element('status').textContent = onboardingCopy[language.value].storageUnavailable;
+  }
+  renderPreview(true);
+}
+
+setup.addEventListener('submit', event => {
+  event.preventDefault();
+  element('status').textContent = '';
+  const next = makePreview('custom', Object.fromEntries(new FormData(setup)), language.value);
+  if (next) savePreview(next);
+  else {
+    element('status').textContent = onboardingCopy[language.value].roleRequired;
+    setup.elements.role.focus();
+  }
+});
+element('sample').addEventListener('click', () => {
+  element('status').textContent = '';
+  savePreview(makePreview('sample', {}, language.value));
+});
+element('edit-setup').addEventListener('click', () => {
+  for (const field of ['role', 'name', 'background']) {
+    setup.elements[field].value = profile.mode === 'custom' ? profile[field] : '';
+  }
+  profile = null;
+  element('status').textContent = '';
+  renderPreview();
+  setup.elements.role.focus();
+});
+language.addEventListener('change', () => {
+  element('status').textContent = '';
+  if (profile) savePreview({ ...profile, locale: language.value });
+  else renderPreview();
+});
+
+renderPreview();

@@ -3,10 +3,67 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="refresh" content="0; url=client/index.html">
-  <title>Lodestar</title>
+  <meta name="theme-color" content="#131210">
+  <title>Lodestar · Setup</title>
+  <link rel="stylesheet" href="client/onboarding-preview.css">
+  <script defer src="client/workspace-storage.js"></script>
+  <script defer src="client/onboarding-preview.js"></script>
 </head>
 <body>
-  <p><a href="client/index.html">Open Lodestar</a></p>
+  <main>
+    <header>
+      <span class="brand"><span aria-hidden="true">✦</span> Lodestar</span>
+      <label id="language-label">Language</label>
+      <select id="language" aria-labelledby="language-label">
+        <option value="en">English</option>
+        <option value="es">Español</option>
+      </select>
+    </header>
+
+    <section id="welcome" aria-labelledby="heading">
+      <h1 id="heading">What role are you looking for?</h1>
+      <p id="intro">Start with a role. You can add the rest later.</p>
+
+      <form id="setup">
+        <label>
+          <span id="role-label">Target role</span>
+          <input name="role" required maxlength="100" placeholder="Technical Project Manager">
+        </label>
+        <label>
+          <span id="name-label">What should we call you? (optional)</span>
+          <input name="name" maxlength="80">
+        </label>
+        <label>
+          <span id="background-label">What do you do now? (optional)</span>
+          <textarea name="background" rows="2" maxlength="240"></textarea>
+        </label>
+        <div class="actions">
+          <button type="submit" id="start">Start my search</button>
+          <button type="button" class="secondary" id="sample">Try with sample data</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="workspace" aria-labelledby="workspace-title" hidden>
+      <h1 id="workspace-title" tabindex="-1">Your search</h1>
+      <p class="role" id="target-role"></p>
+      <p id="candidate-background" hidden></p>
+      <article id="example-listing" hidden>
+        <h2 id="example-title">Sample opportunity</h2>
+        <p id="example-details">Technical Delivery Manager · Example Studio</p>
+      </article>
+      <p id="workspace-summary"></p>
+      <div class="actions">
+        <a class="action" id="open-workspace">Open workspace</a>
+        <button type="button" class="secondary" id="edit-setup">Change setup</button>
+      </div>
+    </section>
+
+    <aside aria-labelledby="preview-title">
+      <strong id="preview-title">Isolated preview</strong>
+      <p id="preview-note">Use fictional details here. This preview remembers your setup in this browser for up to 7 days and is separate from your Job Hunt workspace.</p>
+    </aside>
+    <p id="status" role="status"></p>
+  </main>
 </body>
 </html>

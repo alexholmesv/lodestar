@@ -28,7 +28,11 @@ const defaults = () => ({
  recruiters:seed.map(([company,market,focus,url,email=''],i)=>({id:'agency-'+i,company,market,focus,url,email,contact:'',stage:'To contact',notes:''})),
  jobs:[{id:'demo-job',role:'Technical Delivery Manager',company:'Example Studio',market:'Spain',description:'Lead software releases and coordinate a distributed engineering team.',url:'https://example.com/jobs/delivery',sponsor:'Unknown',evidence:'',sourceCheck:'Matched on employer or authorised recruiter site',officialUrl:'https://example.com/jobs/delivery',sourceNote:'Fictional source match for the demo.',stage:'Saved'}],variants:[{id:'core',name:'Technical PM · Core',body:core}]
 });
-let state=readWorkspace()||defaults(), editing, activeDraft='email', drafts=null, recipient='', subject='', toastTimer;
+let state=readWorkspace()||(customPreview?{recruiters:[],jobs:[],variants:[],packs:[]}:defaults()), editing, activeDraft='email', drafts=null, recipient='', subject='', toastTimer;
+if(customPreview&&state.onboardingRole!==previewSetup.profile.role){
+ state.onboardingRole=previewSetup.profile.role;
+ state.searchProfile={...state.searchProfile,role:state.onboardingRole};
+}
 function notify(message){$('toast').textContent=message;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').textContent='',4500);}
 function save(){
  const kept=writeWorkspace(state);
@@ -73,7 +77,7 @@ function recruiters(){
  table($('recruiter-rows'),records.map(r=>[
   [...(contacted(r)?[node('span',r.stage==='Replied'?'✓ Replied':'✓ Contacted','contacted-badge'),node('br')]:[]),node('strong',r.contact||r.company),node('br'),r.url?link(r.contact?r.company:'Agency source',r.url):node('small',r.contact?r.company:''),...(r.email?[node('br'),node('small',r.email+(r.contact?' · direct work email':' · agency inbox'))]:[]),...(r.source?[node('br'),link(r.desk||'Contact source',r.source),node('small',r.phone?' · '+r.phone:'')]:[])],
   r.market,r.focus,node('span',contacted(r)&&['To contact','Drafted'].includes(r.stage)?'Contacted':r.stage,'pill'),
-  [button(contacted(r)?'View outreach':'Draft',()=>startDraft(r,true)),document.createTextNode(' '),button('Edit',()=>edit('recruiters',r)),document.createTextNode(' '),button('Preview CV PDF',()=>{startDraft(r,true);selectDraft('cv');openCvPreview();})]
+  [button(contacted(r)?'View outreach':'Draft',()=>startDraft(r,true)),document.createTextNode(' '),button('Edit',()=>edit('recruiters',r)),document.createTextNode(' '),button('Preview CV PDF',()=>{if(!requireCandidateProfile())return;startDraft(r,true);selectDraft('cv');openCvPreview();})]
  ]),5,'No recruiters match these filters.');
  $('metrics').replaceChildren(...[['Recruiter records',state.recruiters.length],['Ready to contact',state.recruiters.filter(r=>!contacted(r)&&['To contact','Drafted'].includes(r.stage)).length],['Replies',state.recruiters.filter(r=>r.stage==='Replied').length]].map(([label,n])=>{const el=node('article',label);el.append(node('strong',n));return el;}));
 }
@@ -88,13 +92,13 @@ function jobs(){
 function render(){
  recruiters();jobs();
  const select=$('variant'),selected=select.value;
- select.replaceChildren();for(const v of state.variants)select.add(new Option(v.name,v.id));if(state.variants.some(v=>v.id===selected))select.value=selected;
+ select.replaceChildren();if(customPreview)select.add(new Option('Candidate profile',''));for(const v of state.variants)select.add(new Option(v.name,v.id));if(customPreview||state.variants.some(v=>v.id===selected))select.value=selected;
  $('variants').replaceChildren(...state.variants.map(v=>{const row=node('div',undefined,'record');row.append(node('strong',v.name),button('Edit',()=>edit('variants',v)));return row;}));
 }
 $('query').oninput=recruiters;$('market').onchange=recruiters;$('jobs-market').onchange=jobs;$('supported').onchange=jobs;
 const sourceChecks=['Unverified','Matched on employer or authorised recruiter site','Verified official application form','Closed or removed','Company or listing details conflict'];
 const schemas={
- recruiters:[['company','Agency / company','text',true],['contact','Recruiter name'],['market','Market',markets],['focus','Specialty'],['email','Published email','email'],['url','Source URL','url'],['stage','Outreach stage',recruiterStages],['notes','Notes','area']],
+ recruiters:[['company','Agency / company','text',true],['contact','Recruiter name'],['market','Market',markets],['focus','Specialty'],['email','Published email','email'],['portal','Application form URL (HTTPS)','url'],['url','Source URL','url'],['stage','Outreach stage',recruiterStages],['notes','Notes','area']],
  jobs:[['role','Role','text',true],['company','Company','text',true],['market','Market',markets],['url','Posting URL','url'],['sponsor','Sponsorship',sponsorship],['evidence','Exact visa wording or source note','area'],['sourceCheck','Source verification',sourceChecks],['officialUrl','Official posting or application URL','url'],['sourceNote','Source evidence','area'],['stage','Application stage',jobStages],['description','Job description','area']],
  variants:[['name','Variant name','text',true],['body','CV text','area',true]]
 };
@@ -109,11 +113,20 @@ function edit(kind,current={},isNew=false){
 $('record-form').onsubmit=e=>{
  e.preventDefault();const {kind,current,isNew}=editing;
  const values=Object.fromEntries([...new FormData(e.currentTarget)].map(([key,value])=>[key,value.trim()]));
+ if(kind==='recruiters'&&values.portal&&!formURL(values.portal)){notify('Use an HTTPS application form URL.');return;}
  if(kind==='jobs'&&values.sponsor!==sponsorship[0]&&!values.evidence){notify('Add source evidence for this sponsorship status.');return;}
  const duplicate=isNew&&kind==='jobs'&&values.url&&state.jobs.some(j=>j.url===values.url);
  if(duplicate){notify('That posting URL is already tracked.');return;}
  const record={...current,...values,id:isNew?uid():current.id};
  if(isNew)state[kind].push(record);else state[kind][state[kind].findIndex(v=>v.id===current.id)]=record;
+ if(kind==='recruiters'&&!isNew&&(current.portal!==record.portal||current.email!==record.email)){
+  for(const item of state.packs.filter(item=>item.record==='recruiter:'+record.id&&!item.sentId)){
+   item.portal=record.portal;
+   if(current.email!==record.email)item.to=record.email;
+   item.reviews={};item.approved=null;
+  }
+  resetPack();
+ }
  $('dialog').close();save();
 };
 $('cancel').onclick=()=>$('dialog').close();
@@ -124,13 +137,18 @@ document.querySelectorAll('[data-draft]').forEach(el=>el.onclick=()=>selectDraft
 $('draft-text').oninput=e=>{drafts[activeDraft]=e.target.value;};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('draft-text').value);$('draft-status').textContent='Copied';}catch{$('draft-text').select();$('draft-status').textContent='Text selected. Use your browser’s copy command.';}};
 function download(name,mime,body){const url=URL.createObjectURL(new Blob([body],{type:mime}));const el=node('a');el.href=url;el.download=name;el.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}
-$('download-draft').onclick=()=>download('Jamie-Morgan-'+activeDraft+'.txt','text/plain;charset=utf-8',drafts[activeDraft]);
-$('backup').onclick=()=>download('job-hunt-backup.json','application/json',JSON.stringify(state,null,2));
+$('download-draft').onclick=()=>{if(currentCandidateDraft(pack))download(exportStem()+'-'+activeDraft+'.txt','text/plain;charset=utf-8',drafts[activeDraft]);};
+$('backup').onclick=()=>download('job-hunt-backup.json','application/json',JSON.stringify({...state,workspaceMode:customPreview?'custom':'sample'},null,2));
 const csvCell=value=>'"'+String(value??'').replace(/^[\s]*[=+@-]/,"'$&").replaceAll('"','""')+'"';
 $('export').onclick=()=>{const keys=schemas.recruiters.map(([key])=>key);download('recruiters.csv','text/csv;charset=utf-8',[keys,...state.recruiters.map(r=>keys.map(k=>r[k]))].map(row=>row.map(csvCell).join(',')).join('\r\n'));};
 $('restore').onchange=async e=>{
  const file=e.target.files[0];if(!file)return;
  try{const data=JSON.parse(await file.text());const valid=Object.keys(schemas).every(kind=>Array.isArray(data[kind])&&new Set(data[kind].map(r=>r?.id)).size===data[kind].length&&data[kind].every(r=>typeof r?.id==='string'&&schemas[kind].every(([key,,type,required])=>(['sourceCheck','officialUrl','sourceNote'].includes(key)&&r[key]===undefined)||typeof r[key]==='string'&&(!required||r[key].trim())&&(!Array.isArray(type)||type.includes(r[key])))));
- if(!valid||!data.variants.length)throw Error();if(window.confirm('Replace current workspace records with this backup?')){state=data;enrichDirectory();state.packs||=[];resetPack();save();listPacks();renderSearchProfile();notify('Backup restored.');}}catch{notify('This file is not a valid workspace backup.');}finally{e.target.value='';}
+ if(!valid||(data.workspaceMode||'sample')!==(customPreview?'custom':'sample')||(!customPreview&&!data.variants.length))throw Error();if(window.confirm('Replace current workspace records with this backup?')){state=data;enrichDirectory();state.packs||=[];resetPack();save();listPacks();renderSearchProfile();notify('Backup restored.');}}catch{notify('This file is not a valid workspace backup.');}finally{e.target.value='';}
 };
 render();
+if(customPreview){
+ $('sample-recruiter-note').hidden=true;
+ $('candidate-name').textContent=state.candidateProfile?.name||previewSetup.profile.name||'Your workspace';
+ show('jobs');
+}

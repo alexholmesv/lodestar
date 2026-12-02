@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#100e0d"><title>Lodestar | Job Search &amp; Applications</title><link rel="stylesheet" href="style.css"><script defer src="workspace-storage.js"></script><script defer src="app.js"></script><script defer src="contacts.js"></script><script defer src="outreach.js"></script><script defer src="cv-pdf.js"></script><script defer src="mail-format.js"></script><script defer src="submission-route.js"></script><script defer src="packs.js"></script><script defer src="discovery.js"></script><script defer src="applications.js"></script><script defer src="screening.js"></script><script defer src="search-profile.js"></script><script defer src="greenhouse-board.js"></script></head>
-<body><aside><div class="brand"><span aria-hidden="true">✦</span> Lodestar</div><nav aria-label="Workspace"><button data-tab="recruiters" aria-current="page">Recruiters</button><button data-tab="jobs">Opportunities</button><button data-tab="applications">Applications</button><button data-tab="studio">Application studio</button><button data-tab="profile">CV library</button><button data-tab="about">About</button></nav><div class="sidefoot">Portfolio demo<br></div></aside>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#100e0d"><title>Lodestar | Job Search &amp; Applications</title><link rel="stylesheet" href="style.css"><script defer src="workspace-storage.js"></script><script defer src="app.js"></script><script defer src="personal-profile.js"></script><script defer src="contacts.js"></script><script defer src="outreach.js"></script><script defer src="cv-pdf.js"></script><script defer src="mail-format.js"></script><script defer src="submission-route.js"></script><script defer src="packs.js"></script><script defer src="discovery.js"></script><script defer src="applications.js"></script><script defer src="screening.js"></script><script defer src="search-profile.js"></script><script defer src="greenhouse-board.js"></script></head>
+<body><aside><div class="brand"><span aria-hidden="true">✦</span> Lodestar</div><nav aria-label="Workspace"><button data-tab="recruiters" aria-current="page">Recruiters</button><button data-tab="jobs">Opportunities</button><button data-tab="applications">Applications</button><button data-tab="studio">Application studio</button><button data-tab="profile">CV library</button><button data-tab="about">About</button><a class="setup-link" href="../index.html">Workspace setup</a></nav><div class="sidefoot">Lodestar</div></aside>
 <main>
 <section id="demo-notice" class="panel" aria-labelledby="demo-notice-title" hidden>
  <h2 id="demo-notice-title">Demo only</h2>
@@ -12,9 +12,9 @@
   <p>¿Vas a usarla para buscar empleo? <a href="https://github.com/alexholmesv/job-hunt-portfolio/blob/main/README.es.md#ejecutar-en-local">Configúrala en tu ordenador para conservar tu trabajo.</a></p>
  </details>
 </section>
-<header><div><p class="eyebrow">JAMIE MORGAN</p><h1 id="page-title">Recruiter pipeline</h1><p id="subtitle">Build relationships with technology recruiters across your target markets.</p></div><div><p id="sync-status" role="status">Local browser storage</p><button class="outline" id="backup">Export backup</button></div></header>
+<header><div><p class="eyebrow" id="candidate-name">JAMIE MORGAN</p><h1 id="page-title">Recruiter pipeline</h1><p id="subtitle">Build relationships with technology recruiters across your target markets.</p></div><div><p id="sync-status" role="status">Local browser storage</p><button class="outline" id="backup">Export backup</button></div></header>
 
-<section id="recruiters"><div class="metrics" id="metrics"></div><div class="panel"><div class="toolbar"><h2>Recruiter directory</h2><button class="primary" id="add-recruiter">Add recruiter</button></div><p class="muted">Fictional recruiter contacts for exploring the workflow.</p><div class="filters"><input id="query" type="search" placeholder="Search recruiters" aria-label="Search recruiters"><select id="market" aria-label="Filter recruiter market"><option value="">All markets</option></select><button class="outline" id="export">Export CSV</button></div><div class="scroll"><table><thead><tr><th>Recruiter / agency</th><th>Market</th><th>Focus</th><th>Outreach</th><th>Actions</th></tr></thead><tbody id="recruiter-rows"></tbody></table></div></div></section>
+<section id="recruiters"><div class="metrics" id="metrics"></div><div class="panel"><div class="toolbar"><h2>Recruiter directory</h2><button class="primary" id="add-recruiter">Add recruiter</button></div><p id="sample-recruiter-note" class="muted">Fictional recruiter contacts for exploring the workflow.</p><div class="filters"><input id="query" type="search" placeholder="Search recruiters" aria-label="Search recruiters"><select id="market" aria-label="Filter recruiter market"><option value="">All markets</option></select><button class="outline" id="export">Export CSV</button></div><div class="scroll"><table><thead><tr><th>Recruiter / agency</th><th>Market</th><th>Focus</th><th>Outreach</th><th>Actions</th></tr></thead><tbody id="recruiter-rows"></tbody></table></div></div></section>
 <section id="jobs" hidden>
 <div class="panel"><h2>Job search profile</h2>
 <form id="search-profile" class="grid">
@@ -34,10 +34,10 @@
 <section id="studio" hidden><div class="panel"><label>Saved application packs<select id="pack-list"><option value="">New application</option></select></label></div><form class="panel" id="draft-form"><h2>Generate application materials</h2><div class="grid"><label>Role<input name="role" value="Technical Project Manager" required></label><label>Company or agency<input name="company" placeholder="Company name" required></label><label>Outreach type<select name="audience"><option value="recruiter">Recruiter introduction</option><option value="company">Company application</option></select></label><label>Recipient name<input name="contact" placeholder="Optional"></label><label>Market<select name="market"></select></label><label>CV variant<select name="variant" id="variant"></select></label><label>Language<select name="lang"><option value="en">English</option><option value="es">Spanish</option></select></label></div><label>Job description or recruiter focus<textarea name="description" rows="5" placeholder="Paste the job description to prioritise relevant experience"></textarea></label><label>Personal opening in your own words (optional)<textarea name="opening" rows="2" placeholder="What made you choose this person or role?"></textarea></label><button class="primary">Generate drafts</button></form>
 <div class="panel" id="draft-output" hidden><div class="toolbar"><h2>Review application pack</h2><button class="outline" id="download-draft">Download text</button></div><div id="route-detail"></div>
 <div id="form-submission" class="submission-route" hidden>
- <h3>Submit on the recruiter or employer site</h3>
+ <h3>Submit on the recruiter site</h3>
  <p>This draft uses a website form. Approve your CV and cover letter, then open the form and submit it there.</p>
  <div class="filters">
-  <button type="button" class="primary" id="open-submission-site">Open submission site</button>
+  <button type="button" class="primary" id="open-submission-site">Open recruiter site</button>
   <button type="button" id="download-form-cv">Download approved CV PDF</button>
   <button type="button" id="download-form-letter">Download approved cover letter</button>
   <button type="button" id="recruiter-autofill">Copy autofill profile</button>
@@ -60,5 +60,17 @@
   </details>
  </article>
 </section>
-<section id="profile" hidden><div class="panel"><div class="toolbar"><h2>CV variants</h2><button class="primary" id="add-variant">Add CV variant</button></div><p class="muted">The sample CV uses fictional experience. Add other versions as plain text.</p><div id="variants"></div></div><div class="panel"><h2>Restore a backup</h2><p class="muted">Restore recruiters, opportunities, and CV variants from an exported workspace backup.</p><input aria-label="Workspace backup file" id="restore" type="file" accept=".json,application/json"></div></section>
+<section id="profile" hidden>
+<form class="panel" id="personal-profile" hidden>
+ <h2>Candidate profile</h2>
+ <div class="grid">
+  <label>Full name<input name="name" autocomplete="name" maxlength="120" required></label>
+  <label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+  <label>Phone (optional)<input name="phone" type="tel" autocomplete="tel" maxlength="60"></label>
+  <label>City (optional)<input name="city" autocomplete="address-level2" maxlength="120"></label>
+  <label>LinkedIn URL (optional)<input name="linkedin" type="url" maxlength="300"></label>
+ </div>
+ <label>Relevant experience<textarea name="background" rows="5" maxlength="3000" required></textarea></label>
+ <button class="primary">Save profile</button>
+</form><div class="panel"><div class="toolbar"><h2>CV variants</h2><button class="primary" id="add-variant">Add CV variant</button></div><p class="muted">Add other versions as plain text.</p><div id="variants"></div></div><div class="panel"><h2>Restore a backup</h2><p class="muted">Restore recruiters, opportunities, and CV variants from an exported workspace backup.</p><input aria-label="Workspace backup file" id="restore" type="file" accept=".json,application/json"></div></section>
 </main><dialog id="dialog"><form id="record-form"><div class="toolbar"><h2 id="dialog-title"></h2><button class="outline" type="button" id="cancel">Close</button></div><div id="fields"></div><div class="filters"><button class="primary">Save changes</button><button class="outline danger" type="button" id="remove" hidden>Delete</button></div></form></dialog><div id="toast" role="status"></div></body></html>

@@ -28,7 +28,7 @@ The current setup runs in your browser and uses Python to open the app on your c
 2. Paste the command below and press **Return**.
 
    ```sh
-   python3 -m http.server 8000 --bind 127.0.0.1 --directory client
+   python3 -m http.server 8000 --bind 127.0.0.1
    ```
 
 ### Windows
@@ -37,7 +37,7 @@ The current setup runs in your browser and uses Python to open the app on your c
 2. Paste the command below and press **Enter**.
 
    ```bat
-   py -3 -m http.server 8000 --bind 127.0.0.1 --directory client
+   py -3 -m http.server 8000 --bind 127.0.0.1
    ```
 
 ### Open the app and keep your work
@@ -49,6 +49,8 @@ To stop it, return to that window and press **Ctrl+C**. To use it again, repeat 
 If the command says Python is missing, install [Python 3](https://www.python.org/downloads/), reopen Terminal or Command Prompt, and try again. If the browser shows a list of files or a 404, check that you started from the folder containing `client`.
 
 ## Search for your own role
+
+On the welcome screen, enter a target role or choose **Try with sample data**. Your own workspace starts empty. Before drafting an application, open **CV library** and save a candidate profile. The profile supplies the experience and contact details for your drafts.
 
 Open **Opportunities → Job search profile**. Enter a target role, optional alternate job titles and keywords, and a location for search links. The demo starts with technical project management as an example.
 

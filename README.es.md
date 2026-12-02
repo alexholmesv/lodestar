@@ -28,7 +28,7 @@ La aplicación se abre en el navegador. La configuración actual utiliza Python 
 2. Pega el siguiente comando y pulsa **Intro**.
 
    ```sh
-   python3 -m http.server 8000 --bind 127.0.0.1 --directory client
+   python3 -m http.server 8000 --bind 127.0.0.1
    ```
 
 ### Windows
@@ -37,18 +37,20 @@ La aplicación se abre en el navegador. La configuración actual utiliza Python 
 2. Pega el siguiente comando y pulsa **Intro**.
 
    ```bat
-   py -3 -m http.server 8000 --bind 127.0.0.1 --directory client
+   py -3 -m http.server 8000 --bind 127.0.0.1
    ```
 
 ### Abrir la aplicación y conservar tu trabajo
 
-Abre [http://localhost:8000](http://localhost:8000) en Chrome y deja abierta la ventana de Terminal o del Símbolo del sistema mientras usas la aplicación. La interfaz actual está en inglés.
+Abre [http://localhost:8000](http://localhost:8000) en Chrome y deja abierta la ventana de Terminal o del Símbolo del sistema mientras usas la aplicación. La pantalla de bienvenida está disponible en español e inglés. El espacio de trabajo está en inglés.
 
 Para detener la aplicación, vuelve a esa ventana y pulsa **Ctrl+C**. Para abrirla otro día, repite el comando de inicio y abre la misma dirección con el mismo perfil del navegador. Los datos se guardan en ese navegador. Pulsa **Export backup** para exportar una copia antes de borrar los datos del navegador o cambiar de ordenador.
 
 Si el comando indica que falta Python, instala [Python 3](https://www.python.org/downloads/), vuelve a abrir Terminal o el Símbolo del sistema e inténtalo otra vez. Si el navegador muestra una lista de archivos o un error 404, comprueba que has iniciado la aplicación desde la carpeta que contiene `client`.
 
 ## Configurar tu búsqueda
+
+En la pantalla de bienvenida, indica el puesto que buscas o elige **Probar con datos de ejemplo**. Tu espacio personal empieza vacío. Para preparar una candidatura, abre **CV library** y guarda tu perfil. Los borradores se crean con la experiencia y los datos de contacto de ese perfil.
 
 Abre **Opportunities → Job search profile**. Indica el puesto que buscas y, si quieres, añade títulos alternativos, palabras clave y una ubicación para los enlaces de búsqueda. La gestión de proyectos tecnológicos es el ejemplo inicial.
 

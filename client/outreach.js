@@ -1,10 +1,23 @@
 'use strict';
 function signedEmail(body){
- const signature='jamie@example.com';
+ const signature=customPreview?candidateProfile().email:'jamie@example.com';
+ if(!signature)return body.trimEnd();
  return body.trimEnd().endsWith(signature)?body.trimEnd():body.trimEnd()+'\n'+signature;
 }
 function buildOutreach(data){
  const spanish=data.lang==='es';
+ if(customPreview){
+  const {name,background}=candidateProfile();
+  const greeting=spanish?'Hola,':'Hello,';
+  const interest=spanish?'Me interesa el puesto de '+data.role+' en '+data.company+'.'
+   :'I am writing to apply for '+data.role+' at '+data.company+'.';
+  const closing=(spanish?'Un saludo,':'Best regards,')+'\n'+name;
+  return {
+   subject:data.role+' | '+name,
+   email:signedEmail([greeting,interest,closing].join('\n\n')),
+   letter:signedEmail([greeting,interest,background,closing].join('\n\n'))
+  };
+ }
  const subject=data.role+' | Jamie Morgan';
  const email=signedEmail(spanish
   ? 'Hola,\n\nMe interesa el puesto de '+data.role+' en '+data.company+'. Adjunto mi CV.\n\nUn saludo,\nJamie Morgan'
@@ -16,6 +29,13 @@ function buildOutreach(data){
 }
 function generate(data){
  const {email,letter}=buildOutreach(data);
- const variant=state.variants.find(v=>v.id===data.variant)||state.variants[0];
- return {email,letter,cv:cvCitizenship(cleanDocument(variant.body,'cv'),data.market)};
+ const variant=state.variants.find(v=>v.id===data.variant);
+ if(customPreview){
+  const {name,email:contactEmail,phone,city,linkedin,background}=candidateProfile();
+  const heading=data.lang==='es'?'PERFIL PROFESIONAL':'PROFESSIONAL PROFILE';
+  const cv=variant?.body || [name,[contactEmail,phone,city,linkedin].filter(Boolean).join(' | '),'',heading,background].join('\n');
+  return {email,letter,cv:cleanDocument(cv,'cv')};
+ }
+ const sampleVariant=variant||state.variants[0];
+ return {email,letter,cv:cvCitizenship(cleanDocument(sampleVariant.body,'cv'),data.market)};
 }

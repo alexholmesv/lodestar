@@ -39,12 +39,18 @@ function screenPosting(job){
  };
 }
 function applicationProfile(url){
+ if(customPreview){
+  const {name,email,phone,city,linkedin}=candidateProfile();
+  const fields={fullName:name,email,phone,city,linkedin:formURL(linkedin)};
+  return {version:1,targetOrigin:new URL(url).origin,fields:Object.fromEntries(Object.entries(fields).filter(([,value])=>value))};
+ }
  return {version:1,targetOrigin:new URL(url).origin,fields:{
   firstName:'Jamie',lastName:'Morgan',fullName:'Jamie Morgan',email:'jamie@example.com',
   phone:'+1 202 555 0147',city:'Barcelona',linkedin:'https://example.com/jamie'
  }};
 }
 async function copyAutofillProfile(url){
+ if(!requireCandidateProfile())return;
  if(!formURL(url)){notify('A valid HTTPS application URL is required.');return;}
  try{await navigator.clipboard.writeText(JSON.stringify(applicationProfile(url),null,2));notify('Autofill profile copied. Paste it into the Chrome helper.');}
  catch{notify('Clipboard unavailable in this browser.');}

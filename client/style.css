@@ -120,3 +120,9 @@ dialog::backdrop { background: #080605cf; }
 
 .submission-route { border-left: 3px solid #ff9559; padding: .5rem 1rem; margin-block: 1rem; }
 .submission-route h3 { margin: 0; }
+
+.setup-link { display: grid; align-content: center; padding: .55rem .7rem; }
+@media (max-width: 600px) {
+ .submission-route .filters { display: grid; grid-template-columns: minmax(0, 1fr); }
+ .submission-route button { width: 100%; }
+}

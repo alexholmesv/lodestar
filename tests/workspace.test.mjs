@@ -91,6 +91,12 @@ test('form-only recruiters get an approved document and Chrome helper route', ()
     for(const kind of ['cv','letter']){selectDraft(kind);$('approve-part').onclick();}
     assert.equal($('review-state').textContent,'2 of 2 approved');
     assert.equal($('recruiter-autofill').disabled,false);
+    let downloaded;
+    download=(name,type,bytes)=>{downloaded={name,type,bytes};};
+    $('download-form-cv').onclick();
+    assert.equal(downloaded.name,'Jamie-Morgan-CV.pdf');
+    assert.equal(downloaded.type,'application/pdf');
+    assert.deepEqual(downloaded.bytes,cvPdf(pack.text.cv));
     assert.equal(applicationProfile(packFormRoute(pack)).targetOrigin,'https://recruiter.example');
     $('draft-text').oninput({target:{value:'Revised cover letter'}});
     assert.equal($('recruiter-autofill').disabled,true);
@@ -153,9 +159,38 @@ test('sponsorship classification distinguishes offers, denials and conditional w
   `);
 });
 
-test('the Familiar root links to the executable app entry', () => {
+test('the Familiar root loads onboarding before opening the workspace', () => {
   const root = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-  assert.match(root, /content="0; url=client\/index\.html"/);
-  assert.match(root, /href="client\/index\.html"/);
+  assert.match(root, /client\/onboarding-preview\.js/);
+  const setup = readFileSync(new URL('onboarding-preview.js', client), 'utf8');
+  assert.match(setup, /href = 'client\/index\.html'/);
   assert.match(html, /<title>Lodestar\b/);
+});
+
+test('custom onboarding isolates sample data and generates drafts from the candidate and role', () => {
+  const storage = new Map([['lodestar-setup-v1:local', JSON.stringify({
+    profile: { mode: 'custom', role: 'Service Designer', name: 'Riley Chen', background: 'I led field research.' },
+    expiresAt: null
+  })]]);
+  const run = openWorkspace({ storage });
+  run(`
+    assert.equal(state.recruiters.length,0);
+    assert.equal(state.jobs.length,0);
+    assert.equal(getSearchProfile().role,'Service Designer');
+    assert.equal(candidateProfile().name,'Riley Chen');
+    state.candidateProfile={...candidateProfile(),email:'riley@example.test'};
+    startDraft({id:'fictional',company:'Test Studio',market:'Spain',email:'apply@example.test'},true);
+    assert.match(pack.text.cv,/Riley Chen/);
+    assert.match(pack.text.letter,/I led field research/);
+    assert.match(pack.text.letter,/Service Designer/);
+    assert.doesNotMatch(JSON.stringify(pack),/Jamie Morgan|Example Studio|EU citizen/i);
+    assert.equal(applicationProfile('https://forms.example.test/apply').fields.email,'riley@example.test');
+    assert(currentCandidateDraft(pack));
+    state.candidateRevision=1;
+    assert(!currentCandidateDraft(pack));
+    save();
+  `);
+  assert.equal(openWorkspace({ storage, now: 900000000 })('candidateProfile().name'), 'Riley Chen');
+  storage.set('lodestar-setup-v1:local', JSON.stringify({profile:{mode:'sample',role:'Product Manager'}}));
+  assert.equal(openWorkspace({ storage })('state.recruiters[0].company'), 'Sample Technical Search');
 });

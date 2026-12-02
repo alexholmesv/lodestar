@@ -48,16 +48,16 @@ function openApplication(id){
  $('apply-caption').textContent=job.company+' · '+job.market;
  const withCurrent=(action)=>()=>{
   const latest=state.jobs.find(r=>r.id===id),check=latest&&applicationState(latest);
-  if(!check?.ready||latest.stage==='Applied'){dialog.close();renderApplications();notify('This application needs fresh approval.');return;}
+  if(!check?.ready||!currentCandidateDraft(check.item)||latest.stage==='Applied'){dialog.close();renderApplications();notify('This application needs fresh approval.');return;}
   action(latest,check.item);
  };
  const employer=button('Open employer form',withCurrent(latest=>window.open(formURL(latest.officialUrl||latest.url),'_blank','noopener,noreferrer')));
  const cv=button('Download approved CV PDF',withCurrent((_,item)=>{
-  try{download('Jamie-Morgan-CV.pdf','application/pdf',cvPdf(item.text.cv));}
+  try{download(exportStem()+'-CV.pdf','application/pdf',cvPdf(item.text.cv));}
   catch(e){notify(e.message);}
  }));
- const cvWord=button('Download CV in Word',withCurrent((_,item)=>download('Jamie-Morgan-CV.docx',formDocumentType,wordDocument(item.text.cv))));
- const letter=button('Download approved cover letter',withCurrent((_,item)=>download('Jamie-Morgan-Cover-Letter.docx',formDocumentType,wordDocument(item.text.letter))));
+ const cvWord=button('Download CV in Word',withCurrent((_,item)=>download(exportStem()+'-CV.docx',formDocumentType,wordDocument(item.text.cv))));
+ const letter=button('Download approved cover letter',withCurrent((_,item)=>download(exportStem()+'-Cover-Letter.docx',formDocumentType,wordDocument(item.text.letter))));
  const details=button('Copy application details',()=>$('copy-application-details').click());
  const structured=button('Copy autofill profile',withCurrent(latest=>copyAutofillProfile(latest.officialUrl||latest.url)));
  const submitted=button('Mark submitted',withCurrent(latest=>{

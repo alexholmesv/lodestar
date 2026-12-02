@@ -24,7 +24,6 @@ function updateApproval(){
  $('pack-to').required=!portalOnly;
  $('open-email').hidden=portalOnly;
  $('open-email').disabled=!complete||!pack.to?.trim();
- $('open-submission-site').textContent=pack.data.audience==='recruiter'?'Open recruiter site':'Open employer form';
  for(const id of ['download-form-cv','download-form-letter','recruiter-autofill'])$(id).disabled=!complete;
 
 }
@@ -60,21 +59,23 @@ function openPack(item){
 function resetPack(){pack=null;drafts=null;form.reset();syncLanguage();$('draft-output').hidden=true;listPacks();}
 $('pack-list').onchange=e=>{const found=state.packs.find(item=>item.id===e.target.value);if(found)openPack(found);else resetPack();};
 function createPack(data,to='',record=''){
- const item={id:uid(),record,data,to,subject:buildOutreach(data).subject,text:generate(data),approved:null,copyVersion:6};
+ if(!requireCandidateProfile())return;
+ const item={id:uid(),record,data,to,subject:buildOutreach(data).subject,text:generate(data),approved:null,copyVersion:6,profileRevision:customPreview?(state.candidateRevision || 0):undefined};
  state.packs.push(item);openPack(item);persistPack();
 }
 function startDraft(r,isRecruiter){
+ if(!requireCandidateProfile())return;
  const record=(isRecruiter?'recruiter:':'job:')+r.id;
  const found=state.packs.find(item=>item.record===record);
  if(found){openPack(found);return;}
- createPack({role:r.role||'Technical Project Manager',company:r.company,contact:r.contact||'',market:r.market,lang:defaultOutreachLanguage(r),audience:isRecruiter?'recruiter':'company',variant:state.variants[0].id,description:isRecruiter?[r.focus,r.notes].filter(Boolean).join('\n'):r.description,opening:''},r.email||'',record);
+ createPack({role:r.role||getSearchProfile().role||'Technical Project Manager',company:r.company,contact:r.contact||'',market:r.market,lang:defaultOutreachLanguage(r),audience:isRecruiter?'recruiter':'company',variant:customPreview?'':state.variants[0].id,description:isRecruiter?[r.focus,r.notes].filter(Boolean).join('\n'):r.description,opening:''},r.email||'',record);
 }
 form.onsubmit=e=>{
- e.preventDefault();syncLanguage();const data=Object.fromEntries(new FormData(form));
+ e.preventDefault();if(!requireCandidateProfile())return;syncLanguage();const data=Object.fromEntries(new FormData(form));
  if(!pack||pack.sentId){createPack(data);return;}
  if(!confirm('Replace the three drafts using this brief? Your current edits and approval will be replaced.'))return;
  if(data.company!==pack.data.company||data.contact!==pack.data.contact){createPack(data);return;}
- pack.data=data;pack.reviews={};pack.text=generate(data);pack.approved=null;openPack(pack);persistPack();
+ pack.data=data;if(customPreview)pack.profileRevision=state.candidateRevision || 0;if(customPreview)pack.subject=buildOutreach(data).subject;pack.reviews={};pack.text=generate(data);pack.approved=null;openPack(pack);persistPack();
 };
 form.oninput=e=>{if(e.target===form.elements.market||e.target===form.elements.company)form.elements.lang.value=defaultOutreachLanguage({market:form.elements.market.value,company:form.elements.company.value});syncLanguage();if(pack){pack.approved=null;save();listPacks();$('draft-output').hidden=true;}};
 $('draft-text').oninput=e=>{if(pack.sentId)return;if(pack.reviews)delete pack.reviews[activeDraft];pack.text[activeDraft]=e.target.value;persistPack();};
@@ -85,7 +86,7 @@ $('save-pack').onclick=()=>{
  $('review-state').textContent=kept?(hostedDemo?'Draft saved temporarily in this browser.':'Draft saved locally.'):'Draft kept on this page only.';
 };
 $('approve-part').onclick=()=>{
- if(!packDocumentKinds(pack).includes(activeDraft)||!pack.text[activeDraft].trim())return;
+ if(!currentCandidateDraft(pack)||!packDocumentKinds(pack).includes(activeDraft)||!pack.text[activeDraft].trim())return;
  if(!packFormRoute(pack)&&(!$('pack-to').reportValidity()||!$('pack-subject').reportValidity()))return;
  if(activeDraft!=='email'){
   const issue=documentIssue(pack.text[activeDraft],activeDraft);
@@ -111,21 +112,21 @@ $('open-submission-site').onclick=()=>{
  if(portal)window.open(portal,'_blank','noopener,noreferrer');
 };
 $('download-form-cv').onclick=()=>{
- if(!packFormRoute(pack)||!packRouteApproved(pack))return;
- try{download('Jamie-Morgan-CV.pdf','application/pdf',cvPdf(pack.text.cv));}
+ if(!packFormRoute(pack)||!currentCandidateDraft(pack)||!packRouteApproved(pack))return;
+ try{download(exportStem()+'-CV.pdf','application/pdf',cvPdf(pack.text.cv));}
  catch(error){notify(error.message);}
 };
 $('download-form-letter').onclick=()=>{
- if(!packFormRoute(pack)||!packRouteApproved(pack))return;
- download('Jamie-Morgan-Cover-Letter.docx','application/vnd.openxmlformats-officedocument.wordprocessingml.document',wordDocument(pack.text.letter));
+ if(!packFormRoute(pack)||!currentCandidateDraft(pack)||!packRouteApproved(pack))return;
+ download(exportStem()+'-Cover-Letter.docx','application/vnd.openxmlformats-officedocument.wordprocessingml.document',wordDocument(pack.text.letter));
 };
 $('recruiter-autofill').onclick=()=>{
  const portal=packFormRoute(pack);
- if(portal&&packRouteApproved(pack))return copyAutofillProfile(portal);
+ if(portal&&currentCandidateDraft(pack)&&packRouteApproved(pack))return copyAutofillProfile(portal);
 };
 $('open-email').onclick=()=>{
- if(!pack?.to?.trim()||!docKinds.every(kind=>isApproved(pack,kind)))return;
- try{download('Jamie-Morgan-Application.eml','message/rfc822',reviewedMessage(pack,true));}
+ if(!pack?.to?.trim()||!currentCandidateDraft(pack)||!docKinds.every(kind=>isApproved(pack,kind)))return;
+ try{download(exportStem()+'-Application.eml','message/rfc822',reviewedMessage(pack,true));}
  catch(error){notify(error.message);}
 };
 function hydrate(item){
@@ -154,7 +155,7 @@ function hydrate(item){
   const updated=kind==='cv'?cvCitizenship(cleaned,d.market):cleaned;
   if(updated!==item.text[kind]){item.text[kind]=updated;if(item.reviews)delete item.reviews[kind];}
  }
- item.text.email=signedEmail(item.text.email);
+ if(!customPreview)item.text.email=signedEmail(item.text.email);
  if(item.approved!==snapshot(item))item.approved=null;
 }
 function refreshCvWording(){for(const item of state.packs)hydrate(item);}
@@ -188,7 +189,7 @@ function renderCvPages(pages){
  $('cv-preview-pages').replaceChildren(...canvases);
 }
 function openCvPreview(){
- if(!pack)return;
+ if(!pack||!currentCandidateDraft(pack))return;
  try{
   let pages;
   previewPdfBytes=cvPdf(pack.text.cv,layout=>{pages=layout;});
@@ -200,11 +201,11 @@ function openCvPreview(){
 }
 $('preview-cv').onclick=openCvPreview;
 $('download-cv-current').onclick=()=>{
- if(!pack)return;
- try{download('Jamie-Morgan-CV.pdf','application/pdf',cvPdf(pack.text.cv));}
+ if(!pack||!currentCandidateDraft(pack))return;
+ try{download(exportStem()+'-CV.pdf','application/pdf',cvPdf(pack.text.cv));}
  catch(e){notify(e.message);}
 };
 $('download-cv-pdf').onclick=()=>{
- if(previewPdfBytes)download('Jamie-Morgan-CV.pdf','application/pdf',previewPdfBytes);
+ if(previewPdfBytes&&currentCandidateDraft(pack))download(exportStem()+'-CV.pdf','application/pdf',previewPdfBytes);
 };
 cvDialog.addEventListener('close',()=>{previewPdfBytes=null;$('cv-preview-pages').replaceChildren();});
