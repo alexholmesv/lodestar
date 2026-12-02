@@ -60,6 +60,8 @@ In **Target companies**, add a public Greenhouse or Ashby board URL to a company
 
 Use **Check priority companies** to look for matching postings across your saved priority companies. You can also enable a daily check while Lodestar is open. The browser keeps the latest results and preserves them if a feed becomes unavailable.
 
+To restore a backup, open the same workspace mode and choose the file in **CV library**. Lodestar checks the file before replacing your workspace. Imported drafts keep their text and require fresh approval.
+
 ## Search for your own role
 
 On the welcome screen, enter a target role or choose **Try with sample data**. Your own workspace starts empty. Before drafting an application, open **CV library** and save a candidate profile. The profile supplies the experience and contact details for your drafts.

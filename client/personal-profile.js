@@ -30,9 +30,15 @@ function currentCandidateDraft(item){
 
 function exportStem(){return customPreview?(candidateProfile().name.replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'')||'Lodestar'):'Jamie-Morgan';}
 
+function renderCandidateProfile(){
+ const profile=candidateProfile();
+ for(const field of profileFields)personalProfileForm.elements[field].value=profile[field] || '';
+ $('candidate-name').textContent=profile.name || 'Your workspace';
+}
+
 if(customPreview){
  personalProfileForm.hidden=!previewSetup;
- for(const field of profileFields)personalProfileForm.elements[field].value=candidateProfile()[field] || '';
+ renderCandidateProfile();
  personalProfileForm.onsubmit=event=>{
   event.preventDefault();
   const values=new FormData(personalProfileForm);

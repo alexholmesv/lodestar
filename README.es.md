@@ -60,6 +60,8 @@ En **Target companies**, añade la URL pública de Greenhouse o Ashby de una emp
 
 Pulsa **Check priority companies** para buscar ofertas entre tus empresas prioritarias. También puedes activar una consulta diaria mientras Lodestar está abierto. El navegador conserva los últimos resultados aunque falle una fuente.
 
+Para restaurar una copia, abre el mismo modo de trabajo y selecciona el archivo en **CV library**. Lodestar valida la copia antes de sustituir tu espacio. Los borradores importados conservan su texto y requieren una nueva aprobación.
+
 ## Configurar tu búsqueda
 
 En la pantalla de bienvenida, indica el puesto que buscas o elige **Probar con datos de ejemplo**. Tu espacio personal empieza vacío. Para preparar una candidatura, abre **CV library** y guarda tu perfil. Los borradores se crean con la experiencia y los datos de contacto de ese perfil.
