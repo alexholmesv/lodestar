@@ -9,6 +9,8 @@ Estas normas se aplican a todo el Familiar, incluida la aplicación, la extensi�
 - Reutiliza el código existente cuando cumpla la misma función. Elimina el código sin uso y unifica duplicaciones reales. Introduce abstracciones y dependencias cuando simplifiquen un problema concreto. Conserva el comportamiento y los datos guardados durante las refactorizaciones.
 - Procura que el código que modifiques resulte más fácil de seguir. Haz refactorizaciones acotadas y fáciles de revisar. Explica y prueba cualquier cambio de comportamiento intencionado.
 
+- Indica al principio de cada módulo qué hace y de qué depende. Explica la finalidad de cada función y cada controlador de eventos. Incluye sus entradas, resultado, llamadas relevantes, gestión de errores y efectos sobre datos guardados o servicios externos cuando corresponda. Aclara por qué existen los bloques cuya intención pueda resultar difícil de entender.
+
 ## Documentar el comportamiento y las decisiones
 
 - Documenta la responsabilidad de cada módulo y, cuando importe para quien lo utilice, las entradas, salidas, efectos secundarios y comportamiento ante errores de sus interfaces públicas.

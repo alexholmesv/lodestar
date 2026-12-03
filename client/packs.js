@@ -3,12 +3,15 @@ state.packs ||= [];
 enrichDirectory();
 let pack=null;
 const form=$('draft-form');
+// Refresh the saved-pack selector using the current approval state.
 function listPacks(){
  const list=$('pack-list');list.replaceChildren(new Option('New application',''));
  for(const item of state.packs)list.add(new Option([item.data.contact,item.data.company,item.data.role,packRouteApproved(item)?'Approved':'Draft'].filter(Boolean).join(' · '),item.id));
  list.value=pack?.id||'';
 }
+// Serialize the complete pack in the persisted field order so existing approvals still compare correctly.
 function snapshot(item){return JSON.stringify([item.to||item.portal||'',item.subject,item.data,item.text.email,item.text.letter,item.text.cv]);}
+// Refresh approval counts and available actions for the active pack and its submission route.
 function updateApproval(){
  const portalOnly=Boolean(packFormRoute(pack));
  const required=packDocumentKinds(pack);
@@ -32,14 +35,17 @@ function updateApproval(){
  for(const id of ['download-form-cv','download-form-letter','recruiter-autofill'])$(id).disabled=!complete;
 
 }
+// Clear a stale full-pack approval, save the workspace, and refresh the review controls.
 function persistPack(){
  if(pack.approved!==snapshot(pack))pack.approved=null;
  save();listPacks();updateApproval();
 }
 const spanishMarkets=new Set(['Spain','Chile']);
+// Choose the template language from the recruiter or employer market.
 function defaultOutreachLanguage(record){
  return spanishMarkets.has(record.market)?'es':'en';
 }
+// Keep the draft language control in sync with the current market.
 function syncLanguage(){
  const {market,lang}=form.elements;
  const allowed=spanishMarkets.has(market.value);
@@ -47,6 +53,7 @@ function syncLanguage(){
  spanish.disabled=!allowed;
  if(!allowed)lang.value='en';
 }
+// Hydrate a saved pack, then bind its recipient, route and current document to the review form.
 function openPack(item){
  hydrate(item);
  pack=item;for(const [key,value] of Object.entries(item.data))if(form.elements[key])form.elements[key].value=value;
@@ -61,13 +68,16 @@ function openPack(item){
  if(item.source)$('route-detail').append(document.createTextNode(' '),link('Published contact details',item.source));
  selectDraft(packFormRoute(item)?'cv':'email');listPacks();updateApproval();show('studio');
 }
+// Clear the active pack and drafts without removing saved records.
 function resetPack(){pack=null;drafts=null;form.reset();syncLanguage();$('draft-output').hidden=true;listPacks();}
 $('pack-list').onchange=e=>{const found=state.packs.find(item=>item.id===e.target.value);if(found)openPack(found);else resetPack();};
+// Generate drafts from the review brief, save them, and open the new pack for editing.
 function createPack(data,to='',record=''){
  if(!requireCandidateProfile())return;
  const item={id:uid(),record,data,to,subject:buildOutreach(data).subject,text:generate(data),approved:null,copyVersion:6,profileRevision:customPreview?(state.candidateRevision || 0):undefined};
  state.packs.push(item);openPack(item);persistPack();
 }
+// Reuse a saved pack for the record when one exists. Otherwise generate one from the record.
 function startDraft(r,isRecruiter){
  if(!requireCandidateProfile())return;
  const record=(isRecruiter?'recruiter:':'job:')+r.id;
@@ -75,6 +85,7 @@ function startDraft(r,isRecruiter){
  if(found){openPack(found);return;}
  createPack({role:r.role||getSearchProfile().role||'Technical Project Manager',company:r.company,contact:r.contact||'',market:r.market,lang:defaultOutreachLanguage(r),audience:isRecruiter?'recruiter':'company',variant:customPreview?'':state.variants[0].id,description:isRecruiter?[r.focus,r.notes].filter(Boolean).join('\n'):r.description,opening:''},r.email||'',record);
 }
+// Generate or replace drafts only after the editable brief has passed form validation.
 form.onsubmit=e=>{
  e.preventDefault();if(!requireCandidateProfile())return;syncLanguage();const data=Object.fromEntries(new FormData(form));
  if(!pack||pack.sentId){createPack(data);return;}
@@ -90,6 +101,7 @@ $('save-pack').onclick=()=>{
  const kept=save();
  $('review-state').textContent=kept?(hostedDemo?'Draft saved temporarily in this browser.':'Draft saved locally.'):'Draft kept on this page only.';
 };
+// Validate the selected document and persist what was actually reviewed.
 $('approve-part').onclick=()=>{
  if(!currentCandidateDraft(pack)||!packDocumentKinds(pack).includes(activeDraft)||!pack.text[activeDraft].trim())return;
  if(!packFormRoute(pack)&&(!$('pack-to').reportValidity()||!$('pack-subject').reportValidity()))return;
@@ -129,11 +141,13 @@ $('recruiter-autofill').onclick=()=>{
  const portal=packFormRoute(pack);
  if(portal&&currentCandidateDraft(pack)&&packRouteApproved(pack))return copyAutofillProfile(portal);
 };
+// Recheck the current pack before exporting the reviewed email and attachments.
 $('open-email').onclick=()=>{
  if(!pack?.to?.trim()||!currentCandidateDraft(pack)||!docKinds.every(kind=>isApproved(pack,kind)))return;
  try{download(exportStem()+'-Application.eml','message/rfc822',reviewedMessage(pack,true));}
  catch(error){notify(error.message);}
 };
+// Upgrade stored wording and resolve current contact details. If reviewed text changes, clear its approval.
 function hydrate(item){
  if(item.sentId)return;
  const d=item.data;
@@ -163,58 +177,9 @@ function hydrate(item){
  if(!customPreview)item.text.email=signedEmail(item.text.email);
  if(item.approved!==snapshot(item))item.approved=null;
 }
+// Apply the saved-pack upgrade to every stored pack before displaying the workspace.
 function refreshCvWording(){for(const item of state.packs)hydrate(item);}
 refreshCvWording();
 syncLanguage();
 save();
 listPacks();
-const cvDialog=$('cv-preview-dialog');
-let previewPdfBytes;
-function renderCvPages(pages){
- const scale=2;
- const canvases=pages.map((lines,index)=>{
-  const page=node('canvas');
-  page.width=595*scale;page.height=842*scale;
-  page.setAttribute('role','img');
-  page.setAttribute('aria-label','CV page '+(index+1)+' of '+pages.length);
-  const ctx=page.getContext('2d');
-  ctx.scale(scale,scale);
-  ctx.fillStyle='#fff';ctx.fillRect(0,0,595,842);
-  ctx.fillStyle='#bf5224';ctx.fillRect(46,36,503,2);
-  for(const {line,x,y,size,bold,color} of lines){
-   ctx.font=(bold?'bold ':'')+size+'px Helvetica, Arial, sans-serif';
-   ctx.fillStyle='rgb('+color.split(' ').map(n=>Math.round(Number(n)*255)).join(',')+')';
-   ctx.fillText(line,x,842-y);
-  }
-  ctx.fillStyle='#d1d1d1';ctx.fillRect(46,800,503,1);
-  ctx.font='9px Helvetica, Arial, sans-serif';ctx.fillStyle='#4d5761';
-  ctx.fillText((index+1)+' / '+pages.length,512,815);
-  return page;
- });
- $('cv-preview-pages').replaceChildren(...canvases);
-}
-function openCvPreview(){
- if(!pack||!currentCandidateDraft(pack))return;
- try{
-  let pages;
-  previewPdfBytes=cvPdf(pack.text.cv,layout=>{pages=layout;});
-  $('cv-preview-count').textContent=pages.length+' of '+cvPageLimit+' pages';
-  try{renderCvPages(pages);}
-  catch{$('cv-preview-pages').replaceChildren(node('p','This browser could not display the preview. Download the PDF to open it.'));}
-  cvDialog.showModal();
- }catch(e){notify(e.message);}
-}
-$('preview-cv').onclick=openCvPreview;
-$('download-cv-word').onclick=()=>{
- if(!pack||!currentCandidateDraft(pack))return;
- download(exportStem()+'-CV.docx','application/vnd.openxmlformats-officedocument.wordprocessingml.document',wordDocument(pack.text.cv));
-};
-$('download-cv-current').onclick=()=>{
- if(!pack||!currentCandidateDraft(pack))return;
- try{download(exportStem()+'-CV.pdf','application/pdf',cvPdf(pack.text.cv));}
- catch(e){notify(e.message);}
-};
-$('download-cv-pdf').onclick=()=>{
- if(previewPdfBytes&&currentCandidateDraft(pack))download(exportStem()+'-CV.pdf','application/pdf',previewPdfBytes);
-};
-cvDialog.addEventListener('close',()=>{previewPdfBytes=null;$('cv-preview-pages').replaceChildren();});

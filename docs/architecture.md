@@ -52,3 +52,5 @@ The app expects the hosted demo to run as a Kotodama Familiar, which serves the 
 Review changes on `staging` and promote an approved revision to `main`. See the [release plan](release-plan.md) for what has been verified and what remains. Run `node --test` for the [workspace regression tests](../tests/). Those tests use a simulated DOM. Browser layout and installation are release checks.
 
 Applications reads current listing and document approvals through `client/application-rules.js`. This module computes readiness without changing state or rendering the page. It preserves the saved listing snapshot format. `client/applications.js` renders the review steps and checks readiness again before opening the employer form or exporting approved documents.
+
+`client/cv-preview.js` owns the preview dialog, canvas rendering and CV downloads. It reads the active draft from `client/packs.js`, uses the document generators for exports and clears temporary PDF bytes when the dialog closes.

@@ -11,7 +11,7 @@ These rules apply to the entire Familiar, including its app, Chrome helper, buil
 
 ## Document decisions and behavior
 
-- Document each module's responsibility and the inputs, outputs, side effects, and failure behavior of its public interfaces where they matter to a caller.
+- Start each module with its responsibility and its dependencies. Document each function and event handler by purpose. Include its inputs, return value, important callers, failure behaviour, and effects on saved data or external systems where applicable. Explain why code blocks exist when their intent would be unclear to a future maintainer.
 - Comment non-obvious logic, invariants, compatibility requirements, and security boundaries next to the relevant code. Explain why the rule exists. Let clear names and structure explain routine statements.
 - Keep setup, usage, testing, and release instructions current in English and Spanish. Record decisions that affect the architecture, including the Familiar hosting contract and limits.
 

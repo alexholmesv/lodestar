@@ -1,10 +1,12 @@
 'use strict';
 const formDocumentType='application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+// Look up the saved pack and pass current listing evidence into the approval rules.
 function applicationState(job) {
  const item = state.packs.find(pack => pack.record === 'job:' + job.id);
  return reviewApplication(job, item, screenPosting(job));
 }
 
+// Render the original listing and its sponsorship evidence for review.
 function applicationListingDetails(job, screen) {
  const details = node('details');
  details.append(
@@ -22,6 +24,7 @@ function applicationListingDetails(job, screen) {
  return details;
 }
 
+// Render the three review states. The supplied rule result determines readiness.
 function applicationReviewSteps(review) {
  const steps = node('ol', undefined, 'application-review-steps');
  const documentsReady = review.cv && review.letter;
@@ -40,6 +43,7 @@ function applicationReviewSteps(review) {
  return steps;
 }
 
+// Wire listing review, draft review, and form actions while keeping approval changes explicit.
 function applicationReviewActions(job, review) {
  const actions = node('div', undefined, 'filters');
  if (job.stage === 'Applied') {
@@ -67,6 +71,7 @@ function applicationReviewActions(job, review) {
  return actions;
 }
 
+// Render the application queue with ready applications first and saved submissions retained.
 function renderApplications() {
  const queue = $('application-queue');
  const entries = state.jobs
@@ -97,6 +102,7 @@ function renderApplications() {
  }
 }
 
+// Open the approved handoff and recompute readiness before each action that uses the pack.
 function openApplication(id){
  const job=state.jobs.find(r=>r.id===id);
  const current=job&&applicationState(job);
@@ -132,6 +138,7 @@ function openApplication(id){
  }));
  $('apply-actions').replaceChildren(employer,instructions,cv,cvWord,letter,details,structured,submitted);dialog.showModal();
 }
+// Navigate from Opportunities and focus the selected application so it is easy to find.
 function goToApplication(job){
  show('applications');
  const row=job&&document.getElementById('application-'+job.id);
@@ -144,6 +151,7 @@ function goToApplication(job){
  }
 }
 
+// Offer an explicit route to Applications after the opportunity has actually been saved.
 function showPreparedOpportunity(job, cardAction){
  const status=$('opportunity-saved');
  status.textContent=job.role+' at '+job.company+' is ready to review in Applications. Nothing has been submitted.';

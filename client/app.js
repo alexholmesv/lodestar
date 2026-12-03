@@ -34,22 +34,30 @@ if(customPreview&&state.onboardingRole!==previewSetup.profile.role){
  state.searchProfile={...state.searchProfile,role:state.onboardingRole};
 }
 state.companies ||= [];
+// Show a temporary workspace status message and replace any previous dismissal timer.
 function notify(message){$('toast').textContent=message;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').textContent='',4500);}
+// Persist the workspace through the storage layer, refresh the save indicator, and redraw record lists.
 function save(){
  const kept=writeWorkspace(state);
  renderWorkspaceStatus();
  render();
  return kept;
 }
+// Update the storage indicator for the current edition or sync state.
 function renderWorkspaceStatus(){
  $('sync-status').textContent=hostedDemo?'Temporary browser cache':'Local browser storage';
 }
 $('demo-notice').hidden=!hostedDemo;
 renderWorkspaceStatus();
+// Create a text-safe DOM element with an optional class for workspace rendering.
 function node(tag, value, cls){const el=document.createElement(tag);if(value!==undefined)el.textContent=value;if(cls)el.className=cls;return el;}
+// Create a button that invokes the supplied action without submitting a parent form.
 function button(label,action){const el=node('button',label);el.type='button';el.onclick=action;return el;}
+// Create an external link when the URL is HTTP or HTTPS. Invalid URLs remain inert.
 function link(label,href){const el=node('a',label);try{const url=new URL(href);if(['http:','https:'].includes(url.protocol)){el.href=url.href;el.target='_blank';el.rel='noopener noreferrer';}}catch{}return el;}
+// Append choices to a native select using the same string for label and value.
 function options(select,values){for(const value of values)select.add(new Option(value,value));}
+// Generate a record identifier for use in saved data and cross-record links.
 function uid(){return globalThis.crypto?.randomUUID?.() ?? String(Date.now())+'-'+Math.random();}
 const pages={
  recruiters:['Recruiter pipeline','Build relationships with technology recruiters across your target markets.'],
@@ -60,17 +68,22 @@ const pages={
  profile:['CV library','Keep role-specific CV variants ready for your next application.'],
  about:['About the project','How the app is built and where your workspace data lives.']
 };
+// Switch the active workspace view and render the application queue when requested.
 function show(tab){for(const key of Object.keys(pages))$(key).hidden=key!==tab;document.querySelectorAll('nav button').forEach(el=>{if(el.dataset.tab===tab)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');});[$('page-title').textContent,$('subtitle').textContent]=pages[tab];if(tab==='applications')renderApplications();}
 document.querySelectorAll('nav button').forEach(el=>el.onclick=()=>show(el.dataset.tab));
 options($('market'),markets);options($('jobs-market'),markets);options($('draft-form').elements.market,markets);
+// Identify the markets that need vacancy-specific sponsorship in the configured search.
 function requiresSponsorship(market){return ['United Kingdom','Japan','Other non-EU'].includes(market);}
+// Apply the work-authorisation filter using the listing’s market and recorded evidence.
 function meetsWorkAuthorisation(job){
  return job.market!=='Location unverified'&&(!requiresSponsorship(job.market)||job.sponsor===sponsorship[1]&&Boolean(job.evidence?.trim()));
 }
+// Render records and copy column names into the mobile cell labels.
 function table(tbody, rows, count, empty){
  tbody.replaceChildren();for(const cells of rows){const tr=node('tr');for(const content of cells){const td=node('td');td.dataset.label=tbody.closest('table').tHead.rows[0].cells[tr.cells.length].textContent;td.append(...(Array.isArray(content)?content:[content]));tr.append(td);}if(tr.querySelector('.contacted-badge'))tr.classList.add('recruiter-contacted');tbody.append(tr);}
  if(!rows.length){const td=node('td',empty,'muted');td.colSpan=count;const tr=node('tr');tr.append(td);tbody.append(tr);}
 }
+// Filter the directory and derive contact badges from saved sends and recruiter stages.
 function recruiters(){
  const records=state.recruiters.filter(r=>(!$('market').value||r.market===$('market').value)&&[r.company,r.contact,r.focus,r.email,r.notes].join(' ').toLowerCase().includes($('query').value.toLowerCase()));
  const sent=new Set((state.packs||[]).filter(item=>item.sentId).map(item=>item.record));
@@ -83,6 +96,7 @@ function recruiters(){
  ]),5,'No recruiters match these filters.');
  $('metrics').replaceChildren(...[['Recruiter records',state.recruiters.length],['Ready to contact',state.recruiters.filter(r=>!contacted(r)&&['To contact','Drafted'].includes(r.stage)).length],['Replies',state.recruiters.filter(r=>r.stage==='Replied').length]].map(([label,n])=>{const el=node('article',label);el.append(node('strong',n));return el;}));
 }
+// Render the company index, including available careers feeds and their last successful check.
 function companies(){
  const records=[...state.companies].sort((a,b)=>a.country.localeCompare(b.country)||a.name.localeCompare(b.name));
  table($('company-rows'),records.map(company=>[
@@ -96,6 +110,7 @@ function companies(){
    ...(careersFeedKey(companyCareersFeed(company))&&company.preference!=='Exclude'?[document.createTextNode(' '),button('Check careers feed',event=>checkCompanyBoard(company,event.currentTarget))]:[])]
  ]),5,'No target companies yet.');
 }
+// Render saved opportunities with current market, authorisation, and company preferences.
 function jobs(){
  const filtered=state.jobs.filter(r=>(!$('jobs-market').value||r.market===$('jobs-market').value)&&(!$('supported').checked||meetsWorkAuthorisation(r)));
  const companyPreferences=buildCompanyPreferences(state.companies);
@@ -106,6 +121,7 @@ function jobs(){
   r.stage,[button('Continue in Applications',()=>goToApplication(r)),document.createTextNode(' '),button('Edit',()=>edit('jobs',r))]
  ]),5,'No matching opportunities. Add a vacancy or scan a public job board below.');
 }
+// Refresh recruiter, opportunity, and CV variant controls after workspace data changes.
 function render(){
  recruiters();jobs();companies();
  const select=$('variant'),selected=select.value;
@@ -123,6 +139,7 @@ const schemas={
  jobs:[['role','Role','text',true],['company','Company','text',true],['market','Market',markets],['url','Posting URL','url'],['sponsor','Sponsorship',sponsorship],['evidence','Exact visa wording or source note','area'],['sourceCheck','Source verification',sourceChecks],['officialUrl','Official posting or application URL','url'],['sourceNote','Source evidence','area'],['stage','Application stage',jobStages],['description','Job description','area']],
  variants:[['name','Variant name','text',true],['body','CV text','area',true]]
 };
+// Open the shared record editor. The optional callback runs after the record is saved.
 function edit(kind,current={},isNew=false,afterSave){
  editing={kind,current,isNew:isNew||!current.id,afterSave};$('dialog-title').textContent=(editing.isNew?'Add ':'Edit ')+({companies:'company',recruiters:'recruiter',jobs:'opportunity',variants:'CV variant'}[kind]);
  $('fields').replaceChildren(...schemas[kind].map(([key,label,type='text',required])=>{
@@ -131,6 +148,7 @@ function edit(kind,current={},isNew=false,afterSave){
   input.name=key;input.required=Boolean(required);if(current[key]!==undefined)input.value=current[key];wrap.append(input);return wrap;
  }));$('remove').hidden=editing.isNew||(kind==='variants'&&state.variants.length===1);$('dialog').showModal();
 }
+// Validate record fields and update the workspace before invoking the editor callback.
 $('record-form').onsubmit=e=>{
  e.preventDefault();const {kind,current,isNew,afterSave}=editing;
  const values=Object.fromEntries([...new FormData(e.currentTarget)].map(([key,value])=>[key,value.trim()]));
@@ -157,15 +175,19 @@ $('add-company').onclick=()=>edit('companies',{preference:'Watch'});
 $('cancel').onclick=()=>$('dialog').close();
 $('remove').onclick=()=>{if(!window.confirm('Delete this record?'))return;state[editing.kind]=state[editing.kind].filter(r=>r.id!==editing.current.id);$('dialog').close();save();};
 $('add-recruiter').onclick=()=>edit('recruiters');$('add-job').onclick=()=>edit('jobs');$('add-variant').onclick=()=>edit('variants');
+// Set the active document, update its approval display, and load its text into the editor.
 function selectDraft(kind){if(!drafts)return;activeDraft=kind;$('cv-actions').hidden=kind!=='cv';if(pack)updateApproval();$('draft-text').value=drafts[kind];$('draft-status').textContent='';document.querySelectorAll('[data-draft]').forEach(el=>{el.classList.toggle('primary',el.dataset.draft===kind);el.setAttribute('aria-pressed',String(el.dataset.draft===kind));});}
 document.querySelectorAll('[data-draft]').forEach(el=>el.onclick=()=>selectDraft(el.dataset.draft));
 $('draft-text').oninput=e=>{drafts[activeDraft]=e.target.value;};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('draft-text').value);$('draft-status').textContent='Copied';}catch{$('draft-text').select();$('draft-status').textContent='Text selected. Use your browser’s copy command.';}};
+// Download document bytes and free the temporary browser URL after it has been handed off.
 function download(name,mime,body){const url=URL.createObjectURL(new Blob([body],{type:mime}));const el=node('a');el.href=url;el.download=name;el.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}
 $('download-draft').onclick=()=>{if(currentCandidateDraft(pack))download(exportStem()+'-'+activeDraft+'.txt','text/plain;charset=utf-8',drafts[activeDraft]);};
+// Export a snapshot the user can retain or transfer to a compatible workspace.
 $('backup').onclick=()=>download('lodestar-backup.json','application/json',backupJSON(state,customPreview?'custom':'sample'));
 const csvCell=value=>'"'+String(value??'').replace(/^[\s]*[=+@-]/,"'$&").replaceAll('"','""')+'"';
 $('export').onclick=()=>{const keys=schemas.recruiters.map(([key])=>key);download('recruiters.csv','text/csv;charset=utf-8',[keys,...state.recruiters.map(r=>keys.map(k=>r[k]))].map(row=>row.map(csvCell).join(',')).join('\r\n'));};
+// Validate a detached backup before the confirmation prompt or any workspace write.
 $('restore').onchange=async event=>{
  const input=event.currentTarget;
  const file=input.files[0];
