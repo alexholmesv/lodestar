@@ -139,6 +139,14 @@ The first run produced a false match between monitoring tools, a duplicate match
 
 The fixtures already identify which criteria are required and which records refer to the same project or metric. The next step is to test reliable extraction and review of those fields from pasted vacancies and CVs before this becomes an app feature. Invalid links should stop the drafting flow and ask for review.
 
+### Extracting job requirements and CV sources
+
+The [source extraction benchmark](../experiments/evaluate_cv_source_extraction.py) works with pasted-style fictional text in English, Spanish and Japanese. The default run asks Qwen to copy exact quotes. With `--line-ids`, Qwen selects numbered source lines instead. With `--reviewed-headings`, it classifies vacancy requirements only, while reviewed CV headings determine which project owns each evidence line.
+
+The exact-quote method left out optional criteria in English and Japanese and combined three Spanish evidence records. Line IDs preserved the vacancy criteria, but Qwen still assigned a Spanish result to the wrong employer. Reviewed headings and line IDs together passed all three fixtures. They kept the disputed 76% and 89% together and left the other employer's 91% separate.
+
+The next application step is a review screen that shows the selected vacancy lines and CV heading boundaries beside their source text. The fixtures stand in for that confirmation. Broader testing needs less structured CVs and vacancies with requirements mixed into prose.
+
 ## Connect your AI
 
 Start with a local model in the personal edition. Show the model size before its one-time download. Local drafting uses the computer without paid API calls. Keep Copy AI prompt available on every edition and put provider-approved ChatGPT and Claude connections in Settings as optional alternatives. Enforce the questions-before-drafting rule in Lodestar. Test whether the model preserves confirmed numbers and attributes each outcome to the right job before making a model the default.

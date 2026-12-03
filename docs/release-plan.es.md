@@ -70,6 +70,14 @@ En la primera prueba hubo una coincidencia incorrecta entre herramientas de moni
 
 Los casos ya indican qué criterios son obligatorios y qué datos corresponden al mismo proyecto o indicador. El siguiente paso es comprobar si esos campos se pueden extraer y revisar de forma fiable a partir de ofertas y CV pegados en la aplicación. Si los identificadores no son válidos, el flujo de redacción debe detenerse para que se revisen.
 
+### Extracción de requisitos y datos del CV
+
+La [prueba de extracción](../experiments/evaluate_cv_source_extraction.py) usa texto ficticio en inglés, español y japonés, como el que se pegaría en la aplicación. La primera modalidad pide a Qwen que copie citas exactas. Con `--line-ids`, Qwen selecciona líneas numeradas. Con `--reviewed-headings`, se limita a clasificar requisitos de la oferta y los encabezados revisados del CV determinan a qué proyecto pertenece cada dato.
+
+Al copiar las citas, el modelo omitió requisitos opcionales en inglés y japonés y agrupó tres datos distintos en español. Los identificadores conservaron los requisitos de las ofertas, pero Qwen asignó un resultado en español a otra empresa. Combinar los identificadores con encabezados revisados superó los tres casos. Las cifras del 76% y el 89% quedaron juntas y el 91% de la otra empresa se conservó por separado.
+
+El siguiente paso en la aplicación es mostrar las líneas seleccionadas y los límites de cada proyecto junto al texto original para que la persona pueda revisarlos. Los casos de prueba simulan esa confirmación. Falta probar CV menos estructurados y ofertas que mezclan los requisitos con otros párrafos.
+
 ## Conecta tu IA
 
 Empieza con un modelo local en la edición personal. Indica el tamaño antes de descargarlo. La redacción local se ejecuta en el ordenador sin llamadas de pago a una API. Mantén Copy AI prompt en todas las ediciones y ofrece las conexiones autorizadas con ChatGPT y Claude como opciones en Ajustes. Lodestar debe pedir las aclaraciones antes de generar el borrador. Antes de elegir un modelo, comprueba que conserva las cifras confirmadas y atribuye cada resultado al puesto correcto.
