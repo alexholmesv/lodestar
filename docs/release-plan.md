@@ -79,6 +79,13 @@ The portfolio demo will ship as a **Kotodama Familiar**. It is already a static 
 
 Automate deterministic rules and the main browser workflows. Reserve manual review for visual quality, OS installation behavior, keyboard and screen-reader checks, and release verification.
 
+## Connect your AI
+
+- **Available today.** Copy AI prompt runs in the browser. The user chooses what to paste into an AI tool. The demo has no model calls.
+- **Direct connection.** Check each provider’s current API terms and usage policy for the exact credential and billing model. Use supported authorization. Keep credentials out of hosted pages, browser storage, logs, backups and GitHub. OpenAI permits API-powered customer applications and restricts transferring keys and sharing or reselling accounts. A user-supplied key design needs a provider-specific review before release. [OpenAI Services Agreement](https://openai.com/policies/services-agreement/) · [OpenAI Usage Policies](https://openai.com/policies/usage-policies/) · [Anthropic Commercial Terms](https://www.anthropic.com/legal/commercial-terms) · [Anthropic Usage Policy](https://www.anthropic.com/legal/aup)
+- **CV data.** Show the provider and exactly what will be sent before the user requests a rewrite. Send only the job requirements and verified experience needed for the draft. Keep contact details and unrelated records local. Before release, document the lawful basis, retention and deletion, provider roles, applicable processing agreements and transfer safeguards. The user reviews the output before using it. [GDPR, Articles 5, 6, 13, 28, 32 and 44](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
+- **Optional top-ups.** If we offer them, sell Lodestar rewrites under the applicable provider terms. Keep provider credentials on the server. Verify payments, prevent duplicate charges or credit grants, and enforce user quotas and a total spending ceiling. Review buyer disclosures, refund rules and taxes for the intended markets before accepting payments.
+
 ## Privacy and portfolio evidence
 
 Use the About view and release notes to link technical claims to the architecture, tests and reviewed releases.

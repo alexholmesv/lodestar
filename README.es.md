@@ -12,6 +12,8 @@ En **Application Studio**, introduce el puesto y la descripción de la oferta. A
 
 Lodestar prepara el texto en tu navegador. El proveedor de IA solo recibe lo que decidas pegar.
 
+**Próximamente en el plan: Conecta tu IA.** Estamos estudiando una conexión directa mediante el inicio de sesión u otro método autorizado por el proveedor. Ya puedes copiar el texto para usarlo en tu herramienta de IA. Si añadimos la conexión, Lodestar te indicará qué datos envía, qué proveedor los recibe y a qué cuenta se cobra el uso. [Requisitos de publicación](docs/release-plan.es.md#conecta-tu-ia)
+
 ## Revisar el proyecto
 
 [Arquitectura](docs/architecture.es.md) · [Pruebas automatizadas](tests/) · [Dependencias y soporte](docs/dependencies.es.md) · [Plan y estado de publicación](docs/release-plan.es.md)
