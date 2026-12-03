@@ -7,7 +7,7 @@ const client = new URL('../client/', import.meta.url);
 
 test('company feed records only successful checks against the current board', async () => {
   const company = {id:'agency',name:'Example Studio',board:'example'};
-  const elements = new Map(['scan-form','scan-status','scan-results'].map(id=>[id,{replaceChildren(){}}]));
+  const elements = new Map(['scan-form','scan-status','scan-results','opportunity-scan-results'].map(id=>[id,{replaceChildren(){}}]));
   let response = {ok:true,json:async()=>({jobs:[]})};
   let saved = 0;
   let requested;
@@ -48,7 +48,7 @@ test('company feed records only successful checks against the current board', as
 test('Ashby shows only listed roles and keeps the separate employer application URL', async () => {
   const role = {title:'Service Designer',location:'London',isListed:true,descriptionPlain:'Fictional description',
     jobUrl:'https://jobs.ashbyhq.com/example/role',applyUrl:'https://jobs.ashbyhq.com/example/role/application'};
-  const elements = new Map(['scan-form','scan-status','scan-results'].map(id=>[id,{replaceChildren(){},append(row){this.row=row;}}]));
+  const elements = new Map(['scan-form','scan-status','scan-results','opportunity-scan-results'].map(id=>[id,{replaceChildren(){},append(row){this.row=row;}}]));
   const element = () => ({append(...children){this.children=children;}});
   let prepared;
   const context = createContext({

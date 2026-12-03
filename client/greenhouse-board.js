@@ -55,6 +55,7 @@ async function readCareersFeed(feed,company,profile=getSearchProfile()) {
 async function scanCareersFeed(feed,submit,company) {
  const feedKey=careersFeedKey(feed);
  const status=$('scan-status'),results=$('scan-results');
+ $('opportunity-scan-results').hidden=false;
  if(submit.disabled)return;
  const scan=++currentBoardScan;
  submit.disabled=true;
@@ -92,6 +93,6 @@ async function scanCareersFeed(feed,submit,company) {
 $('scan-form').onsubmit=e=>{
  e.preventDefault();
  const form=e.currentTarget,slug=greenhouseBoardSlug(form.elements.board.value);
- if(!slug){$('scan-status').textContent='Enter a Greenhouse board slug or a public Greenhouse board URL.';return;}
+ if(!slug){$('opportunity-scan-results').hidden=false;$('scan-status').textContent='Enter a Greenhouse board slug or a public Greenhouse board URL.';return;}
  return scanGreenhouseBoard(slug,form.querySelector('button'));
 };
