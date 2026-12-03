@@ -46,6 +46,18 @@ En la primera prueba, Qwen sugirió una de las cifras en conflicto al preguntar 
 
 El resultado permite probar las dos fases con Qwen en un prototipo. Mantén la aprobación de los datos por parte de la persona candidata. Antes de elegir un modelo predeterminado, prueba con ofertas nuevas y completas y con borradores más largos, incluidos casos con datos contradictorios de distintas empresas. Quedan pendientes las pruebas de instalación y la revisión de las condiciones de distribución.
 
+### Prueba con ofertas nuevas
+
+La [prueba con ofertas completas](../experiments/evaluate_cv_vacancies.py) usa tres descripciones ficticias más largas y genera cuatro puntos para cada CV a partir de experiencias en distintas empresas. Ejecuta `python3 -B experiments/evaluate_cv_vacancies.py qwen3:4b-instruct`. La prueba evalúa las preguntas por separado. Si falla esa fase, el borrador se genera solo para diagnosticar el resultado a partir de los datos aprobados en el caso de prueba.
+
+| Caso | Resultado de las preguntas | Borrador a partir de los datos aprobados |
+| --- | --- | --- |
+| Puesto de producto en inglés | Preguntó por la experiencia con Looker. Hizo otras dos preguntas, una sobre una habilidad deseable y otra sobre resultados ya documentados. | Omitió Looker y mantuvo el 68% de adopción y la reducción del 17% de solicitudes en sus empresas respectivas. |
+| Puesto de proyectos en español | Detectó la discrepancia entre el 84% y el 96%, pero pidió explicar la diferencia en vez de confirmar la cifra correcta. También preguntó por datos ya confirmados. | Conservó el 84% en Cooperativa Faro y la reducción del 12% en Taller Sur. |
+| Puesto de implantación en japonés | Formuló preguntas pese a contar con datos suficientes. Una sugería que la reducción de consultas en Hoshino Studio se debía a una implantación distinta en Aoba Hall. | Mantuvo la reducción del 15% en Hoshino Studio y conservó el papel de la persona candidata, que midió el resultado. |
+
+Los 12 puntos redactados a partir de datos aprobados conservaron los hechos comprobados. La fase de preguntas sigue necesitando ajustes. Antes de integrar el modelo local en el flujo predeterminado, prueba una revisión de los datos requisito por requisito. Vincula cada pregunta propuesta con el requisito y los datos exactos, distingue los criterios opcionales y comprueba la atribución a cada empresa antes de mostrar la pregunta. Repite la prueba con ofertas nuevas y borradores más largos.
+
 ## Conecta tu IA
 
 Empieza con un modelo local en la edición personal. Indica el tamaño antes de descargarlo. La redacción local se ejecuta en el ordenador sin llamadas de pago a una API. Mantén Copy AI prompt en todas las ediciones y ofrece las conexiones autorizadas con ChatGPT y Claude como opciones en Ajustes. Lodestar debe pedir las aclaraciones antes de generar el borrador. Antes de elegir un modelo, comprueba que conserva las cifras confirmadas y atribuye cada resultado al puesto correcto.

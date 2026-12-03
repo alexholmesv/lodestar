@@ -82,13 +82,13 @@ def check_response(output, brief, expected):
     return "pass"
 
 
-def request_model(model, system, brief, schema):
+def request_model(model, system, brief, schema, *, max_tokens=224):
     """Call the installed model through the fixed loopback endpoint."""
     messages = [{"role": "system", "content": system},
                 {"role": "user", "content": json.dumps(brief, ensure_ascii=False)}]
     payload = {"model": model, "messages": messages, "format": schema,
                "think": False, "stream": False,
-               "options": {"temperature": 0, "num_predict": 224}}
+               "options": {"temperature": 0, "num_predict": max_tokens}}
     request = Request(ENDPOINT, json.dumps(payload).encode(),
                       {"Content-Type": "application/json"})
     start = monotonic()

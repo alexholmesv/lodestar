@@ -115,6 +115,18 @@ In the first run, Qwen asked a leading question about a disputed Spanish figure,
 
 This is enough to prototype the separate steps with Qwen. Keep the candidate's evidence approval in the flow. Test on a fresh set of full job descriptions and longer drafts, including conflicting evidence across employers, before choosing a default. Device checks and redistribution review remain open.
 
+### Fresh vacancy trial
+
+The [vacancy benchmark](../experiments/evaluate_cv_vacancies.py) uses three longer fictional job descriptions, each with a four-bullet draft across employers. Run `python3 -B experiments/evaluate_cv_vacancies.py qwen3:4b-instruct`. It scores the question step separately. After a failure, the draft is run only as a diagnostic with the candidate-approved evidence supplied by the fixture.
+
+| Case | Clarification result | Evidence-only draft |
+| --- | --- | --- |
+| English product role | Asked about the missing Looker experience. It also asked two extra questions, one about a desirable skill and one about results with evidence already supplied. | Omitted Looker and kept the 68% adoption and 17% ticket reduction with the right employers. |
+| Spanish project role | Identified the 84% and 96% discrepancy, but asked the candidate to explain it instead of confirming the correct figure. It also asked about already settled evidence. | Used 84% at Cooperativa Faro and kept the 12% improvement at Taller Sur. |
+| Japanese deployment role | Asked despite sufficient evidence. One question incorrectly suggested that a reduction at Hoshino Studio followed an unrelated deployment at Aoba Hall. | Kept the 15% reduction with Hoshino Studio and preserved the candidate's role in measuring it. |
+
+All 12 evidence-only bullets preserved the checked facts in this run. The question step still needs work. Before bringing the local model into the default flow, prototype a requirement-by-requirement evidence check. Tie each proposed question to the exact requirement and evidence records, keep optional criteria separate, and check questions for cross-employer attribution before showing them. Retest on fresh vacancies and larger drafts.
+
 ## Connect your AI
 
 Start with a local model in the personal edition. Show the model size before its one-time download. Local drafting uses the computer without paid API calls. Keep Copy AI prompt available on every edition and put provider-approved ChatGPT and Claude connections in Settings as optional alternatives. Enforce the questions-before-drafting rule in Lodestar. Test whether the model preserves confirmed numbers and attributes each outcome to the right job before making a model the default.
