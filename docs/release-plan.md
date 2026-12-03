@@ -107,6 +107,14 @@ The second benchmark gives the model two choices. It can ask questions or return
 
 Keep automatic local drafting out of the default workflow. The next local prototype should check for material gaps in a separate step, display the proposed questions for the candidate, and use only candidate-approved evidence for drafting. Add Spanish and Japanese clarification cases before choosing a default.
 
+### Two-step Qwen trial
+
+Run the [dialogue benchmark](../experiments/evaluate_cv_dialogue.py) with `python3 -B experiments/evaluate_cv_dialogue.py qwen3:4b-instruct`. It uses fictional evidence and scripted replies. The first call asks questions. If the check finds a relevant question, the second call receives only a fact the candidate would approve. The trial writes one bullet per case. The checks look for specific facts and known errors, and a human reads the question and bullet to check their meaning.
+
+In the first run, Qwen asked a leading question about a disputed Spanish figure, asked extra questions in Japanese, and added unsupported participants and stronger wording to the English bullet. After refining the prompt, it passed three clarification cases and three controls. It omitted AutoCAD in English, kept the corrected 80% in Spanish, and described a confirmed production deployment in Japanese. When the evidence already covered the requirement, it returned no questions in all three languages.
+
+This is enough to prototype the separate steps with Qwen. Keep the candidate's evidence approval in the flow. Test on a fresh set of full job descriptions and longer drafts, including conflicting evidence across employers, before choosing a default. Device checks and redistribution review remain open.
+
 ## Connect your AI
 
 Start with a local model in the personal edition. Show the model size before its one-time download. Local drafting uses the computer without paid API calls. Keep Copy AI prompt available on every edition and put provider-approved ChatGPT and Claude connections in Settings as optional alternatives. Enforce the questions-before-drafting rule in Lodestar. Test whether the model preserves confirmed numbers and attributes each outcome to the right job before making a model the default.

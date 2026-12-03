@@ -38,6 +38,14 @@ La segunda prueba propone dos acciones. El modelo puede hacer preguntas o devolv
 
 La redacción local automática sigue fuera del flujo predeterminado. El siguiente prototipo debe detectar los datos que faltan en una fase separada, mostrar las preguntas a la persona candidata y redactar solo con los datos que haya aprobado. Antes de elegir un modelo predeterminado, hay que añadir casos de preguntas en español y japonés.
 
+### Prueba de Qwen en dos fases
+
+Ejecuta la [prueba de diálogo](../experiments/evaluate_cv_dialogue.py) con `python3 -B experiments/evaluate_cv_dialogue.py qwen3:4b-instruct`. Usa casos ficticios y respuestas preparadas. La primera llamada formula preguntas. Si la comprobación detecta una pregunta pertinente, la segunda llamada recibe solo el dato que aprobaría la persona candidata. La prueba redacta un punto del CV por caso. Las comprobaciones buscan datos concretos y errores conocidos. Una persona revisa el sentido de las preguntas y los resultados.
+
+En la primera prueba, Qwen sugirió una de las cifras en conflicto al preguntar en español, hizo preguntas de más en japonés y añadió participantes y un grado de responsabilidad que no constaban en el caso en inglés. Tras ajustar las instrucciones, superó tres casos con preguntas y tres con información suficiente. Omitió AutoCAD en inglés, conservó la cifra corregida del 80% en español y describió la implantación en producción confirmada en japonés. Cuando los datos ya cubrían el requisito, no hizo preguntas en ninguno de los tres idiomas.
+
+El resultado permite probar las dos fases con Qwen en un prototipo. Mantén la aprobación de los datos por parte de la persona candidata. Antes de elegir un modelo predeterminado, prueba con ofertas nuevas y completas y con borradores más largos, incluidos casos con datos contradictorios de distintas empresas. Quedan pendientes las pruebas de instalación y la revisión de las condiciones de distribución.
+
 ## Conecta tu IA
 
 Empieza con un modelo local en la edición personal. Indica el tamaño antes de descargarlo. La redacción local se ejecuta en el ordenador sin llamadas de pago a una API. Mantén Copy AI prompt en todas las ediciones y ofrece las conexiones autorizadas con ChatGPT y Claude como opciones en Ajustes. Lodestar debe pedir las aclaraciones antes de generar el borrador. Antes de elegir un modelo, comprueba que conserva las cifras confirmadas y atribuye cada resultado al puesto correcto.

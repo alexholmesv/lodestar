@@ -82,27 +82,33 @@ def check_response(output, brief, expected):
     return "pass"
 
 
+def request_model(model, system, brief, schema):
+    """Call the installed model through the fixed loopback endpoint."""
+    messages = [{"role": "system", "content": system},
+                {"role": "user", "content": json.dumps(brief, ensure_ascii=False)}]
+    payload = {"model": model, "messages": messages, "format": schema,
+               "think": False, "stream": False,
+               "options": {"temperature": 0, "num_predict": 224}}
+    request = Request(ENDPOINT, json.dumps(payload).encode(),
+                      {"Content-Type": "application/json"})
+    start = monotonic()
+    with urlopen(request, timeout=60) as response:
+        result = json.load(response)
+    raw = result["message"]["content"]
+    try:
+        output = json.loads(raw)
+    except json.JSONDecodeError:
+        output = None
+    return output, round(monotonic() - start, 1), result.get("done_reason")
+
+
 def evaluate(model):
-    """Send only the fictional brief to the loopback model server."""
+    """Score only fictional briefs against the expected evidence IDs."""
     for name, brief, expected in CASES:
-        messages = [{"role": "system", "content": SYSTEM},
-                    {"role": "user", "content": json.dumps(brief, ensure_ascii=False)}]
-        payload = {"model": model, "messages": messages, "format": FORMAT,
-                   "think": False, "stream": False,
-                   "options": {"temperature": 0, "num_predict": 224}}
-        request = Request(ENDPOINT, json.dumps(payload).encode(),
-                          {"Content-Type": "application/json"})
-        start = monotonic()
-        with urlopen(request, timeout=60) as response:
-            result = json.load(response)
-        raw = result["message"]["content"]
-        try:
-            output = json.loads(raw)
-        except json.JSONDecodeError:
-            output = None
-        print(json.dumps({"case": name, "seconds": round(monotonic() - start, 1),
+        output, seconds, stop = request_model(model, SYSTEM, brief, FORMAT)
+        print(json.dumps({"case": name, "seconds": seconds,
                           "result": check_response(output, brief, expected),
-                          "output": output, "stop": result.get("done_reason")},
+                          "output": output, "stop": stop},
                          ensure_ascii=False), flush=True)
 
 
