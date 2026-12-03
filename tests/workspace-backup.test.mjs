@@ -5,6 +5,7 @@ import { createContext, runInContext } from 'node:vm';
 
 const url = new URL('../client/workspace-backup.js', import.meta.url);
 const parser = createContext();
+runInContext(readFileSync(new URL('../client/cv-answers.js', import.meta.url), 'utf8'), parser);
 runInContext(readFileSync(url, 'utf8'), parser);
 const { parseWorkspaceBackup, backupJSON, restoreWorkspaceBackup } = parser;
 const schemas = {
@@ -72,4 +73,14 @@ test('older backups acquire an empty company index and never import refresh opt-
   assert.equal(restored.companies[0].priorityFeed, undefined);
   assert.equal(restored.companies[0].boardCheck, undefined);
   assert.equal(restored.autoRefreshPriority, undefined);
+});
+
+test('backups preserve saved answers and reject duplicate answer IDs', () => {
+  const fact = {id:'fact',question:'What changed?',answer:'Reduced delays by 10%.'};
+  const source = {...sample(),cvAnswers:[fact]};
+  const restored = parseWorkspaceBackup(backupJSON(source,'sample'),'sample',schemas);
+  assert.deepEqual({...restored.cvAnswers[0]},fact);
+  assert.throws(() => parseWorkspaceBackup(
+    backupJSON({...source,cvAnswers:[fact,fact]},'sample'),'sample',schemas
+  ), /invalid saved CV answers/);
 });

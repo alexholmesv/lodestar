@@ -55,6 +55,7 @@ function syncLanguage(){
 }
 // Hydrate a saved pack, then bind its recipient, route and current document to the review form.
 function openPack(item){
+ if(pack?.id!==item.id)clearCvQuestions();
  hydrate(item);
  pack=item;for(const [key,value] of Object.entries(item.data))if(form.elements[key])form.elements[key].value=value;
  syncLanguage();
@@ -69,7 +70,7 @@ function openPack(item){
  selectDraft(packFormRoute(item)?'cv':'email');listPacks();updateApproval();show('studio');
 }
 // Clear the active pack and drafts without removing saved records.
-function resetPack(){pack=null;drafts=null;form.reset();syncLanguage();$('draft-output').hidden=true;listPacks();}
+function resetPack(){clearCvQuestions();pack=null;drafts=null;form.reset();syncLanguage();$('draft-output').hidden=true;listPacks();}
 $('pack-list').onchange=e=>{const found=state.packs.find(item=>item.id===e.target.value);if(found)openPack(found);else resetPack();};
 // Generate drafts from the review brief, save them, and open the new pack for editing.
 function createPack(data,to='',record=''){

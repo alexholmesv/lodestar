@@ -22,21 +22,115 @@ const questionList=$('ai-questions');
 const addQuestion=$('add-ai-question');
 const maxAiQuestions=3;
 
-addQuestion.onclick=()=>{
+const maxSavedCvAnswers=50;
+const savedAnswerPanel=$('saved-cv-answers');
+const savedAnswerChoice=$('cv-answer-choice');
+const useSavedAnswer=$('use-cv-answer');
+const deleteSavedAnswer=$('delete-cv-answer');
+const questionStatus=$('ai-prompt-status');
+
+// Read only well-formed records. Missing data is normal for earlier workspaces.
+function savedCvAnswers(){
+ return validCvAnswers(state.cvAnswers)?state.cvAnswers||[]:[];
+}
+
+// Rebuild the picker from the current workspace, including changes from sync or restore.
+function renderSavedCvAnswers(){
+ const records=savedCvAnswers();
+ const selection=savedAnswerChoice.value;
+ savedAnswerChoice.replaceChildren(new Option(records.length?'Choose a saved answer':'No saved answers yet',''));
+ for(const row of records)savedAnswerChoice.add(new Option(row.question+' — '+row.answer,row.id));
+ if(records.some(row=>row.id===selection))savedAnswerChoice.value=selection;
+ updateSavedAnswerButtons();
+}
+
+// Eligibility depends on the selected record and available question slots.
+function updateSavedAnswerButtons(){
+ useSavedAnswer.disabled=!savedAnswerChoice.value||questionList.children.length>=maxAiQuestions;
+ deleteSavedAnswer.disabled=!savedAnswerChoice.value;
+}
+
+// Store the new list with the rest of the workspace and recover from a failed local write.
+function persistCvAnswers(records,message){
+ const before=state.cvAnswers;
+ state.cvAnswers=records;
+ if(!save()){
+  if(before===undefined)delete state.cvAnswers;
+  else state.cvAnswers=before;
+  questionStatus.textContent='Could not save your answers. Try again.';
+  return;
+ }
+ renderSavedCvAnswers();
+ questionStatus.textContent=message;
+}
+
+// Save only a complete confirmed answer. Omissions apply to this application alone.
+function rememberCvAnswer(question,answer,omit){
+ question=question.trim();
+ answer=answer.trim();
+ if(omit||!question||!answer){
+  questionStatus.textContent='Enter a question and confirmed answer before saving.';
+  return;
+ }
+ const current=savedCvAnswers();
+ if(current.some(row=>row.question===question&&row.answer===answer)){
+  questionStatus.textContent='That answer is already saved.';
+  return;
+ }
+ if(current.length>=maxSavedCvAnswers){
+  questionStatus.textContent='Remove a saved answer before adding another.';
+  return;
+ }
+ persistCvAnswers([...current,{id:uid(),question,answer}],'Answer saved for future applications.');
+}
+
+// Copy a saved fact into an editable question. Changes here apply to the current draft.
+function addCvQuestion(saved){
  if(questionList.children.length>=maxAiQuestions)return;
  const item=$('ai-question-template').content.firstElementChild.cloneNode(true);
  const question=item.querySelector('[data-question]');
  const answer=item.querySelector('[data-answer]');
  const omit=item.querySelector('[data-omit]');
- omit.onchange=()=>{answer.disabled=omit.checked;};
+ const remember=item.querySelector('[data-save-answer]');
+ question.value=saved?.question||'';
+ answer.value=saved?.answer||'';
+ omit.onchange=()=>{answer.disabled=remember.disabled=omit.checked;};
+ remember.onclick=()=>rememberCvAnswer(question.value,answer.value,omit.checked);
  item.querySelector('[data-remove]').onclick=()=>{
   item.remove();
   addQuestion.disabled=false;
+  updateSavedAnswerButtons();
   addQuestion.focus();
  };
  questionList.append(item);
  addQuestion.disabled=questionList.children.length>=maxAiQuestions;
+ updateSavedAnswerButtons();
  question.focus();
+}
+
+// Keep staged answers scoped to the current application while retaining the reusable list.
+function clearCvQuestions(){
+ questionList.replaceChildren();
+ addQuestion.disabled=false;
+ updateSavedAnswerButtons();
+ questionStatus.textContent='';
+ $('ai-prompt-fallback').hidden=true;
+ $('ai-prompt-text').value='';
+}
+
+addQuestion.onclick=()=>addCvQuestion();
+savedAnswerPanel.ontoggle=()=>{if(savedAnswerPanel.open)renderSavedCvAnswers();};
+savedAnswerChoice.onfocus=renderSavedCvAnswers;
+savedAnswerChoice.onchange=updateSavedAnswerButtons;
+useSavedAnswer.onclick=()=>{
+ const selected=savedCvAnswers().find(row=>row.id===savedAnswerChoice.value);
+ if(selected)addCvQuestion(selected);
+};
+deleteSavedAnswer.onclick=()=>{
+ const id=savedAnswerChoice.value;
+ if(!savedCvAnswers().some(row=>row.id===id))return;
+ persistCvAnswers(savedCvAnswers().filter(row=>row.id!==id),'Saved answer removed.');
+ savedAnswerChoice.focus();
 };
 
 // An omitted claim never carries a previous answer into the exported prompt.

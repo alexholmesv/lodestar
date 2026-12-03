@@ -22,6 +22,8 @@ Abre el borrador en **Application Studio**. Adapta el enfoque al puesto. Por eje
 
 Los borradores de Lodestar están disponibles en inglés y español. En **Use your own AI** puedes elegir por separado el idioma del CV, la carta y el mensaje. Añade solo los logros que quieras compartir. Si falta confirmar un dato, apunta la pregunta y respóndela o decide dejar el dato fuera antes de copiar la instrucción. Pégala en la herramienta de IA que prefieras y vuelve a Lodestar con el texto revisado. La instrucción se prepara en tu navegador.
 
+Para guardar un dato confirmado, pulsa **Save answer for reuse** en la pregunta. En otra candidatura, abre **Reuse a saved CV answer**, elige el dato y añádelo. Comprueba que sea pertinente para el puesto. Los cambios y las omisiones en la lista se aplican a esa candidatura. Las respuestas guardadas forman parte del espacio de trabajo y de sus copias de seguridad.
+
 Pulsa **Save changes** para guardar tus ediciones y aprueba cada documento cuando esté listo. Si modificas contenido aprobado, puede que tengas que aprobarlo de nuevo. Abre **CV PDF preview** para comprobar el orden de lectura, el espaciado y los saltos de página. El PDF tiene texto seleccionable y un máximo de dos páginas. Usa Word si el PDF no admite el sistema de escritura que necesitas. Comprueba el archivo exportado antes de compartirlo.
 
 ## Presenta tu candidatura en la web de la empresa

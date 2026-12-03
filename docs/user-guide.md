@@ -20,6 +20,8 @@ Open the draft in **Application Studio**. Tailor the emphasis to the role. For e
 
 The built-in drafts support English and Spanish. **Use your own AI** lets you set the language for the CV, cover letter and recruiter message separately. Add only the achievements you want to share. Add questions for any claims you need to verify, then answer them or leave those claims out before copying the prompt. Paste it into your chosen AI tool and bring the reviewed text back into Lodestar. The app builds the prompt in your browser.
 
+To keep a confirmed fact for later, choose **Save answer for reuse** on its question. In another application, open **Reuse a saved CV answer**, choose the fact and add it. Check that the fact applies to the role. Edits and omissions in the checklist apply to that application. Saved answers are kept with the workspace and included in its backups.
+
 Use **Save changes** to keep your edits and approve each document when it is ready. Editing approved material can require a new approval. Open the **CV PDF preview** to check reading order, spacing and page breaks. The PDF has selectable text and a two-page limit. Use Word if the PDF renderer cannot display the script you need. Check the exported document before sharing it.
 
 ## Apply on the employer’s website

@@ -32,6 +32,7 @@
  </script>
  <script defer src="cv-preview.js">
  </script>
+ <script defer src="cv-answers.js">
  <script defer src="ai-prompt.js">
  </script>
  <script defer src="discovery.js">
@@ -127,6 +128,15 @@
  <label>Verified experience and results to share
   <textarea id="ai-experience" rows="5" maxlength="4000" placeholder="Add relevant achievements, tools you have used, and confirmed figures."></textarea>
  </label>
+ <details id="saved-cv-answers">
+  <summary>Reuse a saved CV answer</summary>
+  <p>Choose an answer to review for this application. Saved answers are only included when you add them.</p>
+  <label>Saved answer<select id="cv-answer-choice"></select></label>
+  <div class="filters">
+   <button id="use-cv-answer" type="button">Add to this application</button>
+   <button id="delete-cv-answer" type="button">Remove saved answer</button>
+  </div>
+ </details>
  <div id="ai-questions"></div>
  <div class="filters">
   <button id="add-ai-question" type="button">Add a fact to check</button>
@@ -139,6 +149,7 @@
    <label>Verified answer<textarea data-answer rows="2" maxlength="700"></textarea></label>
    <div class="filters">
     <label class="check"><input type="checkbox" data-omit> Leave this claim out</label>
+    <button type="button" data-save-answer>Save answer for reuse</button>
     <button type="button" data-remove>Remove question</button>
    </div>
   </fieldset>
