@@ -34,6 +34,7 @@
  </script>
  <script defer src="cv-answers.js">
  <script defer src="writing-languages.js"></script>
+ <script defer src="cv-source-review.js"></script>
  <script defer src="ai-prompt.js">
  </script>
  <script defer src="discovery.js">
@@ -131,6 +132,22 @@
  <label>Verified experience and results to share
   <textarea id="ai-experience" rows="5" maxlength="4000" placeholder="Add relevant achievements, tools you have used, and confirmed figures."></textarea>
  </label>
+ <details>
+  <summary>Review vacancy and CV sources</summary>
+  <p>Check which vacancy lines are requirements and group CV facts under the right employer or project. This review is optional.</p>
+  <button id="start-cv-source-review" type="button">Start source review</button>
+  <div id="cv-source-controls" hidden>
+   <button id="copy-cv-source-review" type="button">Copy prompt for AI suggestions</button>
+   <label id="cv-source-instructions" hidden>Copy the source review prompt<textarea id="cv-source-prompt" rows="5" readonly></textarea></label>
+   <label>AI suggestions<textarea id="cv-source-response" rows="3" maxlength="16000"></textarea></label>
+   <button id="load-cv-source-suggestions" type="button">Load suggestions</button>
+   <div id="cv-source-lines"></div>
+   <button id="confirm-cv-sources" type="button">Confirm sources</button>
+   <button id="cancel-cv-sources" type="button">Cancel review</button>
+   <div id="cv-source-summary"></div>
+  </div>
+  <p id="cv-source-status" role="status"></p>
+ </details>
  <details id="saved-cv-answers">
   <summary>Reuse a saved CV answer</summary>
   <p>Choose an answer to review for this application. Saved answers are only included when you add them.</p>

@@ -145,7 +145,7 @@ The [source extraction benchmark](../experiments/evaluate_cv_source_extraction.p
 
 The exact-quote method left out optional criteria in English and Japanese and combined three Spanish evidence records. Line IDs preserved the vacancy criteria, but Qwen still assigned a Spanish result to the wrong employer. Reviewed headings and line IDs together passed all three fixtures. They kept the disputed 76% and 89% together and left the other employer's 91% separate.
 
-The next application step is a review screen that shows the selected vacancy lines and CV heading boundaries beside their source text. The fixtures stand in for that confirmation. Broader testing needs less structured CVs and vacancies with requirements mixed into prose.
+Application Studio now includes an optional review screen. It shows the original lines beside the suggested classifications and keeps each selected fact under a reviewed heading. It blocks the drafting prompt until a started review is confirmed. Suggestions currently use copy and paste. The next local AI step is to connect the same review to the installed runtime and test on less structured CVs and vacancies with requirements mixed into prose.
 
 ## Connect your AI
 

@@ -4,14 +4,15 @@ import { test } from 'node:test';
 import { createContext, runInContext } from 'node:vm';
 
 function mockLanguageField(){
-  return {value:'',replaceChildren(){},setAttribute(){},focus(){}};
+  return {value:'',replaceChildren(){},setAttribute(){},focus(){},append(){},add(){}};
 }
 const languageIds=['ai-document-language','ai-cover-letter-language','ai-recruiter-language'];
+const sourceReviewScript=readFileSync(new URL('../client/cv-source-review.js',import.meta.url),'utf8');
 const languageScript=readFileSync(new URL('../client/writing-languages.js',import.meta.url),'utf8');
 
 
 test('copies only the named role, requirements, and verified experience', async () => {
-  const elements = {
+  const elements = new Proxy({
     'draft-form': {elements:{
       role:{value:'Product Manager'},description:{value:'Prioritise SaaS features'},
       lang:{value:'en'},contact:{value:'do-not-copy@example.test'}
@@ -20,7 +21,7 @@ test('copies only the named role, requirements, and verified experience', async 
     'ai-document-language':{},'ai-cover-letter-language':{},'ai-recruiter-language':{},'ai-regions':{},
     'ai-experience':{value:'Cut ticket volume by 20%'},
     'ai-prompt-status':{},'ai-prompt-text':{select(){}},'ai-prompt-fallback':{},'copy-ai-prompt':{}
-  };
+  }, {get(target,id){return target[id] ??= mockLanguageField();}});
   for(const id of languageIds){
     elements[id]=mockLanguageField();
     elements[id+'-custom']=mockLanguageField();
@@ -31,6 +32,7 @@ test('copies only the named role, requirements, and verified experience', async 
   });
   const script = new URL('../client/ai-prompt.js', import.meta.url);
   runInContext(languageScript,context);
+  runInContext(sourceReviewScript,context);
   runInContext(readFileSync(script,'utf8'),context);
   elements['ai-document-language'].value='German';
   elements['ai-cover-letter-language'].value='French';
@@ -110,7 +112,7 @@ test('saved answers are reused only when selected and remain separate from appli
     Option:class {},
     navigator:{clipboard:{writeText:async text=>{copied=text;}}}
   });
-  for (const file of ['writing-languages.js','cv-answers.js','ai-prompt.js']) {
+  for (const file of ['writing-languages.js','cv-answers.js','cv-source-review.js','ai-prompt.js']) {
     runInContext(readFileSync(new URL('../client/'+file,import.meta.url),'utf8'),context);
   }
 
@@ -151,4 +153,33 @@ test('saved answers are reused only when selected and remain separate from appli
   writable=true;
   elements['delete-cv-answer'].onclick();
   assert.equal(state.cvAnswers.length,0);
+});
+
+
+test('source review rejects bad line IDs, keeps employer headings and blocks a stale review', () => {
+  const elements = new Proxy({}, {get(target,id){return target[id] ??= mockLanguageField();}});
+  const form=elements['draft-form'];
+  form.elements={description:{value:'Coordinate releases\nOptional: French'}};
+  elements['ai-experience'].value='Example Studio\nRan a release\nSample Lab\nReduced delays by 20%';
+  const context=createContext({
+    $:id=>elements[id], Option:class {constructor(text,value){this.value=value;}},
+    node:mockLanguageField
+  });
+  runInContext(sourceReviewScript,context);
+  elements['start-cv-source-review'].onclick();
+  assert.equal(context.reviewedCvSources(),false);
+  elements['cv-source-response'].value='{"required":[1],"optional":[99],"heading":[1,3],"fact":[2,4]}';
+  elements['load-cv-source-suggestions'].onclick();
+  assert.match(elements['cv-source-status'].textContent,/Could not load/);
+  elements['cv-source-response'].value='{"required":[1],"optional":[2],"heading":[1,3],"fact":[2,4]}';
+  elements['load-cv-source-suggestions'].onclick();
+  elements['confirm-cv-sources'].onclick();
+  assert.deepEqual(JSON.parse(JSON.stringify(context.reviewedCvSources())),{
+    required:['Coordinate releases'],optional:['Optional: French'],evidence:[
+      {project:'Example Studio',fact:'Ran a release'},
+      {project:'Sample Lab',fact:'Reduced delays by 20%'}
+    ]
+  });
+  form.elements.description.value='New vacancy';
+  assert.equal(context.reviewedCvSources(),false);
 });

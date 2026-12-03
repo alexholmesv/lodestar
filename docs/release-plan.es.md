@@ -76,7 +76,7 @@ La [prueba de extracción](../experiments/evaluate_cv_source_extraction.py) usa 
 
 Al copiar las citas, el modelo omitió requisitos opcionales en inglés y japonés y agrupó tres datos distintos en español. Los identificadores conservaron los requisitos de las ofertas, pero Qwen asignó un resultado en español a otra empresa. Combinar los identificadores con encabezados revisados superó los tres casos. Las cifras del 76% y el 89% quedaron juntas y el 91% de la otra empresa se conservó por separado.
 
-El siguiente paso en la aplicación es mostrar las líneas seleccionadas y los límites de cada proyecto junto al texto original para que la persona pueda revisarlos. Los casos de prueba simulan esa confirmación. Falta probar CV menos estructurados y ofertas que mezclan los requisitos con otros párrafos.
+Application Studio ya incluye una pantalla opcional de revisión. Muestra las líneas originales junto a las clasificaciones sugeridas y conserva cada dato elegido bajo un encabezado revisado. Si se inicia una revisión, hay que confirmarla antes de copiar la instrucción de redacción. Por ahora, las sugerencias se cargan copiando y pegando. El siguiente paso consiste en conectar el modelo local y probar CV menos estructurados y ofertas que mezclan los requisitos con otros párrafos.
 
 ## Conecta tu IA
 
