@@ -127,6 +127,14 @@ The [vacancy benchmark](../experiments/evaluate_cv_vacancies.py) uses three long
 
 All 12 evidence-only bullets preserved the checked facts in this run. The question step still needs work. Before bringing the local model into the default flow, prototype a requirement-by-requirement evidence check. Tie each proposed question to the exact requirement and evidence records, keep optional criteria separate, and check questions for cross-employer attribution before showing them. Retest on fresh vacancies and larger drafts.
 
+### Requirement-linked questions
+
+Run the [question prototype](../experiments/evaluate_cv_requirement_links.py) with `python3 -B experiments/evaluate_cv_requirement_links.py qwen3:4b-instruct`. The prototype gives Qwen one response slot per required criterion and asks it for matching evidence IDs. It checks those IDs before using them. Optional criteria stay out of the question step. A conflicting metric is compared only within the same project and metric. Lodestar can then render the question with the correct project and both figures.
+
+The first run produced a false match between monitoring tools, a duplicate match for a Spanish requirement and a missing Japanese response field. The revised response format and evidence checks passed three fictional cases. The English question covered Datadog and skipped the optional certification. The Spanish question named Dársena's project and asked about 76% versus 89% without including Vereda's 91%. The Japanese case generated no questions and kept both employers separate.
+
+The fixtures already identify which criteria are required and which records refer to the same project or metric. The next step is to test reliable extraction and review of those fields from pasted vacancies and CVs before this becomes an app feature. Invalid links should stop the drafting flow and ask for review.
+
 ## Connect your AI
 
 Start with a local model in the personal edition. Show the model size before its one-time download. Local drafting uses the computer without paid API calls. Keep Copy AI prompt available on every edition and put provider-approved ChatGPT and Claude connections in Settings as optional alternatives. Enforce the questions-before-drafting rule in Lodestar. Test whether the model preserves confirmed numbers and attributes each outcome to the right job before making a model the default.

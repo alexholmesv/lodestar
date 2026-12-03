@@ -58,6 +58,14 @@ La [prueba con ofertas completas](../experiments/evaluate_cv_vacancies.py) usa t
 
 Los 12 puntos redactados a partir de datos aprobados conservaron los hechos comprobados. La fase de preguntas sigue necesitando ajustes. Antes de integrar el modelo local en el flujo predeterminado, prueba una revisión de los datos requisito por requisito. Vincula cada pregunta propuesta con el requisito y los datos exactos, distingue los criterios opcionales y comprueba la atribución a cada empresa antes de mostrar la pregunta. Repite la prueba con ofertas nuevas y borradores más largos.
 
+### Preguntas vinculadas a requisitos concretos
+
+Ejecuta el [prototipo de preguntas](../experiments/evaluate_cv_requirement_links.py) con `python3 -B experiments/evaluate_cv_requirement_links.py qwen3:4b-instruct`. El prototipo reserva un campo por requisito obligatorio y pide a Qwen los identificadores de los datos correspondientes. Comprueba los identificadores antes de usarlos. Los criterios opcionales quedan fuera de esta fase. Si dos cifras difieren, solo se comparan si corresponden al mismo proyecto y al mismo indicador. Así, Lodestar puede formular la pregunta con el proyecto correcto y ambas cifras.
+
+En la primera prueba hubo una coincidencia incorrecta entre herramientas de monitorización, un requisito duplicado en español y un campo de respuesta ausente en japonés. El formato revisado y las comprobaciones superaron tres casos ficticios. En inglés se preguntó por Datadog y se omitió la certificación opcional. En español se preguntó si la cifra correcta para el proyecto de Dársena era el 76% o el 89%, sin incluir el 91% de Vereda. En japonés no hubo preguntas y se mantuvieron separadas las dos empresas.
+
+Los casos ya indican qué criterios son obligatorios y qué datos corresponden al mismo proyecto o indicador. El siguiente paso es comprobar si esos campos se pueden extraer y revisar de forma fiable a partir de ofertas y CV pegados en la aplicación. Si los identificadores no son válidos, el flujo de redacción debe detenerse para que se revisen.
+
 ## Conecta tu IA
 
 Empieza con un modelo local en la edición personal. Indica el tamaño antes de descargarlo. La redacción local se ejecuta en el ordenador sin llamadas de pago a una API. Mantén Copy AI prompt en todas las ediciones y ofrece las conexiones autorizadas con ChatGPT y Claude como opciones en Ajustes. Lodestar debe pedir las aclaraciones antes de generar el borrador. Antes de elegir un modelo, comprueba que conserva las cifras confirmadas y atribuye cada resultado al puesto correcto.
