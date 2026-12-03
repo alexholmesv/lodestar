@@ -90,6 +90,23 @@ The portfolio demo will ship as a **Kotodama Familiar**. It is already a static 
 
 Automate deterministic rules and the main browser workflows. Reserve manual review for visual quality, OS installation behavior, keyboard and screen-reader checks, and release verification.
 
+### Local AI evaluation
+
+The [free-drafting benchmark](../experiments/evaluate_local_cv.py) and [evidence-selection benchmark](../experiments/evaluate_cv_evidence.py) use fictional cases and send requests only to the local Ollama service. Run either with Python 3 and an already-installed model tag. For example, run `python3 -B experiments/evaluate_cv_evidence.py qwen3:4b-instruct`. No CV or credentials are required.
+
+The free-drafting run checked whether the model asked about a missing tool, kept employer results separate, used a corrected Spanish figure and kept a Japanese bullet within the known scope. Qwen added an unsupported explanation in English. Gemma drafted while asking questions in Spanish and Japanese. Ministral also added unsupported results and asked unnecessary questions. DeepSeek reached the output limit with incomplete JSON.
+
+The second benchmark gives the model two choices. It can ask questions or return IDs from a list of confirmed facts. Lodestar could then use those facts without asking the model to invent wording or outcomes. The experiment checks structure and ID validity. It also checks which action was expected for each of the four cases. This is a small comparison, and the clarification case covers English only.
+
+| Installed model | Evidence test | What held it back |
+| --- | --- | --- |
+| Qwen3 4B Instruct | 3 of 4 | Selected the right IDs but skipped the required AutoCAD question. |
+| Gemma 4 E2B | 1 of 4 | Asked about AutoCAD, then asked unnecessary questions in the three cases with sufficient evidence. |
+| Ministral 3 3B | 1 of 4 | Asked about AutoCAD, then asked unnecessary questions in the three cases with sufficient evidence. |
+| DeepSeek R1 8B | 0 of 4 in the first evidence run | Reached the output limit in every case. The other three models were rerun with stricter instructions about whom to ask. |
+
+Keep automatic local drafting out of the default workflow. The next local prototype should check for material gaps in a separate step, display the proposed questions for the candidate, and use only candidate-approved evidence for drafting. Add Spanish and Japanese clarification cases before choosing a default.
+
 ## Connect your AI
 
 Start with a local model in the personal edition. Show the model size before its one-time download. Local drafting uses the computer without paid API calls. Keep Copy AI prompt available on every edition and put provider-approved ChatGPT and Claude connections in Settings as optional alternatives. Enforce the questions-before-drafting rule in Lodestar. Test whether the model preserves confirmed numbers and attributes each outcome to the right job before making a model the default.

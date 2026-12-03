@@ -21,6 +21,23 @@ El inventario bilingüe de dependencias registra los plazos de soporte. La revis
 - El ZIP de uso personal arrancó en una carpeta recién descomprimida. Incluye iniciadores para macOS y Windows y requiere Python 3.
 - La rama de integración reúne el aviso de privacidad, la restauración de copias, la búsqueda por empresa y el ZIP. Antes de publicar quedan las comprobaciones de GitHub, el arranque en equipos limpios con macOS y Windows y las pruebas de navegador.
 
+### Evaluación de IA local
+
+La [prueba de redacción libre](../experiments/evaluate_local_cv.py) y la [prueba de selección de datos](../experiments/evaluate_cv_evidence.py) usan casos ficticios y solo consultan el servicio local de Ollama. Se ejecutan con Python 3 y un modelo ya instalado. Por ejemplo, ejecuta `python3 -B experiments/evaluate_cv_evidence.py qwen3:4b-instruct`. No se necesita un CV ni credenciales.
+
+La prueba de redacción libre comprueba si el modelo pregunta por una herramienta no confirmada, distingue los resultados de dos empresas, respeta una cifra corregida en español y se ciñe a los datos en japonés. Qwen añadió una explicación sin confirmar en inglés. Gemma redactó al mismo tiempo que hacía preguntas en español y japonés. Ministral también añadió resultados sin confirmar y formuló preguntas innecesarias. DeepSeek alcanzó el límite de salida con JSON incompleto.
+
+La segunda prueba propone dos acciones. El modelo puede hacer preguntas o devolver identificadores de datos confirmados. Así, Lodestar podría usar esos datos sin pedir al modelo que redacte nuevos resultados. La prueba comprueba el formato, los identificadores y la acción esperada en cada uno de los cuatro casos. La comparación es pequeña y el caso de preguntas solo cubre el inglés.
+
+| Modelo instalado | Prueba de selección | Qué falló |
+| --- | --- | --- |
+| Qwen3 4B Instruct | 3 de 4 | Eligió los identificadores correctos, pero omitió la pregunta sobre AutoCAD. |
+| Gemma 4 E2B | 1 de 4 | Preguntó por AutoCAD y después formuló preguntas innecesarias en los tres casos con datos suficientes. |
+| Ministral 3 3B | 1 de 4 | Preguntó por AutoCAD y después formuló preguntas innecesarias en los tres casos con datos suficientes. |
+| DeepSeek R1 8B | 0 de 4 en la primera prueba de selección | Alcanzó el límite de salida en los cuatro casos. Los otros tres modelos se volvieron a probar con instrucciones más precisas sobre a quién dirigir las preguntas. |
+
+La redacción local automática sigue fuera del flujo predeterminado. El siguiente prototipo debe detectar los datos que faltan en una fase separada, mostrar las preguntas a la persona candidata y redactar solo con los datos que haya aprobado. Antes de elegir un modelo predeterminado, hay que añadir casos de preguntas en español y japonés.
+
 ## Conecta tu IA
 
 Empieza con un modelo local en la edición personal. Indica el tamaño antes de descargarlo. La redacción local se ejecuta en el ordenador sin llamadas de pago a una API. Mantén Copy AI prompt en todas las ediciones y ofrece las conexiones autorizadas con ChatGPT y Claude como opciones en Ajustes. Lodestar debe pedir las aclaraciones antes de generar el borrador. Antes de elegir un modelo, comprueba que conserva las cifras confirmadas y atribuye cada resultado al puesto correcto.
