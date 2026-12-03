@@ -2,13 +2,14 @@
 
 // Use PDF standard fonts and WinAnsi for selectable English and Spanish text.
 const pdfExtra = '€\u0000‚ƒ„…†‡ˆ‰Š‹Œ\u0000Ž\u0000\u0000‘’“”•–—˜™š›œ\u0000žŸ';
+class CvPdfEncodingError extends Error {}
 function pdfText(value){
  let hex='';
  for(const c of value.normalize('NFC')){
   const n=c.codePointAt(0), extra=pdfExtra.indexOf(c);
   if(n>=32&&n<=126||n>=160&&n<=255)hex+=n.toString(16).padStart(2,'0');
   else if(extra>=0&&c!=='\u0000')hex+=(128+extra).toString(16);
-  else throw Error('The PDF cannot render “'+c+'”. Use a supported Latin character or download the Word version.');
+  else throw new CvPdfEncodingError('Use the CV preview to save a PDF with these characters, or download the Word version.');
  }
  return '<'+hex+'>';
 }
@@ -19,15 +20,15 @@ const cvLayouts=[
  {body:10.5,leading:12,space:3,heading:11}
 ];
 const cvOverflow=Symbol('CV page limit exceeded');
-function cvPdf(text,preview){
+function cvPdf(text,preview,measure){
  text=cleanDocument(cvCitizenship(text),'cv');
  for(const layout of cvLayouts){
-  try{return paginateCv(text,preview,layout);}
+  try{return paginateCv(text,preview,layout,measure);}
   catch(error){if(error!==cvOverflow)throw error;}
  }
  throw Error('This CV exceeds two pages at a readable size. Shorten the draft, then preview it again.');
 }
-function paginateCv(text,preview,layout){
+function paginateCv(text,preview,layout,measure){
  const pages=[],visualPages=[];let ops=[],y;
  const ink='0.12 0.15 0.18',muted='0.30 0.34 0.38',accent='0.56 0.23 0.09';
  function newPage(){
@@ -37,7 +38,7 @@ function paginateCv(text,preview,layout){
  }
  function write(line,x,size,bold,color){
   if(preview)visualPages.at(-1).push({line,x,y,size,bold,color});
-  ops.push('BT '+color+' rg /'+(bold?'B':'R')+' '+size+' Tf 1 0 0 1 '+x+' '+y+' Tm '+pdfText(line)+' Tj ET');
+  if(!measure)ops.push('BT '+color+' rg /'+(bold?'B':'R')+' '+size+' Tf 1 0 0 1 '+x+' '+y+' Tm '+pdfText(line)+' Tj ET');
  }
  // Standard Helvetica character widths in thousandths of an em, ASCII 32–126.
  const widths=[
@@ -49,6 +50,7 @@ function paginateCv(text,preview,layout){
   334,260,334,584
  ];
  function width(value,size,bold){
+  if(measure)return measure(value,size,bold);
   return [...value].reduce((total,c)=>{
    const n=c.normalize('NFD').codePointAt(0);
    return total+(widths[n-32]??(c==='—'?1000:c==='–'?556:700));
@@ -60,7 +62,8 @@ function paginateCv(text,preview,layout){
    if(line&&width(line+' '+word,size,bold)>max){lines.push(line);line='';}
    if(width(word,size,bold)>max){
     let chunk='';
-    for(const c of word){if(width(chunk+c,size,bold)>max){lines.push(chunk);chunk='';}chunk+=c;}
+    const letters=measure?Array.from(new Intl.Segmenter().segment(word),part=>part.segment):word;
+    for(const c of letters){if(width(chunk+c,size,bold)>max){lines.push(chunk);chunk='';}chunk+=c;}
     line=chunk;
    }else line+=(line?' ':'')+word;
   }
@@ -109,6 +112,7 @@ function paginateCv(text,preview,layout){
   page.push('BT '+muted+' rg /R 9 Tf 1 0 0 1 512 27 Tm '+pdfText((i+1)+' / '+pages.length)+' Tj ET');
  });
  if(preview)preview(visualPages);
+ if(measure)return;
  const objects=['<< /Type /Catalog /Pages 2 0 R >>','', '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'];
  const kids=[];
  for(const page of pages){

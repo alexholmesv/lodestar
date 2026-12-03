@@ -134,6 +134,19 @@ test('education and skills share the CV reading column', () => {
   `);
 });
 
+test('browser-measured CV layout preserves Japanese and enforces the page limit', () => {
+  openWorkspace()(`
+    const text='Riley Morgan\\n\\n職務経歴\\n東京の劇場向けにシステムを導入しました。';
+    const measure=(line,size)=>Array.from(line).length*size;
+    assert.throws(()=>cvPdf(text),CvPdfEncodingError);
+    let japanesePages;
+    cvPdf(text,layout=>{japanesePages=layout;},measure);
+    assert.equal(japanesePages[0].at(-1).line,'東京の劇場向けにシステムを導入しました。');
+    const longText=text+'\\n'+Array.from({length:200},(_,i)=>'実績 '+i).join('\\n');
+    assert.throws(()=>cvPdf(longText,()=>{},measure),/exceeds two pages/);
+  `);
+});
+
 test('search aliases and literal keywords change vacancy matching', () => {
   openWorkspace()(`
     state.searchProfile={role:'Product Designer',titles:'UX Designer',keywords:'C++, Figma',location:'Amsterdam'};

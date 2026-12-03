@@ -124,8 +124,8 @@ function openApplication(id){
  }));
  employer.className='primary';
  const instructions=node('p','On the employer tab, open Job Hunt Autofill in desktop Chrome, paste the profile, and review the fields. Attach your approved documents and submit on the employer site.','muted');
- const cv=button('Download approved CV PDF',withCurrent((_,item)=>{
-  try{download(exportStem()+'-CV.pdf','application/pdf',cvPdf(item.text.cv));}
+ const cv=button('Save approved CV PDF',withCurrent((_,item)=>{
+  try{downloadCvPdf(item.text.cv,exportStem()+'-CV.pdf');}
   catch(e){notify(e.message);}
  }));
  const cvWord=button('Download CV in Word',withCurrent((_,item)=>download(exportStem()+'-CV.docx',formDocumentType,wordDocument(item.text.cv))));

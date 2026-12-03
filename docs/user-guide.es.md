@@ -24,7 +24,7 @@ Los borradores de Lodestar están disponibles en inglés y español. En **Use yo
 
 Para guardar un dato confirmado, pulsa **Save answer for reuse** en la pregunta. En otra candidatura, abre **Reuse a saved CV answer**, elige el dato y añádelo. Comprueba que sea pertinente para el puesto. Los cambios y las omisiones en la lista se aplican a esa candidatura. Las respuestas guardadas forman parte del espacio de trabajo y de sus copias de seguridad.
 
-Pulsa **Save changes** para guardar tus ediciones y aprueba cada documento cuando esté listo. Si modificas contenido aprobado, puede que tengas que aprobarlo de nuevo. Abre **CV PDF preview** para comprobar el orden de lectura, el espaciado y los saltos de página. El PDF tiene texto seleccionable y un máximo de dos páginas. Usa Word si el PDF no admite el sistema de escritura que necesitas. Comprueba el archivo exportado antes de compartirlo.
+Pulsa **Save changes** para guardar tus ediciones y aprueba cada documento cuando esté listo. Si modificas contenido aprobado, puede que tengas que aprobarlo de nuevo. Abre **CV PDF preview** para comprobar el orden de lectura, el espaciado y los saltos de página. El PDF tiene texto seleccionable y un máximo de dos páginas. Para japonés u otros sistemas de escritura que la fuente del PDF integrado no admite, pulsa **Print or save PDF** en la vista previa. En Chrome, elige guardar como PDF, usa A4 y desactiva los encabezados y pies de página. Si lo envías por correo, adjunta el archivo manualmente. También puedes descargarlo en Word. Comprueba el archivo exportado antes de compartirlo.
 
 ## Presenta tu candidatura en la web de la empresa
 

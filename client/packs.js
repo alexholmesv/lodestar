@@ -116,7 +116,7 @@ $('approve-part').onclick=()=>{
    pack.text.cv=cv;selectDraft('cv');persistPack();
    notify('EU citizenship added. Review the updated CV before approving.');return;
   }
-  try{cvPdf(pack.text.cv);}catch(e){notify(e.message);return;}
+  try{validateCvPdf(pack.text.cv);}catch(e){notify(e.message);return;}
  }
  if(activeDraft==='email'&&pack.text.email!==signedEmail(pack.text.email)){
   pack.text.email=signedEmail(pack.text.email);selectDraft('email');persistPack();notify('Signature restored. Review the email before approving.');return;
@@ -131,7 +131,7 @@ $('open-submission-site').onclick=()=>{
 };
 $('download-form-cv').onclick=()=>{
  if(!packFormRoute(pack)||!currentCandidateDraft(pack)||!packRouteApproved(pack))return;
- try{download(exportStem()+'-CV.pdf','application/pdf',cvPdf(pack.text.cv));}
+ try{downloadCvPdf(pack.text.cv,exportStem()+'-CV.pdf');}
  catch(error){notify(error.message);}
 };
 $('download-form-letter').onclick=()=>{

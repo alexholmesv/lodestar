@@ -12,7 +12,7 @@ Organizar bien una búsqueda de empleo debería estar al alcance de cualquiera. 
 
 En **Application Studio**, introduce el puesto y la descripción de la oferta. Abre **Use your own AI**, añade los logros que hayas verificado y quieras compartir y pulsa **Copy AI prompt**. Pega el texto en tu herramienta de IA y responde a las preguntas que surjan antes de pedir el borrador. Revisa el resultado con tu CV original a mano.
 
-En la configuración, abre **¿Dónde y en qué idiomas?** para guardar tus regiones e idiomas habituales. En **Application Studio** puedes ajustar los idiomas del CV, la carta y el mensaje para cada solicitud a la IA. Las plantillas integradas siguen disponibles en inglés y español. Usa **Download CV in Word** para las escrituras que el formato PDF no admite.
+En la configuración, abre **¿Dónde y en qué idiomas?** para guardar tus regiones e idiomas habituales. En **Application Studio** puedes ajustar los idiomas del CV, la carta y el mensaje para cada solicitud a la IA. Las plantillas integradas siguen disponibles en inglés y español. Para los sistemas de escritura que la fuente del PDF integrado no admite, usa **Print or save PDF** en la vista previa o descarga la versión en Word.
 
 Lodestar prepara el texto en tu navegador. El proveedor de IA solo recibe lo que decidas pegar.
 

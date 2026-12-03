@@ -22,7 +22,7 @@ The built-in drafts support English and Spanish. **Use your own AI** lets you se
 
 To keep a confirmed fact for later, choose **Save answer for reuse** on its question. In another application, open **Reuse a saved CV answer**, choose the fact and add it. Check that the fact applies to the role. Edits and omissions in the checklist apply to that application. Saved answers are kept with the workspace and included in its backups.
 
-Use **Save changes** to keep your edits and approve each document when it is ready. Editing approved material can require a new approval. Open the **CV PDF preview** to check reading order, spacing and page breaks. The PDF has selectable text and a two-page limit. Use Word if the PDF renderer cannot display the script you need. Check the exported document before sharing it.
+Use **Save changes** to keep your edits and approve each document when it is ready. Editing approved material can require a new approval. Open the **CV PDF preview** to check reading order, spacing and page breaks. The PDF has selectable text and a two-page limit. For Japanese or other scripts the built-in PDF font cannot display, choose **Print or save PDF** in the preview. In Chrome, select **Save as PDF**, use A4 and turn off headers and footers. Attach that file manually if you are sending it by email. Word download is also available. Check the exported document before sharing it.
 
 ## Apply on the employer’s website
 
