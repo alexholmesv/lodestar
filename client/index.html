@@ -66,7 +66,22 @@
  <label>Verified experience and results to share
   <textarea id="ai-experience" rows="5" maxlength="4000" placeholder="Add relevant achievements, tools you have used, and confirmed figures."></textarea>
  </label>
- <div class="filters"><button id="copy-ai-prompt" type="button">Copy AI prompt</button></div>
+ <div id="ai-questions"></div>
+ <div class="filters">
+  <button id="add-ai-question" type="button">Add a fact to check</button>
+  <button id="copy-ai-prompt" type="button" class="primary">Copy AI prompt</button>
+ </div>
+ <template id="ai-question-template">
+  <fieldset class="ai-question">
+   <legend>Fact to check</legend>
+   <label>Question<input data-question maxlength="220" placeholder="Did you use AutoCAD on this project?"></label>
+   <label>Verified answer<textarea data-answer rows="2" maxlength="700"></textarea></label>
+   <div class="filters">
+    <label class="check"><input type="checkbox" data-omit> Leave this claim out</label>
+    <button type="button" data-remove>Remove question</button>
+   </div>
+  </fieldset>
+ </template>
  <p id="ai-prompt-status" role="status"></p>
  <label id="ai-prompt-fallback" hidden>Copy the prompt
   <textarea id="ai-prompt-text" rows="8" readonly></textarea>

@@ -29,6 +29,17 @@
 
 The current slice covers the manual index and ranking. Automated discovery and refresh depend on supported sources and a place to run scheduled checks.
 
+## Build order · 3 December 2026
+
+1. **Workspace design and application flow.** Finish the responsive dark interface, using warm charcoal, orange primary actions and clear focus indicators. On desktop and mobile, move from Opportunities to Applications with an explicit next step. Make approval state, document preview and submission history easy to find. Verify keyboard navigation and readable contrast.
+2. **Evidence-led and multilingual documents.** Keep job titles, tools, figures and outcomes tied to source evidence. Ask about missing or conflicting claims before drafting. Save confirmed answers for reuse and let people omit a claim. Use each role to choose what to emphasise, including the distinction between product and project management. Preserve separate interface and writing-language preferences, let users override them per application, and complete Word and selectable PDF support across scripts. Verify the two-page CV limit, extracted reading order, and rendering without repeated sections.
+3. **Local AI first.** Compare Qwen, Ministral, DeepSeek and Gemma on the same fictional cases in English, Spanish and Japanese. Build the first personal-edition integration on a local runtime. Show the model size before download. Resolve open questions in Lodestar before drafting and review fact-linked suggestions before saving. Keep the public demo free of model calls. Put authorised ChatGPT and Claude connections in Settings as optional paths, subject to provider and privacy review. Keep Copy AI prompt available without a connection.
+4. **Discovery and recruiter relationships.** Maintain target companies by country, with Priority, Watch or Exclude preferences. Refresh official careers feeds and documented work contacts, with last-checked dates and clear status for stale or unverified listings and sponsorship. Prioritise verified openings for watched employers marked Priority. Add Stay in touch for past recruiters, with reminders and reviewable reconnect drafts. Validate a recruiter-side document exchange before building an API.
+5. **Application handoff and sending.** Open the employer form with the correct Chrome autofill profile and keep upload and final submission under the user’s control. Offer email through the user’s preferred client, keeping the approved CV and letter together where client support permits. For hosted Gmail, verify the production send permission and keep the no-Google path available. Require approval of each document being sent and record email or form status from reliable evidence.
+6. **Privacy and release.** Keep the free hosted demo separate from personal records and paid infrastructure. Use short bilingual privacy notices, local export and deletion, and clear disclosures before sending anything to a provider. Finish bilingual user and engineering docs, release testing and staged review. Verify the downloadable edition on macOS and Windows after the main experience is ready. Coordinate the production Kotodama handoff separately.
+
+The CV prompt now supports optional questions with a verified answer or an explicit omission. Automatic question suggestions, reusable answers and Unicode PDF export are still implementation work.
+
 ## Delivery sequence
 
 | Phase | Work and proposed GitHub commits | Evidence required to advance |

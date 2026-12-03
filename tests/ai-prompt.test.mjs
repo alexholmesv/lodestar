@@ -9,6 +9,7 @@ test('copies only the named role, requirements, and verified experience', async 
       role:{value:'Product Manager'},description:{value:'Prioritise SaaS features'},
       lang:{value:'en'},contact:{value:'do-not-copy@example.test'}
     }},
+    'ai-questions':{children:[]},'add-ai-question':{},
     'ai-document-language':{},'ai-recruiter-language':{},'ai-regions':{},
     'ai-experience':{value:'Cut ticket volume by 20%'},
     'ai-prompt-status':{},'ai-prompt-text':{select(){}},'ai-prompt-fallback':{},'copy-ai-prompt':{}
@@ -36,6 +37,22 @@ test('copies only the named role, requirements, and verified experience', async 
   await elements['copy-ai-prompt'].onclick();
   assert.equal(elements['ai-prompt-text'].value,copied);
   assert.equal(elements['ai-prompt-fallback'].hidden,false);
+
+  const row = (question,answer,omit) => ({querySelector:key=>({
+    '[data-question]':{value:question},'[data-answer]':{value:answer},'[data-omit]':{checked:omit}
+  })[key]});
+  elements['ai-questions'].children=[row('On-time delivery figure?','',false)];
+  await elements['copy-ai-prompt'].onclick();
+  assert.match(elements['ai-prompt-status'].textContent,/Answer each question/);
+  assert.equal(elements['ai-prompt-text'].value,'');
+  elements['ai-questions'].children=[
+    row('On-time delivery figure?','80%',false),
+    row('AutoCAD experience?','Outdated draft claim',true)
+  ];
+  await elements['copy-ai-prompt'].onclick();
+  assert.match(elements['ai-prompt-text'].value,/"verifiedAnswer": "80%"/);
+  assert.match(elements['ai-prompt-text'].value,/"omit": true/);
+  assert.doesNotMatch(elements['ai-prompt-text'].value,/Outdated draft claim/);
 
   elements['ai-experience'].value='';
   await elements['copy-ai-prompt'].onclick();
