@@ -69,7 +69,18 @@ const pages={
  about:['About the project','How the app is built and where your workspace data lives.']
 };
 // Switch the active workspace view and render the application queue when requested.
-function show(tab){for(const key of Object.keys(pages))$(key).hidden=key!==tab;document.querySelectorAll('nav button').forEach(el=>{if(el.dataset.tab===tab)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');});[$('page-title').textContent,$('subtitle').textContent]=pages[tab];if(tab==='applications')renderApplications();}
+// Update the visible section before moving keyboard focus to its heading.
+function show(tab,{focusHeading=true}={}){
+ for(const key of Object.keys(pages))$(key).hidden=key!==tab;
+ document.querySelectorAll('nav button').forEach(button=>{
+  if(button.dataset.tab===tab)button.setAttribute('aria-current','page');
+  else button.removeAttribute('aria-current');
+ });
+ const heading=$('page-title');
+ [heading.textContent,$('subtitle').textContent]=pages[tab];
+ if(tab==='applications')renderApplications();
+ if(focusHeading)heading.focus();
+}
 document.querySelectorAll('nav button').forEach(el=>el.onclick=()=>show(el.dataset.tab));
 options($('market'),markets);options($('jobs-market'),markets);options($('draft-form').elements.market,markets);
 // Identify the markets that need vacancy-specific sponsorship in the configured search.
@@ -222,5 +233,5 @@ render();
 if(customPreview){
  $('sample-recruiter-note').hidden=true;
  $('candidate-name').textContent=state.candidateProfile?.name||previewSetup.profile.name||'Your workspace';
- show('jobs');
+ show('jobs',{focusHeading:false});
 }

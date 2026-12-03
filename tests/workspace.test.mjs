@@ -10,6 +10,7 @@ const scripts = [...html.matchAll(/<script defer src="([^"]+)"/g)].map(([, name]
 
 // Minimal DOM for workflow smoke tests. Layout, focus and actual downloads need browser tests.
 class TestElement {
+  focus() { this.focused = true; }
   children = [];
   dataset = {};
   value = '';

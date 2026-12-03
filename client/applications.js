@@ -140,13 +140,12 @@ function openApplication(id){
 }
 // Navigate from Opportunities and focus the selected application so it is easy to find.
 function goToApplication(job){
- show('applications');
+ show('applications',{focusHeading:false});
  const row=job&&document.getElementById('application-'+job.id);
  if(row){
   row.tabIndex=-1;
   row.focus();
  }else{
-  $('page-title').tabIndex=-1;
   $('page-title').focus();
  }
 }
