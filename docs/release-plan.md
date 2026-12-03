@@ -90,7 +90,7 @@ The portfolio demo will ship as a **Kotodama Familiar**. It is already a static 
 
 Automate deterministic rules and the main browser workflows. Reserve manual review for visual quality, OS installation behavior, keyboard and screen-reader checks, and release verification.
 
-The installed edition must let users specify the writing language for each CV, cover letter and recruiter message independently of the interface. Accept language names as text, with the CV language as the default for the other documents. Use those settings with the local model and keep editing and review available for every output. Include German alongside English, Spanish and Japanese in the release matrix, with checks for layout and language quality. Add more script and language cases as coverage grows.
+The installed edition must let users specify the writing language for each CV, cover letter and recruiter message independently of the interface. Offer a dropdown for common languages and an option to enter another. Use the CV language as the default for the other documents. Use those settings with the local model and keep editing and review available for every output. Include German alongside English, Spanish and Japanese in the release matrix, with checks for layout and language quality. Add more script and language cases as coverage grows.
 
 In one local mixed-language smoke test, Qwen wrote a German CV bullet, a French letter paragraph and an English recruiter message as requested. It changed the German go-live date into a project start date and added unsupported claims in French. Matching the requested languages and preserving the source facts are separate release checks.
 

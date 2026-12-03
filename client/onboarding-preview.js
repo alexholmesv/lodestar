@@ -30,6 +30,7 @@ const onboardingCopy = {
     sampleSummary: 'This example uses fictional records so you can try the search setup.',
     customSummary: 'Your search starts with a clean workspace and no sample records.',
     roleRequired: 'Enter the role you want to search for.',
+    otherRequired: 'Enter the language for each field set to Other language.',
     storageUnavailable: 'This browser could not save the preview. Your setup will stay on this page.'
   },
   es: {
@@ -61,6 +62,7 @@ const onboardingCopy = {
     sampleSummary: 'Este recorrido usa datos ficticios para que puedas probar la búsqueda.',
     customSummary: 'Tu búsqueda empieza en un espacio vacío, sin datos de ejemplo.',
     roleRequired: 'Indica el puesto que quieres buscar.',
+    otherRequired: 'Escribe el idioma en cada campo marcado como Otro idioma.',
     storageUnavailable: 'El navegador no ha podido guardar la configuración. Se conservará mientras esta página siga abierta.'
   }
 };
@@ -113,11 +115,24 @@ let savedPreview = loadPreview();
 let profile = savedPreview?.profile || null;
 language.value = profile?.locale || 'en';
 
+const setupLanguagePickers = Object.fromEntries([
+  ['documentLanguage', 'documents-label'],
+  ['coverLetterLanguage', 'letter-label'],
+  ['recruiterLanguage', 'recruiters-label']
+].map(([key,id])=>[key,{id,picker:writingLanguagePicker(element(key),element(key+'-custom'),'')}]));
+
 function renderPreview(focus = false) {
   const copy = onboardingCopy[language.value];
   document.documentElement.lang = language.value;
   element('privacy-title').textContent = copy['privacy-open'];
   for (const id of copyIds) element(id).textContent = copy[id];
+  for (const [key,{id,picker}] of Object.entries(setupLanguagePickers)) {
+    const cv = key === 'documentLanguage';
+    const defaultText = language.value === 'es'
+      ? (cv ? 'Elegir más adelante' : 'Igual que el CV')
+      : (cv ? 'Choose later' : 'Same as the CV');
+    picker.localize(language.value, defaultText, copy[id]);
+  }
   if (!hostedDemo) {
     element('privacy-storage').textContent = language.value === 'es'
       ? 'Tu perfil, tus borradores y tus candidaturas se guardan en este navegador hasta que los borres.'
@@ -162,7 +177,13 @@ function savePreview(next) {
 setup.addEventListener('submit', event => {
   event.preventDefault();
   element('status').textContent = '';
-  const next = makePreview('custom', Object.fromEntries(new FormData(setup)), language.value);
+  const fields = Object.fromEntries(new FormData(setup));
+  for (const [key,{picker}] of Object.entries(setupLanguagePickers)) fields[key] = picker.read();
+  if (Object.values(fields).includes(null)) {
+    element('status').textContent = onboardingCopy[language.value].otherRequired;
+    return;
+  }
+  const next = makePreview('custom', fields, language.value);
   if (next) savePreview(next);
   else {
     element('status').textContent = onboardingCopy[language.value].roleRequired;
@@ -174,8 +195,11 @@ element('sample').addEventListener('click', () => {
   savePreview(makePreview('sample', {}, language.value));
 });
 element('edit-setup').addEventListener('click', () => {
-  for (const field of ['role', 'name', 'background', 'regions', 'documentLanguage', 'coverLetterLanguage', 'recruiterLanguage']) {
+  for (const field of ['role', 'name', 'background', 'regions']) {
     setup.elements[field].value = profile.mode === 'custom' ? (profile[field] ?? '') : '';
+  }
+  for (const [key,{picker}] of Object.entries(setupLanguagePickers)) {
+    picker.set(profile.mode === 'custom' ? profile[key] : '');
   }
   profile = null;
   element('status').textContent = '';

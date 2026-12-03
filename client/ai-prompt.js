@@ -13,11 +13,18 @@ function makeCvPrompt({ role, description, experience, language, coverLetterLang
 }
 
 const savedAiPreferences=typeof previewSetup==='undefined'?null:previewSetup?.profile;
-for(const [id,key] of [
- ['ai-document-language','documentLanguage'],['ai-cover-letter-language','coverLetterLanguage'],['ai-recruiter-language','recruiterLanguage'],['ai-regions','regions']
+const aiLanguagePickers={};
+for(const [id,key,label,defaultLabel] of [
+ ['ai-document-language','documentLanguage','Other CV language','Use the template language'],
+ ['ai-cover-letter-language','coverLetterLanguage','Other cover letter language','Same as the CV'],
+ ['ai-recruiter-language','recruiterLanguage','Other recruiter message language','Same as the CV']
 ]){
- $(id).value=savedAiPreferences?.[key]||'';
+ const picker=writingLanguagePicker($(id),$(id+'-custom'),label,defaultLabel);
+ picker.localize('en');
+ picker.set(savedAiPreferences?.[key]);
+ aiLanguagePickers[key]=picker;
 }
+$('ai-regions').value=savedAiPreferences?.regions||'';
 
 const questionList=$('ai-questions');
 const questionImport=$('ai-question-import');
@@ -184,9 +191,14 @@ $('copy-ai-prompt').onclick=async()=>{
   status.textContent='Add a target role, job description, and verified experience first.';
   return;
  }
- const language=$('ai-document-language').value.trim().slice(0,60)||(form.elements.lang.value==='es'?'Spanish':'English');
- const coverLetterLanguage=$('ai-cover-letter-language').value.trim().slice(0,60)||language;
- const outreachLanguage=$('ai-recruiter-language').value.trim().slice(0,60)||language;
+ const [cvLanguage,letterLanguage,recruiterLanguage]=Object.values(aiLanguagePickers).map(picker=>picker.read());
+ if([cvLanguage,letterLanguage,recruiterLanguage].includes(null)){
+  status.textContent='Enter the language for each field set to Other language.';
+  return;
+ }
+ const language=cvLanguage||(form.elements.lang.value==='es'?'Spanish':'English');
+ const coverLetterLanguage=letterLanguage||language;
+ const outreachLanguage=recruiterLanguage||language;
  const regions=$('ai-regions').value.trim().slice(0,160)||form.elements.market?.value||'';
  const clarifications=resolveCvQuestions(questionList.children);
  if(!clarifications){

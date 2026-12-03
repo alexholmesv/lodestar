@@ -33,6 +33,7 @@
  <script defer src="cv-preview.js">
  </script>
  <script defer src="cv-answers.js">
+ <script defer src="writing-languages.js"></script>
  <script defer src="ai-prompt.js">
  </script>
  <script defer src="discovery.js">
@@ -120,11 +121,11 @@
  <summary>Use your own AI</summary>
  <p>Prepare a prompt locally, then paste it into ChatGPT, Claude, or another AI tool yourself. Lodestar does not send the prompt or use paid tokens.</p>
  <p class="muted">Copying includes the role and job description above, plus the languages, region and experience you enter below. Leave out contact details or confidential information you do not want to share.</p>
- <p>Enter any writing language, such as German. Leave the letter or message language blank to use the CV language.</p>
+ <p>Choose a writing language for each document. Select Other language if the one you need is missing.</p>
  <div class="grid">
-  <label>CV language<input id="ai-document-language" maxlength="60" placeholder="Use the language selected above"></label>
-  <label>Cover letter language<input id="ai-cover-letter-language" maxlength="60" placeholder="Same as the CV"></label>
-  <label>Recruiter message language<input id="ai-recruiter-language" maxlength="60" placeholder="Same as the CV"></label>
+  <div><label>CV language<select id="ai-document-language"></select></label><input id="ai-document-language-custom" maxlength="60" hidden disabled></div>
+  <div><label>Cover letter language<select id="ai-cover-letter-language"></select></label><input id="ai-cover-letter-language-custom" maxlength="60" hidden disabled></div>
+  <div><label>Recruiter message language<select id="ai-recruiter-language"></select></label><input id="ai-recruiter-language-custom" maxlength="60" hidden disabled></div>
   <label>Target country or region<input id="ai-regions" maxlength="160" placeholder="Use the market selected above"></label>
  </div>
  <label>Verified experience and results to share

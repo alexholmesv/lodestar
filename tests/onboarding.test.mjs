@@ -4,20 +4,22 @@ import { test } from 'node:test';
 import { createContext, runInContext } from 'node:vm';
 
 const markup = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-const scripts = ['workspace-storage.js', 'onboarding-preview.js'].map(name =>
+const scripts = ['workspace-storage.js', 'writing-languages.js', 'onboarding-preview.js'].map(name =>
   readFileSync(new URL('../client/' + name, import.meta.url), 'utf8'));
 
 function openPreview(storage, now = 1000, hostname = 'demo.example.test') {
   const elements = new Map([...markup.matchAll(/\bid="([^"]+)"/g)].map(([, id]) => [id, {
     fields: {},
-    elements: { role: { focus() {} }, name: {}, background: {} },
+    elements: { role: { focus() {} }, name: {}, background: {}, regions: {} },
+    replaceChildren(...options) { this.options = options; },
+    setAttribute() {},
     focus() { this.focused = true; },
     showModal() { this.open = true; },
     addEventListener(event, callback) { this[event] = callback; }
   }]));
   const document = { documentElement: {}, getElementById: id => elements.get(id) };
   const context = createContext({
-    document, URL, location: { hostname }, Date: { now: () => now },
+    document, URL, Option: class { constructor(text,value) { this.text=text; this.value=value; } }, location: { hostname }, Date: { now: () => now },
     FormData: class {
       constructor(form) { this.fields = form.fields; }
       [Symbol.iterator]() { return Object.entries(this.fields)[Symbol.iterator](); }
@@ -75,6 +77,7 @@ test('privacy details open on request, follow the UI language and return focus',
   assert.equal(ui.get('privacy-title').textContent, 'Información de privacidad');
   dialog.close();
   assert.equal(link.focused, true);
+  assert.equal(ui.get('documentLanguage').options.find(option=>option.value==='German').text,'alemán');
 });
 
 test('the installed edition explains that data stays until cleared', () => {
@@ -84,7 +87,13 @@ test('the installed edition explains that data stays until cleared', () => {
 test('search regions and writing languages survive a restart and are separate from the UI language', () => {
   const storage=new Map();
   const ui=openPreview(storage);
-  ui.get('setup').fields={role:'Designer',regions:'Japan, Spain',documentLanguage:'Japanese',coverLetterLanguage:'German',recruiterLanguage:'Spanish'};
+  ui.get('setup').fields={role:'Designer',regions:'Japan, Spain'};
+  ui.get('documentLanguage').value='Japanese';
+  ui.get('coverLetterLanguage').value='German';
+  ui.get('recruiterLanguage').value='__other__';
+  ui.get('recruiterLanguage').onchange();
+  assert.equal(ui.get('recruiterLanguage-custom').hidden,false);
+  ui.get('recruiterLanguage-custom').value='Basque';
   ui.get('setup').submit({preventDefault(){}});
   const resumed=openPreview(storage,2000);
   assert.equal(resumed.get('language').value,'en');
@@ -92,5 +101,9 @@ test('search regions and writing languages survive a restart and are separate fr
   assert.equal(profile.regions,'Japan, Spain');
   assert.equal(profile.documentLanguage,'Japanese');
   assert.equal(profile.coverLetterLanguage,'German');
-  assert.equal(profile.recruiterLanguage,'Spanish');
+  assert.equal(profile.recruiterLanguage,'Basque');
+  resumed.get('edit-setup').click();
+  assert.equal(resumed.get('recruiterLanguage').value,'__other__');
+  assert.equal(resumed.get('recruiterLanguage-custom').value,'Basque');
+  assert.equal(resumed.get('coverLetterLanguage').value,'German');
 });

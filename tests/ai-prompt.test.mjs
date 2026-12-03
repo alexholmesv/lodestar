@@ -3,6 +3,13 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { createContext, runInContext } from 'node:vm';
 
+function mockLanguageField(){
+  return {value:'',replaceChildren(){},setAttribute(){},focus(){}};
+}
+const languageIds=['ai-document-language','ai-cover-letter-language','ai-recruiter-language'];
+const languageScript=readFileSync(new URL('../client/writing-languages.js',import.meta.url),'utf8');
+
+
 test('copies only the named role, requirements, and verified experience', async () => {
   const elements = {
     'draft-form': {elements:{
@@ -14,15 +21,23 @@ test('copies only the named role, requirements, and verified experience', async 
     'ai-experience':{value:'Cut ticket volume by 20%'},
     'ai-prompt-status':{},'ai-prompt-text':{select(){}},'ai-prompt-fallback':{},'copy-ai-prompt':{}
   };
+  for(const id of languageIds){
+    elements[id]=mockLanguageField();
+    elements[id+'-custom']=mockLanguageField();
+  }
   let copied;
   const context = createContext({
-    $:id=>elements[id], navigator:{clipboard:{writeText:async text=>{copied=text;}}}
+    $:id=>elements[id], Option:class {}, navigator:{clipboard:{writeText:async text=>{copied=text;}}}
   });
   const script = new URL('../client/ai-prompt.js', import.meta.url);
+  runInContext(languageScript,context);
   runInContext(readFileSync(script,'utf8'),context);
   elements['ai-document-language'].value='German';
   elements['ai-cover-letter-language'].value='French';
-  elements['ai-recruiter-language'].value='Spanish';
+  elements['ai-recruiter-language'].value='__other__';
+  elements['ai-recruiter-language'].onchange();
+  assert.equal(elements['ai-recruiter-language-custom'].hidden,false);
+  elements['ai-recruiter-language-custom'].value='Basque';
   elements['ai-regions'].value='Japan, Spain';
   await elements['copy-ai-prompt'].onclick();
   assert.match(copied,/ask up to three focused questions and stop/);
@@ -30,7 +45,7 @@ test('copies only the named role, requirements, and verified experience', async 
   assert.match(copied,/Cut ticket volume by 20%/);
   assert.match(copied,/"documentLanguage": "German"/);
   assert.match(copied,/"coverLetterLanguage": "French"/);
-  assert.match(copied,/"outreachLanguage": "Spanish"/);
+  assert.match(copied,/"outreachLanguage": "Basque"/);
   assert.match(copied,/"regions": "Japan, Spain"/);
   assert.doesNotMatch(copied,/do-not-copy/);
   assert.equal(elements['ai-prompt-fallback'].hidden,true);
@@ -68,7 +83,7 @@ test('copies only the named role, requirements, and verified experience', async 
 
 
 test('saved answers are reused only when selected and remain separate from application edits', async () => {
-  const elements = new Proxy({}, {get(target,id){return target[id] ??= {};}});
+  const elements = new Proxy({}, {get(target,id){return target[id] ??= mockLanguageField();}});
   const rows = [];
   elements['ai-questions'] = {
     children:rows,
@@ -95,7 +110,7 @@ test('saved answers are reused only when selected and remain separate from appli
     Option:class {},
     navigator:{clipboard:{writeText:async text=>{copied=text;}}}
   });
-  for (const file of ['cv-answers.js','ai-prompt.js']) {
+  for (const file of ['writing-languages.js','cv-answers.js','ai-prompt.js']) {
     runInContext(readFileSync(new URL('../client/'+file,import.meta.url),'utf8'),context);
   }
 
