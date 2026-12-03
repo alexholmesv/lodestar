@@ -137,9 +137,14 @@
    <button id="delete-cv-answer" type="button">Remove saved answer</button>
   </div>
  </details>
+ <details>
+  <summary>Answer questions from your AI</summary>
+  <p>Copy the AI prompt into your AI tool. If it asks questions, paste its full question list here.</p>
+  <label>Question list from your AI<textarea id="ai-question-import" rows="3" maxlength="3000"></textarea></label>
+  <button id="import-ai-questions" type="button">Load questions</button>
+ </details>
  <div id="ai-questions"></div>
  <div class="filters">
-  <button id="add-ai-question" type="button">Add a fact to check</button>
   <button id="copy-ai-prompt" type="button" class="primary">Copy AI prompt</button>
  </div>
  <template id="ai-question-template">

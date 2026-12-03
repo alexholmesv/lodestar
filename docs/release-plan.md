@@ -38,7 +38,7 @@ The current slice covers the manual index and ranking. Automated discovery and r
 5. **Application handoff and sending.** Open the employer form with the correct Chrome autofill profile and keep upload and final submission under the user’s control. Offer email through the user’s preferred client, keeping the approved CV and letter together where client support permits. For hosted Gmail, verify the production send permission and keep the no-Google path available. Require approval of each document being sent and record email or form status from reliable evidence.
 6. **Privacy and release.** Keep the free hosted demo separate from personal records and paid infrastructure. Use short bilingual privacy notices, local export and deletion, and clear disclosures before sending anything to a provider. Finish bilingual user and engineering docs, release testing and staged review. Verify the downloadable edition on macOS and Windows after the main experience is ready. Coordinate the production Kotodama handoff separately.
 
-The CV prompt now supports optional questions with a verified answer or an explicit omission. Confirmed answers can be saved and selected for later applications. Automatic question suggestions and Unicode PDF export are still implementation work.
+The copy-and-paste AI flow imports the questions returned by the AI and requires a confirmed answer or an explicit omission before copying an updated prompt. Confirmed answers can be reused. Asking and answering entirely inside Lodestar depends on the planned model connection. Unicode PDF export also remains open.
 
 ## Delivery sequence
 

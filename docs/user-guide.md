@@ -18,7 +18,7 @@ Use **Target companies** to keep an index of employers by market. Mark a company
 
 Open the draft in **Application Studio**. Tailor the emphasis to the role. For example, a product role can foreground discovery and prioritisation where your experience supports them. Keep results with the correct project and check that tools, dates and numbers match your source CV.
 
-The built-in drafts support English and Spanish. **Use your own AI** lets you set the language for the CV, cover letter and recruiter message separately. Add only the achievements you want to share. Add questions for any claims you need to verify, then answer them or leave those claims out before copying the prompt. Paste it into your chosen AI tool and bring the reviewed text back into Lodestar. The app builds the prompt in your browser.
+The built-in drafts support English and Spanish. **Use your own AI** lets you set the language for the CV, cover letter and recruiter message separately. Add only the achievements you want to share. Copy the prompt into your chosen AI tool. If it finds a gap or contradiction, it should return a question list. Paste that list into **Answer questions from your AI**, then choose **Load questions**. Answer each question or choose **Leave this claim out**. Copy the updated prompt back to the AI. Review the final draft before bringing it into Lodestar.
 
 To keep a confirmed fact for later, choose **Save answer for reuse** on its question. In another application, open **Reuse a saved CV answer**, choose the fact and add it. Check that the fact applies to the role. Edits and omissions in the checklist apply to that application. Saved answers are kept with the workspace and included in its backups.
 

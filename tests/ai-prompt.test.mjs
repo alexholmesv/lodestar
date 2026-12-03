@@ -9,7 +9,7 @@ test('copies only the named role, requirements, and verified experience', async 
       role:{value:'Product Manager'},description:{value:'Prioritise SaaS features'},
       lang:{value:'en'},contact:{value:'do-not-copy@example.test'}
     }},
-    'ai-questions':{children:[]},'saved-cv-answers':{},'cv-answer-choice':{},'use-cv-answer':{},'delete-cv-answer':{},'add-ai-question':{},
+    'ai-questions':{children:[]},'saved-cv-answers':{},'cv-answer-choice':{},'use-cv-answer':{},'delete-cv-answer':{},'ai-question-import':{},'import-ai-questions':{},
     'ai-document-language':{},'ai-recruiter-language':{},'ai-regions':{},
     'ai-experience':{value:'Cut ticket volume by 20%'},
     'ai-prompt-status':{},'ai-prompt-text':{select(){}},'ai-prompt-fallback':{},'copy-ai-prompt':{}
@@ -93,7 +93,15 @@ test('saved answers are reused only when selected and remain separate from appli
     runInContext(readFileSync(new URL('../client/'+file,import.meta.url),'utf8'),context);
   }
 
-  elements['add-ai-question'].onclick();
+  elements['ai-question-import'].value='{"questions":["What was the reporting tool result?"]}';
+  elements['import-ai-questions'].onclick();
+  assert.equal(rows.length,1);
+  assert.equal(rows[0].querySelector('[data-question]').readOnly,true);
+  await elements['copy-ai-prompt'].onclick();
+  assert.equal(copied,undefined);
+  elements['ai-question-import'].value='{"questions":["What was the reporting tool result?"]}';
+  elements['import-ai-questions'].onclick();
+  assert.equal(rows.length,1);
   const question = rows[0].querySelector('[data-question]');
   const answer = rows[0].querySelector('[data-answer]');
   const omit = rows[0].querySelector('[data-omit]');

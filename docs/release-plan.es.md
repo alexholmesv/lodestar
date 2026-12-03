@@ -42,7 +42,7 @@ Empieza con un modelo local en la edición personal. Indica el tamaño antes de 
 5. **Formularios y correo.** Abre el formulario oficial con el perfil correcto de autocompletado en Chrome y deja la subida de archivos y el envío en manos del usuario. Ofrece el correo desde su aplicación habitual, con los documentos aprobados juntos cuando el cliente lo permita. Verifica el permiso de envío de Gmail en producción y conserva una alternativa sin Google. Exige la aprobación previa y registra los estados con información verificable.
 6. **Privacidad y publicación.** Separa la demo gratuita de los datos personales y de la infraestructura de pago. Usa avisos breves en ambos idiomas, opciones de exportación y borrado local, e información clara antes de enviar datos a un proveedor. Completa la documentación, las pruebas y la revisión en staging. Verifica el paquete para macOS y Windows una vez que esté lista la experiencia principal. Coordina por separado la publicación en Kotodama.
 
-La opción de copiar un texto para la IA admite preguntas opcionales con una respuesta verificada o la opción de omitir la afirmación. Las respuestas confirmadas se pueden guardar y elegir para otras candidaturas. Quedan pendientes las sugerencias automáticas de preguntas y la exportación PDF para distintos alfabetos.
+En el flujo de copiar y pegar se pueden cargar las preguntas de la IA. Hay que responder a cada una u omitir el dato antes de copiar la instrucción actualizada. Las respuestas confirmadas se pueden reutilizar. Hacer todo el intercambio dentro de Lodestar queda pendiente de la conexión con un modelo. También queda pendiente la exportación PDF para distintos alfabetos.
 
 ## Pruebas de seguridad
 
