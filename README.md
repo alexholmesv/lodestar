@@ -12,7 +12,7 @@ In **Application Studio**, fill in the role and job description. Open **Use your
 
 Lodestar creates the prompt in your browser. The AI provider only receives what you choose to paste.
 
-**Planned: Connect your AI.** We’re evaluating a direct connection through provider-approved sign-in or another supported method. Copying a prompt is available today. If we add a connection, Lodestar will show what it sends, which provider receives it, and whose account pays before the first rewrite. [Release requirements](docs/release-plan.md#connect-your-ai)
+**Planned: Connect your AI.** We’re evaluating official Sign in with ChatGPT for the personal edition and a local model for offline drafting. Copying a prompt is available today. If we add a connection, Lodestar will show what it sends, which provider receives it, and whose account pays before the first rewrite. [Release requirements](docs/release-plan.md#connect-your-ai)
 
 ## Review the project
 
