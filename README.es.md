@@ -12,7 +12,7 @@ En **Application Studio**, introduce el puesto y la descripción de la oferta. A
 
 Lodestar prepara el texto en tu navegador. El proveedor de IA solo recibe lo que decidas pegar.
 
-**Próximamente en el plan: Conecta tu IA.** Estamos estudiando el inicio de sesión oficial con ChatGPT en la edición personal y un modelo local para redactar sin conexión. Ya puedes copiar el texto para usarlo en tu herramienta de IA. Si añadimos la conexión, Lodestar te indicará qué datos envía, qué proveedor los recibe y a qué cuenta se cobra el uso. [Requisitos de publicación](docs/release-plan.es.md#conecta-tu-ia)
+**Próximamente en el plan: Conecta tu IA.** La edición personal empezará con IA local. El modelo estará en Ajustes, donde también se podrá elegir una conexión compatible con ChatGPT o Claude cuando esté disponible. Ya puedes copiar el texto para usarlo en tu herramienta de IA. Si añadimos la conexión, Lodestar te indicará qué datos envía, qué proveedor los recibe y a qué cuenta se cobra el uso. [Requisitos de publicación](docs/release-plan.es.md#conecta-tu-ia)
 
 ## Revisar el proyecto
 
