@@ -2,6 +2,8 @@
 
 [English](architecture.md)
 
+[Guía de uso](user-guide.es.md) · [Seguridad y privacidad](security.es.md)
+
 Lodestar es una aplicación estática que se ejecuta en el navegador. La demo utiliza registros ficticios y una copia local que caduca. La configuración local actual guarda los datos en el navegador entre sesiones. La edición personal descargable es un objetivo de la publicación.
 
 | Área | Punto de entrada | Responsabilidad |

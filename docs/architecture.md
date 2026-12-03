@@ -2,6 +2,8 @@
 
 [Español](architecture.es.md)
 
+[User guide](user-guide.md) · [Security and privacy](security.md)
+
 Lodestar is a static browser app. The hosted demo uses fictional records and an expiring local cache. The current local setup uses persistent browser storage. The standalone personal download is a release milestone.
 
 | Area | Where to start | Responsibility |

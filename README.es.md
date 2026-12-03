@@ -2,6 +2,8 @@
 
 [English](README.md) · Español
 
+[Guía de uso](docs/user-guide.es.md) · [Seguridad y privacidad](docs/security.es.md)
+
 Lodestar reúne el contacto con reclutadores, la revisión de ofertas y la preparación de candidaturas en un mismo espacio. Elige el puesto que buscas, organiza el seguimiento y revisa cada candidatura antes de enviarla.
 
 Organizar bien una búsqueda de empleo debería estar al alcance de cualquiera. Lodestar está pensado para usarse gratis y cuenta con una edición personal que puedes ejecutar en tu propio ordenador. Puedes probar la demo pública con datos de ejemplo o empezar tu propia búsqueda. Las funciones principales funcionan sin claves de API ni base de datos.

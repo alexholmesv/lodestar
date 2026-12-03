@@ -1,0 +1,41 @@
+# Cómo usar Lodestar
+
+[English](user-guide.md) · [Instalación](../README.es.md) · [Seguridad y privacidad](security.es.md)
+
+## Configura tu búsqueda
+
+Elige los datos de ejemplo para practicar con registros ficticios o indica el puesto que buscas para abrir tu propio espacio. En el apartado de mercados e idiomas, elige dónde quieres buscar y en qué idioma quieres redactar tus documentos y mensajes. El idioma de la pantalla inicial se elige por separado. En **CV library**, guarda tu perfil profesional y las versiones del CV que quieras reutilizar.
+
+Los nombres de los apartados se indican tal como aparecen en la interfaz.
+
+## Encuentra y revisa ofertas
+
+1. En **Opportunities → Job search profile**, indica el puesto, otros nombres habituales, palabras clave y una ubicación. Lodestar usa esos datos para crear enlaces de búsqueda y señalar coincidencias. Abre cada enlace para ver los resultados en el portal correspondiente.
+2. Añade una oferta que hayas encontrado o usa **Check a listing or scan a board** para consultar un tablón público de Greenhouse. Revisa la fuente, la ubicación, el permiso de trabajo y la información sobre patrocinio de visados. Las alertas indican qué conviene comprobar. No pueden confirmar que una vacante siga activa.
+3. Si te interesa una oferta, pulsa **Prepare application**. Después, entra en **Applications** para revisar la oferta y preparar el envío.
+
+En **Target companies** puedes guardar empresas por mercado. Marca una como prioritaria para ver antes sus ofertas. Si excluyes una empresa de la búsqueda, su historial se conserva. Añade un enlace público de Greenhouse o Ashby para consultar sus vacantes. Puedes activar una consulta diaria mientras Lodestar esté abierto. Si una consulta falla, se conservan los últimos resultados disponibles.
+
+## Revisa el CV y la carta de presentación
+
+Abre el borrador en **Application Studio**. Adapta el enfoque al puesto. Por ejemplo, para un puesto de producto puedes destacar el trabajo de descubrimiento y priorización que hayas hecho. Comprueba que cada resultado corresponde al proyecto correcto y que las herramientas, fechas y cifras coinciden con tu CV original.
+
+Los borradores de Lodestar están disponibles en inglés y español. En **Use your own AI** puedes elegir por separado el idioma del CV, la carta y el mensaje. Añade solo los logros que quieras compartir. Si falta confirmar un dato, apunta la pregunta y respóndela o decide dejar el dato fuera antes de copiar la instrucción. Pégala en la herramienta de IA que prefieras y vuelve a Lodestar con el texto revisado. La instrucción se prepara en tu navegador.
+
+Pulsa **Save changes** para guardar tus ediciones y aprueba cada documento cuando esté listo. Si modificas contenido aprobado, puede que tengas que aprobarlo de nuevo. Abre **CV PDF preview** para comprobar el orden de lectura, el espaciado y los saltos de página. El PDF tiene texto seleccionable y un máximo de dos páginas. Usa Word si el PDF no admite el sistema de escritura que necesitas. Comprueba el archivo exportado antes de compartirlo.
+
+## Presenta tu candidatura en la web de la empresa
+
+En **Applications**, aprueba la oferta y los dos documentos. **Apply** abre la página de candidatura y te da acceso a los archivos aprobados y a los datos del perfil para autocompletar. Si usas la extensión opcional de Chrome, ábrela en el formulario de la empresa, pega el perfil y elige qué campos quieres rellenar. Adjunta los archivos revisados, comprueba el formulario y envíalo. Marca la candidatura como enviada en Lodestar para actualizar el seguimiento. [Instalar la extensión de Chrome](../chrome-helper/README.es.md)
+
+## Contacta con profesionales de selección
+
+En **Recruiters**, busca por nombre o mercado, o añade un contacto. Revisa la persona destinataria y su fuente, si está disponible. Si la ficha indica un portal en lugar de un correo, usa ese portal con los documentos revisados.
+
+Para escribir por correo, edita la dirección, el asunto y el mensaje. Aprueba por separado el mensaje, el CV y la carta. La edición pública exporta un borrador de correo con los archivos adjuntos. Ábrelo en un programa de correo compatible, comprueba el destinatario y envíalo desde allí. También puedes descargar cada documento por separado. Marca el contacto como **Contacted** o **Replied** para que se vea el avance en la lista. La instalación privada tiene su propia conexión con Gmail, sincronización entre dispositivos y búsqueda de ofertas.
+
+## Conserva o traslada tu espacio
+
+La demo en línea recuerda los cambios en el mismo navegador durante un máximo de siete días. La edición local los conserva en el mismo perfil del navegador y en la misma dirección local hasta que borres los datos del navegador. Usa **Export backup** para guardar una copia o cambiar de equipo. En **CV library**, restaura el archivo en la misma modalidad de espacio. Revisa y aprueba de nuevo los borradores restaurados. Guarda la copia en un lugar privado, ya que puede contener el texto de tu CV, tus datos de contacto y fichas de selección.
+
+En el [plan de versiones](release-plan.es.md) puedes consultar el trabajo pendiente, incluidas las conexiones opcionales con IA y el paquete de instalación.

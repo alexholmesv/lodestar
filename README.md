@@ -2,6 +2,8 @@
 
 English · [Español](README.es.md)
 
+[User guide](docs/user-guide.md) · [Security and privacy](docs/security.md)
+
 Lodestar brings recruiter outreach, job screening, and application documents into one workspace. Set your own target role, organise your search, and review each application before sending it.
 
 A well-organised job search should be within reach of anyone. Lodestar is built to be free to use, with a personal edition you can run on your own computer. You can try the public demo with sample data or start with your own search. The core workflow runs without API keys or a database.

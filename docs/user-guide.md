@@ -1,0 +1,39 @@
+# Using Lodestar
+
+[Español](user-guide.es.md) · [Setup](../README.md#run-locally) · [Security and privacy](security.md)
+
+## Set up your search
+
+Choose **Try with sample data** to practise with fictional records, or enter your target role to start a workspace of your own. In **Where and in which languages?**, choose your regions and default languages for documents and outreach. The setup language is a separate choice. In **CV library**, save your candidate profile and keep reusable CV versions for different roles.
+
+## Find and screen opportunities
+
+1. In **Opportunities → Job search profile**, set a target title, alternate titles, keywords and a location. Lodestar uses those preferences to create search links and assess matches. Open a search link to see results on the relevant job site.
+2. Add a listing you found or use **Check a listing or scan a board** to look up a public Greenhouse board. Review the employer source, location, work authorisation and sponsorship evidence. The screening notes help you decide what to verify. They cannot establish whether a vacancy is active.
+3. Choose **Prepare application** for a role you want to pursue. Then open **Applications** to review the listing and prepare the submission.
+
+Use **Target companies** to keep an index of employers by market. Mark a company as a priority to surface its matches first. Exclude a company to hide it from discovery while keeping its history. Add a public Greenhouse or Ashby board URL to run a careers feed check. The optional daily check runs while Lodestar is open. If a feed fails, the last successful results stay visible.
+
+## Review a CV and cover letter
+
+Open the draft in **Application Studio**. Tailor the emphasis to the role. For example, a product role can foreground discovery and prioritisation where your experience supports them. Keep results with the correct project and check that tools, dates and numbers match your source CV.
+
+The built-in drafts support English and Spanish. **Use your own AI** lets you set the language for the CV, cover letter and recruiter message separately. Add only the achievements you want to share. Add questions for any claims you need to verify, then answer them or leave those claims out before copying the prompt. Paste it into your chosen AI tool and bring the reviewed text back into Lodestar. The app builds the prompt in your browser.
+
+Use **Save changes** to keep your edits and approve each document when it is ready. Editing approved material can require a new approval. Open the **CV PDF preview** to check reading order, spacing and page breaks. The PDF has selectable text and a two-page limit. Use Word if the PDF renderer cannot display the script you need. Check the exported document before sharing it.
+
+## Apply on the employer’s website
+
+In **Applications**, approve the listing and both documents. **Apply** opens the submission route and gives you access to your approved files and an autofill profile. If using the optional Chrome helper, open it on the employer's form, paste the profile, review the suggested fields, and choose which ones to fill. Upload the reviewed files, check the form and submit it yourself. Mark the application as submitted in Lodestar to keep the tracker up to date. [Install the Chrome helper](../chrome-helper/README.md)
+
+## Contact recruiters
+
+In **Recruiters**, find a saved contact by name or market, or add a new one. Check the intended recipient and any available source before reaching out. If the record has a portal instead of an email address, use the portal route with the reviewed documents.
+
+For email outreach, edit the recipient, subject and message. Approve the message, CV and cover letter separately. The public edition exports an email draft with the attachments included. Open the file in a compatible mail client, check the recipient and send it there. Individual document downloads are also available. Set the recruiter to **Contacted** or **Replied** so your progress is visible in the list. The private deployment has its own Gmail connection, workspace sync and discovery setup.
+
+## Keep or move your workspace
+
+The hosted demo remembers changes in the same browser for up to seven days. The local edition keeps them in the same browser profile and at the same local address until you clear browser data. Use **Export backup** to move your workspace or keep a copy. In **CV library**, restore the file into the same workspace mode. Check restored drafts and approve them again before use. Backups can contain your CV text, contact details and recruiter records, so keep them private.
+
+See the [release plan](release-plan.md) for work in progress, including optional AI connections and release packaging.
