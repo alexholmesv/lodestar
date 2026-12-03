@@ -21,6 +21,10 @@ El inventario bilingüe de dependencias registra los plazos de soporte. La revis
 - El ZIP de uso personal arrancó en una carpeta recién descomprimida. Incluye iniciadores para macOS y Windows y requiere Python 3.
 - La rama de integración reúne el aviso de privacidad, la restauración de copias, la búsqueda por empresa y el ZIP. Antes de publicar quedan las comprobaciones de GitHub, el arranque en equipos limpios con macOS y Windows y las pruebas de navegador.
 
+La edición instalada debe permitir elegir por separado el idioma de cada CV, carta y mensaje, con independencia del idioma de la interfaz. El nombre del idioma se introduce como texto. Si no se indica otro idioma para la carta o el mensaje, se usa el del CV. El modelo local debe respetar esas opciones y permitir editar y revisar cada borrador. Incluye el alemán junto al inglés, el español y el japonés en las pruebas de publicación, con comprobaciones de redacción y formato. Amplía la cobertura con otros idiomas y sistemas de escritura.
+
+En una prueba local con varios idiomas, Qwen generó un punto del CV en alemán, un párrafo de la carta en francés y un mensaje en inglés. En alemán confundió la fecha de puesta en producción con la de inicio del proyecto y en francés añadió afirmaciones sin confirmar. Respetar los idiomas solicitados y conservar los hechos originales son comprobaciones distintas.
+
 ### Evaluación de IA local
 
 La [prueba de redacción libre](../experiments/evaluate_local_cv.py) y la [prueba de selección de datos](../experiments/evaluate_cv_evidence.py) usan casos ficticios y solo consultan el servicio local de Ollama. Se ejecutan con Python 3 y un modelo ya instalado. Por ejemplo, ejecuta `python3 -B experiments/evaluate_cv_evidence.py qwen3:4b-instruct`. No se necesita un CV ni credenciales.

@@ -9,7 +9,8 @@ const onboardingCopy = {
     'privacy-close': "Close",
     'search-preferences': "Where and in which languages?",
     'regions-label': "Target countries or regions (optional)",
-    'documents-label': "CV and cover letter language (optional)",
+    'documents-label': "CV language (optional)",
+    'letter-label': "Cover letter language (optional)",
     'recruiters-label': "Recruiter outreach language (optional)",
     'language-label': 'Language',
     heading: 'What role are you looking for?',
@@ -39,7 +40,8 @@ const onboardingCopy = {
     'privacy-close': "Cerrar",
     'search-preferences': "¿Dónde y en qué idiomas?",
     'regions-label': "Países o regiones de interés (opcional)",
-    'documents-label': "Idioma del CV y de la carta (opcional)",
+    'documents-label': "Idioma del CV (opcional)",
+    'letter-label': "Idioma de la carta (opcional)",
     'recruiters-label': "Idioma de contacto con selección (opcional)",
     'language-label': 'Idioma',
     heading: '¿Qué puesto estás buscando?',
@@ -86,6 +88,7 @@ function makePreview(mode, fields, locale) {
     background: String(fields.background || '').trim().slice(0, 240),
     regions: String(fields.regions || '').trim().slice(0, 160),
     documentLanguage: String(fields.documentLanguage || '').trim().slice(0, 60),
+    coverLetterLanguage: String(fields.coverLetterLanguage || '').trim().slice(0, 60),
     recruiterLanguage: String(fields.recruiterLanguage || '').trim().slice(0, 60)
   };
 }
@@ -171,8 +174,8 @@ element('sample').addEventListener('click', () => {
   savePreview(makePreview('sample', {}, language.value));
 });
 element('edit-setup').addEventListener('click', () => {
-  for (const field of ['role', 'name', 'background', 'regions', 'documentLanguage', 'recruiterLanguage']) {
-    setup.elements[field].value = profile.mode === 'custom' ? profile[field] : '';
+  for (const field of ['role', 'name', 'background', 'regions', 'documentLanguage', 'coverLetterLanguage', 'recruiterLanguage']) {
+    setup.elements[field].value = profile.mode === 'custom' ? (profile[field] ?? '') : '';
   }
   profile = null;
   element('status').textContent = '';

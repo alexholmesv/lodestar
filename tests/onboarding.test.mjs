@@ -84,12 +84,13 @@ test('the installed edition explains that data stays until cleared', () => {
 test('search regions and writing languages survive a restart and are separate from the UI language', () => {
   const storage=new Map();
   const ui=openPreview(storage);
-  ui.get('setup').fields={role:'Designer',regions:'Japan, Spain',documentLanguage:'Japanese',recruiterLanguage:'Spanish'};
+  ui.get('setup').fields={role:'Designer',regions:'Japan, Spain',documentLanguage:'Japanese',coverLetterLanguage:'German',recruiterLanguage:'Spanish'};
   ui.get('setup').submit({preventDefault(){}});
   const resumed=openPreview(storage,2000);
   assert.equal(resumed.get('language').value,'en');
   const profile=JSON.parse([...storage.values()][0]).profile;
   assert.equal(profile.regions,'Japan, Spain');
   assert.equal(profile.documentLanguage,'Japanese');
+  assert.equal(profile.coverLetterLanguage,'German');
   assert.equal(profile.recruiterLanguage,'Spanish');
 });
