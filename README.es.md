@@ -6,6 +6,12 @@ Lodestar reúne el contacto con reclutadores, la revisión de ofertas y la prepa
 
 Organizar bien una búsqueda de empleo debería estar al alcance de cualquiera. Lodestar está pensado para usarse gratis y cuenta con una edición personal que puedes ejecutar en tu propio ordenador. Puedes probar la demo pública con datos de ejemplo o empezar tu propia búsqueda. Las funciones principales funcionan sin claves de API ni base de datos.
 
+## Usa tu propia IA
+
+En **Application Studio**, introduce el puesto y la descripción de la oferta. Abre **Use your own AI**, añade los logros que hayas verificado y quieras compartir y pulsa **Copy AI prompt**. Pega el texto en tu herramienta de IA y responde a las preguntas que surjan antes de pedir el borrador. Revisa el resultado con tu CV original a mano.
+
+Lodestar prepara el texto en tu navegador. El proveedor de IA solo recibe lo que decidas pegar.
+
 ## Revisar el proyecto
 
 [Arquitectura](docs/architecture.es.md) · [Pruebas automatizadas](tests/) · [Dependencias y soporte](docs/dependencies.es.md) · [Plan y estado de publicación](docs/release-plan.es.md)

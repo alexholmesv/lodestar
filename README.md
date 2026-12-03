@@ -6,6 +6,12 @@ Lodestar brings recruiter outreach, job screening, and application documents int
 
 A well-organised job search should be within reach of anyone. Lodestar is built to be free to use, with a personal edition you can run on your own computer. You can try the public demo with sample data or start with your own search. The core workflow runs without API keys or a database.
 
+## Use your own AI
+
+In **Application Studio**, fill in the role and job description. Open **Use your own AI**, add the verified achievements you want to share, and choose **Copy AI prompt**. Paste it into the AI tool you use and answer any follow-up questions before asking for the draft. Review the result against your source CV.
+
+Lodestar creates the prompt in your browser. The AI provider only receives what you choose to paste.
+
 ## Review the project
 
 [Architecture](docs/architecture.md) · [Automated tests](tests/) · [Dependencies and support](docs/dependencies.md) · [Release plan and status](docs/release-plan.md)

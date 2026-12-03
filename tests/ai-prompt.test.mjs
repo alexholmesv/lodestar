@@ -1,0 +1,37 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import { createContext, runInContext } from 'node:vm';
+
+test('copies only the named role, requirements, and verified experience', async () => {
+  const elements = {
+    'draft-form': {elements:{
+      role:{value:'Product Manager'},description:{value:'Prioritise SaaS features'},
+      lang:{value:'en'},contact:{value:'do-not-copy@example.test'}
+    }},
+    'ai-experience':{value:'Cut ticket volume by 20%'},
+    'ai-prompt-status':{},'ai-prompt-text':{select(){}},'ai-prompt-fallback':{},'copy-ai-prompt':{}
+  };
+  let copied;
+  const context = createContext({
+    $:id=>elements[id], navigator:{clipboard:{writeText:async text=>{copied=text;}}}
+  });
+  const script = new URL('../client/ai-prompt.js', import.meta.url);
+  runInContext(readFileSync(script,'utf8'),context);
+  await elements['copy-ai-prompt'].onclick();
+  assert.match(copied,/ask up to three focused questions and stop/);
+  assert.match(copied,/Never add unsupported skills/);
+  assert.match(copied,/Cut ticket volume by 20%/);
+  assert.doesNotMatch(copied,/do-not-copy/);
+  assert.equal(elements['ai-prompt-fallback'].hidden,true);
+
+  context.navigator.clipboard.writeText=async()=>{throw Error('Unavailable');};
+  await elements['copy-ai-prompt'].onclick();
+  assert.equal(elements['ai-prompt-text'].value,copied);
+  assert.equal(elements['ai-prompt-fallback'].hidden,false);
+
+  elements['ai-experience'].value='';
+  await elements['copy-ai-prompt'].onclick();
+  assert.equal(elements['ai-prompt-text'].value,'');
+  assert.match(elements['ai-prompt-status'].textContent,/first/);
+});
