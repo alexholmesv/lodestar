@@ -102,6 +102,12 @@ Start with a local model in the personal edition. Show the model size before its
 - **CV data.** Show the provider and exactly what will be sent before the user requests a rewrite. Send only the job requirements and verified experience needed for the draft. Keep contact details and unrelated records local. Before release, document the lawful basis, retention and deletion, provider roles, applicable processing agreements and transfer safeguards. The user reviews the output before using it. [GDPR, Articles 5, 6, 13, 28, 32 and 44](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
 - **Optional top-ups.** If we offer them, sell Lodestar rewrites under the applicable provider terms. Keep provider credentials on the server. Verify payments, prevent duplicate charges or credit grants, and enforce user quotas and a total spending ceiling. Review buyer disclosures, refund rules and taxes for the intended markets before accepting payments.
 
+## Security testing
+
+- Verify that signed-out requests cannot read or change private records. Use isolated accounts and fictional data to check ownership, same-origin writes, and non-cacheable responses. Review Gmail callback state, token storage and revocation without sending real mail.
+- Verify that the personal launcher answers only at the local address it advertises, the upload and export paths handle untrusted input safely, and the Chrome helper requests only the permissions it needs.
+- Inspect release archives and tracked files for secrets, CV data, backups, logs and other private material. Check the dependency inventory and the deployed demo’s network activity before release. Review again when adding a provider, payment handling or a new data flow.
+
 ## Privacy and portfolio evidence
 
 Use the About view and release notes to link technical claims to the architecture, tests and reviewed releases.

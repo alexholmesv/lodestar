@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.error import HTTPError
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 from zipfile import ZipFile
 
 from build import package
@@ -32,6 +32,7 @@ def main():
                 address = status.split()[4]
                 for path, content in [("", b"Lodestar"), ("client/index.html", b"Opportunity"), ("client/workspace-storage.js", b"localStorage")]:
                     with urlopen(address + path, timeout=5) as response:
+                        assert response.headers["X-Content-Type-Options"] == "nosniff"
                         assert content in response.read(), path
                 try:
                     urlopen(address + "chrome-helper/", timeout=5)
@@ -39,6 +40,12 @@ def main():
                     assert error.code == 404
                 else:
                     raise AssertionError("Directory listing is available")
+                try:
+                    urlopen(Request(address, headers={"Host": "example.test"}), timeout=5)
+                except HTTPError as error:
+                    assert error.code == 403
+                else:
+                    raise AssertionError("The launcher accepted a non-local hostname")
             finally:
                 process.terminate()
 

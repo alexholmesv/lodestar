@@ -44,6 +44,12 @@ Empieza con un modelo local en la edición personal. Indica el tamaño antes de 
 
 La opción de copiar un texto para la IA admite preguntas opcionales con una respuesta verificada o la opción de omitir la afirmación. Quedan pendientes las sugerencias automáticas de preguntas, la reutilización de respuestas y la exportación PDF para distintos alfabetos.
 
+## Pruebas de seguridad
+
+- Comprueba que sin iniciar sesión no se puede leer ni modificar información privada. Usa cuentas separadas y datos ficticios para comprobar la propiedad de los datos, las escrituras desde el mismo origen y las respuestas sin caché. Revisa la seguridad de la conexión de Gmail, el almacenamiento de los tokens y su revocación sin enviar correos reales.
+- Comprueba que el iniciador personal responde solo en su dirección local, que las importaciones y exportaciones manejan entradas no fiables y que la extensión de Chrome pide solo los permisos necesarios.
+- Revisa que los archivos publicados y el repositorio no contengan claves, CV, copias, registros ni otros datos privados. Comprueba las dependencias y las conexiones de la demo antes de publicar. Repite la revisión al incorporar proveedores, pagos o nuevos flujos de datos.
+
 ## Empresas objetivo
 
 1. **Índice de empresas.** Guarda las empresas por país, con su actividad, el motivo por el que te interesan y su página de empleo. Añade el cargo, el correo profesional publicado, la fuente y la fecha de comprobación del contacto cuando estén disponibles. Marca cada empresa como prioritaria, en seguimiento o excluida. Las prioritarias aparecen primero. Las excluidas se omiten en las nuevas búsquedas y se conservan en el historial.

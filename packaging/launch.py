@@ -13,6 +13,23 @@ DEFAULT_PORT = 8000
 class WorkspaceHandler(SimpleHTTPRequestHandler):
     """Serve the packaged app without a directory index."""
 
+    def parse_request(self):
+        """Accept only requests addressed to this launcher's local origin."""
+        if not super().parse_request():
+            return False
+        port = self.server.server_port
+        allowed = {f"localhost:{port}", f"{HOST}:{port}"}
+        if self.headers.get("Host", "").lower() not in allowed:
+            self.send_error(403, "Use the local Lodestar address shown in the launcher")
+            return False
+        return True
+
+    def end_headers(self):
+        """Tell browsers to use the declared content type and keep local URLs private."""
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Referrer-Policy", "no-referrer")
+        super().end_headers()
+
     def list_directory(self, path):
         self.send_error(404)
         return None
