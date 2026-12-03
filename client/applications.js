@@ -1,47 +1,102 @@
 'use strict';
 const formDocumentType='application/vnd.openxmlformats-officedocument.wordprocessingml.document';
-function employerFormURL(job){
- return formURL(job.officialUrl)||formURL(job.url);
+function applicationState(job) {
+ const item = state.packs.find(pack => pack.record === 'job:' + job.id);
+ return reviewApplication(job, item, screenPosting(job));
 }
-function listingSnapshot(job){
- return JSON.stringify([job.role,job.company,job.market,job.url,job.description,job.sponsor,job.evidence,job.sourceCheck,job.officialUrl,job.sourceNote]);
+
+function applicationListingDetails(job, screen) {
+ const details = node('details');
+ details.append(
+  node('summary', 'Read listing and sponsorship details'),
+  node('p', job.description || 'Open the original posting for the requirements.')
+ );
+ const evidence = [job.sponsor, job.evidence, job.sourceCheck, job.officialUrl, job.sourceNote]
+  .filter(Boolean).join(' · ');
+ if (evidence) details.append(node('p', evidence));
+ if (formURL(job.url)) details.append(link('Original posting', job.url));
+
+ const reasons = node('ul');
+ for (const reason of screen.reasons) reasons.append(node('li', reason));
+ if (screen.reasons.length) details.append(reasons);
+ return details;
 }
-function applicationState(job){
- const item=state.packs.find(p=>p.record==='job:'+job.id);
- const listing=job.listingApproval===listingSnapshot(job);
- const ready=Boolean(listing&&screenPosting(job).canApply&&item?.portal===job.url&&isApproved(item,'cv')&&isApproved(item,'letter')&&employerFormURL(job));
- return {item,listing,ready};
+
+function applicationReviewSteps(review) {
+ const steps = node('ol', undefined, 'application-review-steps');
+ const documentsReady = review.cv && review.letter;
+ const documentProgress = Number(review.cv) + Number(review.letter);
+ const items = [
+  ['Listing', review.listing ? 'Approved' : 'Needs review', review.listing],
+  ['CV and cover letter', documentsReady ? 'Approved' : documentProgress + ' of 2 approved', documentsReady],
+  ['Employer form', review.ready ? 'Ready to open' : 'Waiting for review', review.ready]
+ ];
+ for (const [label, status, complete] of items) {
+  const step = node('li');
+  step.dataset.complete = String(complete);
+  step.append(node('strong', label), node('small', status));
+  steps.append(step);
+ }
+ return steps;
 }
-function renderApplications(){
- const target=$('application-queue');
- const records=state.jobs.filter(job=>['Saved','Drafting','Applied'].includes(job.stage));
- const ranked=records.map(job=>({job,...applicationState(job)})).sort((a,b)=>Number(b.ready&&b.job.stage!=='Applied')-Number(a.ready&&a.job.stage!=='Applied'));
- target.replaceChildren();
- if(!ranked.length){target.append(node('p','Save an opportunity to add it to this queue.','muted'));return;}
- for(const {job,listing,ready,item} of ranked){
-  const row=node('article',undefined,'panel');row.id='application-'+job.id;
-  row.append(node('h2',job.role),node('p',job.company+' · '+job.market));
-  const body=node('details');body.append(node('summary','Read listing and sponsorship details'));
-  body.append(node('p',job.description||'Open the original posting for the requirements.'),node('p',[job.sponsor,job.evidence,job.sourceCheck,job.officialUrl,job.sourceNote].filter(Boolean).join(' · ')));
-  if(formURL(job.url))body.append(link('Original posting',job.url));
-  const screen=screenPosting(job);
-  const check=node('p',screen.status+' · '+screen.fit,'pill '+(screen.canApply?'positive':screen.risk?'negative':''));
-  const notes=node('ul');for(const reason of screen.reasons)notes.append(node('li',reason));
-  row.append(body,check,notes);
-  const status=node('p',[listing?'Listing approved':'Listing needs review',item&&isApproved(item,'cv')?'CV approved':'CV needs review',item&&isApproved(item,'letter')?'Cover letter approved':'Cover letter needs review'].join(' · '),'muted');
-  const actions=node('div',undefined,'filters');
-  if(job.stage==='Applied'){actions.append(node('span','Applied','pill'));}
-  else{
-   const approval=button(listing?'Revoke listing approval':'Approve listing',()=>{
-    if(!listing&&!confirm('Approve '+job.role+' at '+job.company+' for your application queue?'))return;
-    job.listingApproval=listing?null:listingSnapshot(job);save();renderApplications();
-   });
-   const apply=button('Apply',()=>openApplication(job.id));apply.className='primary';apply.disabled=!ready;
-   actions.append(button('Edit source check',()=>edit('jobs',job)),approval,button('Review CV and cover letter',()=>{startDraft(job,false);selectDraft('cv');}),apply);
-  }
-  row.append(status,actions);target.append(row);
+
+function applicationReviewActions(job, review) {
+ const actions = node('div', undefined, 'filters');
+ if (job.stage === 'Applied') {
+  actions.append(node('span', 'Applied', 'pill positive'));
+  return actions;
+ }
+
+ const listingAction = button(review.listing ? 'Revoke listing approval' : 'Approve listing', () => {
+  if (!review.listing && !confirm('Approve ' + job.role + ' at ' + job.company + ' for your application queue?')) return;
+  job.listingApproval = review.listing ? null : listingSnapshot(job);
+  save();
+  renderApplications();
+ });
+ const documents = button('Review CV and cover letter', () => {
+  startDraft(job, false);
+  selectDraft('cv');
+ });
+ const apply = button('Open application options', () => openApplication(job.id));
+ apply.disabled = !review.ready;
+ const sourceCheck = button('Edit source check', () => edit('jobs', job));
+ const nextAction = review.ready ? apply : !review.listing ? listingAction :
+  review.cv && review.letter ? sourceCheck : documents;
+ nextAction.classList.add('primary');
+ actions.append(listingAction, documents, apply, sourceCheck);
+ return actions;
+}
+
+function renderApplications() {
+ const queue = $('application-queue');
+ const entries = state.jobs
+  .filter(job => ['Saved', 'Drafting', 'Applied'].includes(job.stage))
+  .map(job => ({ job, review: applicationState(job) }))
+  .sort((a, b) => Number(b.review.ready && b.job.stage !== 'Applied') -
+   Number(a.review.ready && a.job.stage !== 'Applied'));
+ queue.replaceChildren();
+ if (!entries.length) {
+  queue.append(node('p', 'Save a role in Opportunities to start an application here.', 'panel muted'));
+  return;
+ }
+
+ for (const { job, review } of entries) {
+  const card = node('article', undefined, 'panel application-card');
+  card.id = 'application-' + job.id;
+  const { screen } = review;
+  const tone = screen.canApply ? ' positive' : screen.risk ? ' negative' : '';
+  card.append(
+   node('h3', job.role),
+   node('p', job.company + ' · ' + job.market, 'application-company'),
+   node('p', screen.status + ' · ' + screen.fit, 'pill' + tone),
+   applicationListingDetails(job, screen)
+  );
+  if (job.stage !== 'Applied') card.append(applicationReviewSteps(review));
+  card.append(applicationReviewActions(job, review));
+  queue.append(card);
  }
 }
+
 function openApplication(id){
  const job=state.jobs.find(r=>r.id===id);
  const current=job&&applicationState(job);

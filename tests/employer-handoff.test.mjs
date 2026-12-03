@@ -20,10 +20,13 @@ test('the approved application opens the same origin it prepares for autofill', 
     copyAutofillProfile:url=>opening.push(['profile',url]),
     window:{open:(...args)=>opening.push(args)}, renderApplications(){}, notify(){}
   });
-  for (const name of ['submission-route.js','applications.js']){
+  for (const name of ['submission-route.js','application-rules.js','applications.js']){
     runInContext(readFileSync(new URL(name,client),'utf8'),context);
   }
   job.listingApproval=context.listingSnapshot(job);
+  const savedApproval = JSON.stringify([job.role,job.company,job.market,job.url,null,null,null,null,job.officialUrl,null]);
+  assert.equal(job.listingApproval,savedApproval);
+  assert.equal(context.applicationState(job).cv,true);
   context.openApplication(job.id);
   actionList.children[0].click();
   assert.deepEqual(opening, [
@@ -31,6 +34,6 @@ test('the approved application opens the same origin it prepares for autofill', 
     ['https://careers.example.test/apply','_blank','noopener,noreferrer']
   ]);
   assert.equal(context.employerFormURL({...job,officialUrl:'http://invalid.example'}),job.url);
-  job.listingApproval=null;
+  job.description='Changed requirements';
   assert.equal(context.applicationState(job).ready,false);
 });

@@ -50,3 +50,5 @@ La extensión opcional recibe los datos de contacto cuando la persona copia y pe
 La demo está pensada para alojarse como Familiar en Kotodama, que sirve los archivos estáticos. La documentación interna de la plataforma y su motor está en el repositorio de Kotodama.
 
 Los cambios se revisan en `staging` y la revisión aprobada pasa a `main`. El [plan de publicación](release-plan.es.md) indica qué se ha comprobado y qué queda pendiente. Ejecuta `node --test` para correr las [pruebas de regresión](../tests/). Estas pruebas simulan el DOM. El diseño en pantalla y la instalación se comprueban antes de publicar.
+
+Candidaturas consulta las aprobaciones de la oferta y los documentos a través de `client/application-rules.js`. Este módulo comprueba si la candidatura está lista sin modificar los datos ni dibujar la pantalla. Conserva el formato de aprobación guardado. `client/applications.js` muestra los pasos y vuelve a comprobarlos antes de abrir el formulario o exportar los documentos aprobados.

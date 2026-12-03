@@ -50,3 +50,5 @@ The optional extension receives contact details only when the user copies and pa
 The app expects the hosted demo to run as a Kotodama Familiar, which serves the static files. Platform internals and deployment-engine documentation live in the Kotodama repository.
 
 Review changes on `staging` and promote an approved revision to `main`. See the [release plan](release-plan.md) for what has been verified and what remains. Run `node --test` for the [workspace regression tests](../tests/). Those tests use a simulated DOM. Browser layout and installation are release checks.
+
+Applications reads current listing and document approvals through `client/application-rules.js`. This module computes readiness without changing state or rendering the page. It preserves the saved listing snapshot format. `client/applications.js` renders the review steps and checks readiness again before opening the employer form or exporting approved documents.

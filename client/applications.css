@@ -1,0 +1,27 @@
+.application-queue-heading { margin-bottom: 1rem; }
+.application-card { box-shadow: inset 0 1px #ffcfad16, 0 15px 32px #0e080648; }
+.application-card h3 { margin: 0; font-size: clamp(1.15rem, 3vw, 1.45rem); }
+.application-company { margin: .25rem 0 .45rem; color: var(--muted); }
+.application-card > details { margin-bottom: .9rem; }
+.application-review-steps {
+ list-style: none;
+ padding: 0;
+ display: grid;
+ grid-template-columns: repeat(3, minmax(0, 1fr));
+ gap: .55rem;
+ margin-block: 0 1rem;
+}
+.application-review-steps li {
+ display: grid;
+ gap: .2rem;
+ padding: .65rem .75rem;
+ border: 1px solid #e8a57938;
+ border-radius: .65rem;
+ background: #e8a5790e;
+}
+.application-review-steps li[data-complete=true] small { color: #b6eec9; }
+.application-review-steps strong { font-size: .9rem; }
+@media (max-width: 600px) {
+ .application-review-steps { grid-template-columns: 1fr; }
+ .application-review-steps li { grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; }
+}
