@@ -96,7 +96,7 @@ Saving updates the LinkedIn and web search links, the Greenhouse board scanner, 
 | Recruiter pipeline | Search and filter records by market, track outreach, and distinguish contacted recruiters at a glance. |
 | Vacancy screening | Record an official source and sponsorship evidence. The app flags fit, missing evidence, and suspicious language for review. The checks cannot establish whether an employer is actively hiring. |
 | Application studio | Edit and approve versioned outreach materials. Recipient, subject, and document changes affect approval. |
-| CV export | Preview and export a selectable-text PDF with a two-page limit. Preview and export share pagination, including the two-column education and skills layout where it fits. The fictional CV includes market-specific work-authorisation wording. |
+| CV export | Preview and export a selectable-text PDF with a two-page limit. Preview and export share pagination, with education and skills in the same reading order as the rest of the CV. The fictional CV includes market-specific work-authorisation wording. |
 | Chrome helper | Review a list of matching empty contact fields and fill the selected fields on the intended application site. |
 | Workspace | Keep edits in browser-local storage and export or restore a JSON backup. |
 

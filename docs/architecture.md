@@ -37,7 +37,7 @@ Recruiter outreach uses a separate route. Email export requires approval of the 
 
 Listing approval stores a snapshot of the reviewed listing fields. Each document approval is compared with the current document text, subject and recipient or portal. If those values change, approval is no longer valid. The application panel checks readiness again before opening the employer form or exporting approved documents.
 
-The CV renderer builds the page layout once per render. The on-screen preview draws that layout on canvases and the exporter writes selectable text in a PDF. Both paths use the same pagination rules, including the two-page limit. The document check catches cases such as duplicate headings and unresolved placeholders. The export path uses the same PDF generator when attaching the CV to an email draft.
+The CV renderer builds the page layout once per render. The on-screen preview draws that layout on canvases and the exporter writes selectable text in a PDF. Both paths use the same single-column layout and two-page limit. Education and skills appear as consecutive sections in the exported text. The document check catches cases such as duplicate headings and unresolved placeholders. The export path uses the same PDF generator when attaching the CV to an email draft.
 
 ## How the workspace is stored
 

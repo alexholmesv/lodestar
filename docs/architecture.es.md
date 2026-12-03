@@ -37,7 +37,7 @@ El contacto con reclutadores sigue otro flujo. Para exportar un borrador de corr
 
 Al aprobar una oferta, se guarda una copia de los campos revisados. La aprobación de cada documento se compara con el texto, el asunto y el destinatario o portal actuales. Si cambian esos valores, se pierde la aprobación. El panel vuelve a comprobar el estado antes de abrir el formulario o exportar los documentos aprobados.
 
-El generador calcula la distribución de páginas en cada renderizado. La vista previa dibuja esa distribución en la pantalla y la exportación genera un PDF con texto seleccionable. Ambos usan las mismas reglas de paginación, incluido el límite de dos páginas. La validación detecta casos como encabezados duplicados y marcadores pendientes de completar. El borrador de correo adjunta un CV generado con el mismo mecanismo.
+El generador calcula la distribución de páginas en cada renderizado. La vista previa dibuja esa distribución en la pantalla y la exportación genera un PDF con texto seleccionable. Ambos usan el mismo diseño de una columna y el límite de dos páginas. El texto exportado presenta la formación y las competencias en apartados consecutivos. La validación detecta casos como encabezados duplicados y marcadores pendientes de completar. El borrador de correo adjunta un CV generado con el mismo mecanismo.
 
 ## Cómo se guarda el espacio de trabajo
 

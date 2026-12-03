@@ -122,6 +122,18 @@ test('PDF export removes duplicate profiles and EML includes the PDF attachment'
   `);
 });
 
+test('education and skills share the CV reading column', () => {
+  openWorkspace()(`
+    let cvLayoutPages;
+    cvPdf(['Jamie Morgan','','EDUCATION','Example qualification','TOOLS','Example tool'].join('\\n'),
+      layout=>{cvLayoutPages=layout;});
+    const tail=cvLayoutPages.flat().slice(-4);
+    assert.deepEqual(tail.map(item=>item.line),['EDUCATION','Example qualification','TOOLS','Example tool']);
+    assert(tail.every(item=>item.x===tail[0].x));
+    assert(tail.every((item,index)=>index===0||item.y<tail[index-1].y));
+  `);
+});
+
 test('search aliases and literal keywords change vacancy matching', () => {
   openWorkspace()(`
     state.searchProfile={role:'Product Designer',titles:'UX Designer',keywords:'C++, Figma',location:'Amsterdam'};

@@ -96,7 +96,7 @@ Al guardar, se actualizan los enlaces de búsqueda en LinkedIn y en la web, el f
 | Seguimiento de reclutadores | Busca y filtra contactos por mercado, registra el estado de cada conversación e identifica de un vistazo a quién has contactado. |
 | Revisión de ofertas | Registra una fuente oficial y las pruebas de que la empresa patrocina visados. La aplicación indica si la oferta coincide con tu búsqueda y señala los datos que faltan o el lenguaje sospechoso. Estas comprobaciones no permiten saber si la empresa sigue contratando. |
 | Preparación de candidaturas | Edita y aprueba cada versión de los documentos. Los cambios en el destinatario, el asunto o el contenido afectan a la aprobación. |
-| Exportación del CV | Previsualiza y exporta un PDF de hasta dos páginas con texto seleccionable. La vista previa y el PDF usan la misma paginación y muestran la formación y las competencias en dos columnas cuando hay espacio. El CV ficticio indica la autorización de trabajo según el mercado. |
+| Exportación del CV | Previsualiza y exporta un PDF de hasta dos páginas con texto seleccionable. La vista previa y el PDF usan la misma paginación y muestran la formación y las competencias en el mismo orden de lectura que el resto del CV. El CV ficticio indica la autorización de trabajo según el mercado. |
 | Extensión de Chrome | Revisa los campos de contacto vacíos que la extensión reconoce y elige cuáles rellenar en el sitio de la candidatura. |
 | Almacenamiento | Guarda los cambios en el navegador y exporta o restaura una copia de seguridad en JSON. |
 

@@ -70,35 +70,10 @@ function paginateCv(text,preview,layout){
  newPage();
  let first=true,header=true;
  const linesOfText=text.trim().split(/\r?\n/).map(raw=>raw.trim().replace(/[\t\u00a0]/g,' '));
- const education=/^(EDUCATION|FORMACIÓN|FORMACIÓN ACADÉMICA)$/i;
- const skills=/^(TECHNICAL SKILLS|TOOLS|SKILLS|COMPETENCIAS TÉCNICAS|HERRAMIENTAS)$/i;
  const sectionHeading=/^(PROFESSIONAL PROFILE|PROFESSIONAL EXPERIENCE|EDUCATION|TECHNICAL SKILLS|CORE EXPERTISE|TOOLS|PROFILE|EXPERIENCE|SKILLS|PERFIL PROFESIONAL|EXPERIENCIA PROFESIONAL|FORMACIÓN|FORMACIÓN ACADÉMICA|COMPETENCIAS TÉCNICAS|HERRAMIENTAS)$/i;
- function appendColumns(start){
-  const split=linesOfText.findIndex((line,i)=>i>start&&skills.test(line));
-  if(split<0||linesOfText.slice(start+1,split).some(line=>sectionHeading.test(line))||linesOfText.slice(split+1).some(line=>sectionHeading.test(line)))return false;
-  const columns=[
-   {heading:linesOfText[start],x:46,width:261,content:linesOfText.slice(start+1,split)},
-   {heading:linesOfText[split],x:330,width:219,content:linesOfText.slice(split+1)}
-  ];
-  for(const col of columns)col.lines=col.content.filter(Boolean).flatMap(line=>wrap(line,layout.body,col.width));
-  if(columns.some(col=>!col.lines.length))return false;
-  const depth=(Math.max(...columns.map(col=>col.lines.length))+1)*layout.leading;
-  if(y-depth-6<55){
-   if(pages.length>=cvPageLimit||780-depth-6<55)return false;
-   newPage();
-  }
-  const top=y-5;
-  for(const col of columns){
-   y=top;
-   write(col.heading,col.x,layout.heading,true,accent);
-   for(const line of col.lines){y-=layout.leading;write(line,col.x,layout.body,false,ink);}
-  }
-  y=top-depth;
-  return true;
- }
  const roleHeading=value=>/\|/.test(value)&&/\b(?:19|20)\d{2}\b/.test(value);
+ // Emit a single column so text readers encounter each section in order.
  for(const [index,value] of linesOfText.entries()){
-  if(education.test(value)&&appendColumns(index))break;
   if(!value){y-=layout.space;header=false;continue;}
   const section=sectionHeading.test(value);
   const role=!header&&roleHeading(value);
