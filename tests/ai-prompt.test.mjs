@@ -9,6 +9,7 @@ test('copies only the named role, requirements, and verified experience', async 
       role:{value:'Product Manager'},description:{value:'Prioritise SaaS features'},
       lang:{value:'en'},contact:{value:'do-not-copy@example.test'}
     }},
+    'ai-document-language':{},'ai-recruiter-language':{},'ai-regions':{},
     'ai-experience':{value:'Cut ticket volume by 20%'},
     'ai-prompt-status':{},'ai-prompt-text':{select(){}},'ai-prompt-fallback':{},'copy-ai-prompt':{}
   };
@@ -18,10 +19,16 @@ test('copies only the named role, requirements, and verified experience', async 
   });
   const script = new URL('../client/ai-prompt.js', import.meta.url);
   runInContext(readFileSync(script,'utf8'),context);
+  elements['ai-document-language'].value='Japanese';
+  elements['ai-recruiter-language'].value='Spanish';
+  elements['ai-regions'].value='Japan, Spain';
   await elements['copy-ai-prompt'].onclick();
   assert.match(copied,/ask up to three focused questions and stop/);
   assert.match(copied,/Never add unsupported skills/);
   assert.match(copied,/Cut ticket volume by 20%/);
+  assert.match(copied,/"documentLanguage": "Japanese"/);
+  assert.match(copied,/"outreachLanguage": "Spanish"/);
+  assert.match(copied,/"regions": "Japan, Spain"/);
   assert.doesNotMatch(copied,/do-not-copy/);
   assert.equal(elements['ai-prompt-fallback'].hidden,true);
 

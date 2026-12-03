@@ -7,6 +7,10 @@ const onboardingCopy = {
     'privacy-sharing': "Lodestar does not send your workspace to its publisher. You can use it without connecting email. If you open an external search, that site receives your search terms. If you send an application, your email provider and the recipient receive the files you send.",
     'privacy-clear': "To remove your saved workspace from this device, clear this site's data in your browser settings. This does not delete files you downloaded.",
     'privacy-close': "Close",
+    'search-preferences': "Where and in which languages?",
+    'regions-label': "Target countries or regions (optional)",
+    'documents-label': "CV and cover letter language (optional)",
+    'recruiters-label': "Recruiter outreach language (optional)",
     'language-label': 'Language',
     heading: 'What role are you looking for?',
     intro: 'Start with a role. You can add the rest later.',
@@ -33,6 +37,10 @@ const onboardingCopy = {
     'privacy-sharing': "Lodestar no envía tu espacio de trabajo a quien publica la aplicación. Puedes usarlo sin conectar tu correo. Si abres una búsqueda externa, ese sitio recibe los términos de búsqueda. Si envías una candidatura, tu proveedor de correo y el destinatario reciben los archivos que envías.",
     'privacy-clear': "Para borrar el espacio guardado en este dispositivo, elimina los datos de este sitio en los ajustes del navegador. Los archivos descargados se conservan.",
     'privacy-close': "Cerrar",
+    'search-preferences': "¿Dónde y en qué idiomas?",
+    'regions-label': "Países o regiones de interés (opcional)",
+    'documents-label': "Idioma del CV y de la carta (opcional)",
+    'recruiters-label': "Idioma de contacto con selección (opcional)",
     'language-label': 'Idioma',
     heading: '¿Qué puesto estás buscando?',
     intro: 'Empieza por el puesto. Puedes añadir el resto más adelante.',
@@ -57,6 +65,7 @@ const onboardingCopy = {
 const copyIds = [
   'language-label', 'heading', 'intro', 'role-label', 'name-label', 'background-label',
   'start', 'sample', 'preview-title', 'preview-note', 'workspace-title', 'example-title',
+  'search-preferences', 'regions-label', 'documents-label', 'recruiters-label',
   'privacy-open', 'privacy-storage', 'privacy-sharing', 'privacy-clear', 'privacy-close',
   'example-details', 'open-workspace', 'edit-setup'
 ];
@@ -74,7 +83,10 @@ function makePreview(mode, fields, locale) {
     locale,
     role,
     name: String(fields.name || '').trim().slice(0, 80),
-    background: String(fields.background || '').trim().slice(0, 240)
+    background: String(fields.background || '').trim().slice(0, 240),
+    regions: String(fields.regions || '').trim().slice(0, 160),
+    documentLanguage: String(fields.documentLanguage || '').trim().slice(0, 60),
+    recruiterLanguage: String(fields.recruiterLanguage || '').trim().slice(0, 60)
   };
 }
 
@@ -159,7 +171,7 @@ element('sample').addEventListener('click', () => {
   savePreview(makePreview('sample', {}, language.value));
 });
 element('edit-setup').addEventListener('click', () => {
-  for (const field of ['role', 'name', 'background']) {
+  for (const field of ['role', 'name', 'background', 'regions', 'documentLanguage', 'recruiterLanguage']) {
     setup.elements[field].value = profile.mode === 'custom' ? profile[field] : '';
   }
   profile = null;

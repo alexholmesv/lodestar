@@ -10,6 +10,8 @@ Organizar bien una búsqueda de empleo debería estar al alcance de cualquiera. 
 
 En **Application Studio**, introduce el puesto y la descripción de la oferta. Abre **Use your own AI**, añade los logros que hayas verificado y quieras compartir y pulsa **Copy AI prompt**. Pega el texto en tu herramienta de IA y responde a las preguntas que surjan antes de pedir el borrador. Revisa el resultado con tu CV original a mano.
 
+En la configuración, abre **¿Dónde y en qué idiomas?** para guardar tus regiones e idiomas habituales. En **Application Studio** puedes ajustar los idiomas del CV, la carta y el mensaje para cada solicitud a la IA. Las plantillas integradas siguen disponibles en inglés y español. Usa **Download CV in Word** para las escrituras que el formato PDF no admite.
+
 Lodestar prepara el texto en tu navegador. El proveedor de IA solo recibe lo que decidas pegar.
 
 **Próximamente en el plan: Conecta tu IA.** La edición personal empezará con IA local. El modelo estará en Ajustes, donde también se podrá elegir una conexión compatible con ChatGPT o Claude cuando esté disponible. Ya puedes copiar el texto para usarlo en tu herramienta de IA. Si añadimos la conexión, Lodestar te indicará qué datos envía, qué proveedor los recibe y a qué cuenta se cobra el uso. [Requisitos de publicación](docs/release-plan.es.md#conecta-tu-ia)

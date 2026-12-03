@@ -205,6 +205,10 @@ function openCvPreview(){
  }catch(e){notify(e.message);}
 }
 $('preview-cv').onclick=openCvPreview;
+$('download-cv-word').onclick=()=>{
+ if(!pack||!currentCandidateDraft(pack))return;
+ download(exportStem()+'-CV.docx','application/vnd.openxmlformats-officedocument.wordprocessingml.document',wordDocument(pack.text.cv));
+};
 $('download-cv-current').onclick=()=>{
  if(!pack||!currentCandidateDraft(pack))return;
  try{download(exportStem()+'-CV.pdf','application/pdf',cvPdf(pack.text.cv));}

@@ -10,6 +10,8 @@ A well-organised job search should be within reach of anyone. Lodestar is built 
 
 In **Application Studio**, fill in the role and job description. Open **Use your own AI**, add the verified achievements you want to share, and choose **Copy AI prompt**. Paste it into the AI tool you use and answer any follow-up questions before asking for the draft. Review the result against your source CV.
 
+In setup, use **Where and in which languages?** to save target regions and default writing languages. In Application Studio you can change the CV, cover letter and recruiter-message language for the current AI prompt. The built-in draft templates remain English and Spanish. Use **Download CV in Word** for scripts the PDF export cannot render.
+
 Lodestar creates the prompt in your browser. The AI provider only receives what you choose to paste.
 
 **Planned: Connect your AI.** The personal edition will try local AI first. The model will be available from Settings, where users can also choose a supported ChatGPT or Claude connection when available. Copying a prompt is available today. If we add a connection, Lodestar will show what it sends, which provider receives it, and whose account pays before the first rewrite. [Release requirements](docs/release-plan.md#connect-your-ai)

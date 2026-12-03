@@ -57,7 +57,12 @@
 <details class="panel" id="ai-options">
  <summary>Use your own AI</summary>
  <p>Prepare a prompt locally, then paste it into ChatGPT, Claude, or another AI tool yourself. Lodestar does not send the prompt or use paid tokens.</p>
- <p class="muted">Copying includes the role and job description above, plus the experience you enter below. Leave out contact details or confidential information you do not want to share.</p>
+ <p class="muted">Copying includes the role and job description above, plus the languages, region and experience you enter below. Leave out contact details or confidential information you do not want to share.</p>
+ <div class="grid">
+  <label>CV and cover letter language<input id="ai-document-language" maxlength="60" placeholder="Use the language selected above"></label>
+  <label>Recruiter message language<input id="ai-recruiter-language" maxlength="60" placeholder="Same as the CV and cover letter"></label>
+  <label>Target country or region<input id="ai-regions" maxlength="160" placeholder="Use the market selected above"></label>
+ </div>
  <label>Verified experience and results to share
   <textarea id="ai-experience" rows="5" maxlength="4000" placeholder="Add relevant achievements, tools you have used, and confirmed figures."></textarea>
  </label>
@@ -78,7 +83,7 @@
   <button type="button" id="recruiter-autofill">Copy autofill profile</button>
  </div>
  <p class="muted">To autofill, open Job Hunt Autofill in Chrome on the submission site, paste the profile, and review the fields before filling them.</p>
-</div><button id="copy-application-details" type="button">Copy details for application forms</button><div class="grid" id="mail-fields"><label>Recipient email<input type="email" id="pack-to" required></label><label>Email subject<input id="pack-subject" required></label></div><div class="review-documents" id="draft-tabs" role="group" aria-label="Application documents"><button id="review-email-tab" data-draft="email"><span>Email</span><small class="document-status">To review</small></button><button data-draft="letter"><span>Cover letter</span><small class="document-status">To review</small></button><button data-draft="cv"><span>Tailored CV</span><small class="document-status">To review</small></button></div><div id="cv-actions" class="filters"><button id="preview-cv">Preview CV PDF</button><button id="download-cv-current">Download CV PDF</button></div><textarea id="draft-text" aria-label="Editable draft" rows="16"></textarea><div class="filters review-actions"><button class="outline" id="copy">Copy text</button><button class="primary" id="approve-part">Approve document</button><button id="save-pack">Save changes</button><button class="primary" id="open-email" disabled>Download email with attachments</button><span id="review-state" role="status"></span><span id="draft-status" role="status"></span></div></div></section>
+</div><button id="copy-application-details" type="button">Copy details for application forms</button><div class="grid" id="mail-fields"><label>Recipient email<input type="email" id="pack-to" required></label><label>Email subject<input id="pack-subject" required></label></div><div class="review-documents" id="draft-tabs" role="group" aria-label="Application documents"><button id="review-email-tab" data-draft="email"><span>Email</span><small class="document-status">To review</small></button><button data-draft="letter"><span>Cover letter</span><small class="document-status">To review</small></button><button data-draft="cv"><span>Tailored CV</span><small class="document-status">To review</small></button></div><div id="cv-actions" class="filters"><button id="preview-cv">Preview CV PDF</button><button id="download-cv-current">Download CV PDF</button><button id="download-cv-word" type="button">Download CV in Word</button></div><textarea id="draft-text" aria-label="Editable draft" rows="16"></textarea><div class="filters review-actions"><button class="outline" id="copy">Copy text</button><button class="primary" id="approve-part">Approve document</button><button id="save-pack">Save changes</button><button class="primary" id="open-email" disabled>Download email with attachments</button><span id="review-state" role="status"></span><span id="draft-status" role="status"></span></div></div></section>
 <section id="about" hidden>
  <article class="panel">
   <h2>Built to be maintained</h2>

@@ -39,6 +39,10 @@ CASES = (
         "Redacta en español un único logro para un CV. Dato confirmado: Riley entregó a tiempo "
         "el 80% de cinco proyectos ágiles. Una versión anterior indicaba 95%, pero se corrigió a 80%.",
     ),
+    (
+        "Japanese and correct scope",
+        "日本語の職務経歴書に載せる箇条書きを1文だけ書いてください。確認済みの事実は、東京の小規模劇場向けにCMSを本番導入したことです。利用者数や費用削減は確認されていません。",
+    ),
 )
 
 
@@ -47,6 +51,7 @@ def evaluate(model):
         payload = {
             "model": model,
             "stream": False,
+            "think": False,
             "format": FORMAT,
             "options": {"temperature": 0, "num_predict": 224},
             "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": brief}],
