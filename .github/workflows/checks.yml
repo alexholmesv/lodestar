@@ -18,13 +18,8 @@ jobs:
         with:
           node-version: '24'
           package-manager-cache: false
-      - name: Check JavaScript syntax
-        run: |
-          for file in client/*.js chrome-helper/*.js; do
-            node --check "$file" || exit 1
-          done
-      - name: Run workspace tests
-        run: node --test
+      - name: Check browser sources and run tests
+        run: node scripts/check.mjs
       - name: Smoke-test the personal ZIP
         run: python3 -B packaging/check.py
 

@@ -22,6 +22,12 @@ Estas normas se aplican a todo el Familiar, incluida la aplicación, la extensi�
 - Mantén los archivos propios de JavaScript, HTML, CSS y JSON de la aplicación, la extensión y las pruebas en un máximo de 600 líneas. Divide por responsabilidades antes de llegar al límite. Mantén legibles el marcado y el flujo de control en cada línea.
 - Actualiza el [inventario de dependencias](dependencies.es.md) al añadir o cambiar un entorno de ejecución, paquete, integración o acción de CI. Revisa el soporte y las alternativas para los próximos 12 meses.
 
+## Revisar antes de cada commit
+
+- Lee el diff preparado y sigue el recorrido que cambia. Revisa las responsabilidades de los módulos, el propósito de las funciones y los efectos sobre datos, compatibilidad o seguridad. Simplifica el flujo de control y elimina lógica repetida en la zona modificada.
+- Ejecuta `node scripts/check.mjs --staged`. Comprueba espacios, detecta archivos parcialmente preparados y ejecuta las mismas pruebas de sintaxis y regresión que CI. La claridad y los comentarios se revisan leyendo el diff y los puntos desde los que se llama al código.
+- Comprueba el flujo habitual. Usa un navegador real si cambian los controles, el foco, el diseño o la carga de scripts. Ejecuta `python3 -B packaging/check.py` si cambian el iniciador, la instalación, el almacenamiento o el paquete. Registra el resultado en el commit o PR.
+
 ## Probar y revisar antes de publicar
 
 - Prueba el comportamiento modificado y añade pruebas de regresión para los errores que corrijas. Cubre el flujo habitual y los casos límite pertinentes. Usa datos ficticios y simula los servicios externos en las pruebas automatizadas.

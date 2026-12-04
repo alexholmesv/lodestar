@@ -23,10 +23,11 @@ function updateApproval(){
   tab.dataset.approved=String(approved);
   tab.querySelector('.document-status').textContent=approved?'Approved':'To review';
  }
- const names={email:'email',letter:'cover letter',cv:'CV'};
- $('active-document-label').textContent={email:'Email draft',letter:'Cover letter draft',cv:'CV draft'}[activeDraft];
- $('approve-part').textContent=isApproved(pack,activeDraft)?'Approved · '+names[activeDraft]:'Approve '+names[activeDraft];
- $('approve-part').disabled=Boolean(pack.sentId)||isApproved(pack,activeDraft);
+ const label={email:'Email',letter:'Cover letter',cv:'CV'}[activeDraft];
+ const approved=isApproved(pack,activeDraft);
+ $('active-document-label').textContent=label+' draft';
+ $('approve-part').textContent=(approved?'Approved · ':'Approve ')+label;
+ $('approve-part').disabled=Boolean(pack.sentId)||approved;
  $('form-submission').hidden=!portalOnly;
  $('mail-fields').hidden=portalOnly;
  $('review-email-tab').hidden=portalOnly;

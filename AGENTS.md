@@ -20,6 +20,12 @@ These rules apply to the entire Familiar, including its app, Chrome helper, buil
 - Keep authored JavaScript, HTML, CSS, and JSON in the app, helper, and tests at or below 600 lines per file. Split by responsibility before reaching the limit. Keep markup and control flow readable on individual lines.
 - Update the [dependency inventory](docs/dependencies.md) when adding or changing a runtime, package, integration, or CI action. Review its support window and fallback against the next 12 months.
 
+## Review before every commit
+
+- Read the staged diff and trace the changed workflow. Explain module responsibilities, function intent, and any non-obvious side effects, compatibility requirements or security decisions. Simplify dense control flow and remove redundant logic in the changed area.
+- Run `node scripts/check.mjs --staged`. It checks whitespace, rejects partially staged files and runs the same syntax and regression checks as CI. Review comments and design by reading the diff and relevant callers.
+- Exercise the normal entry point for changed behaviour. Use a real browser for menu, focus, layout or script-loading changes. Run `python3 -B packaging/check.py` when changing the launcher, installer, storage or packaged files. Record results with the commit or PR.
+
 ## Test and review before release
 
 - Test changed behavior and add regression tests for bug fixes. Cover the normal workflow and relevant edge cases. Use fictional fixtures and mock external services in automated checks.
