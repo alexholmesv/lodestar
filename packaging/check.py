@@ -213,14 +213,16 @@ def main():
             release.extractall(root)
 
         app = root / "Lodestar"
-        with subprocess.Popen(
+        log_path = root / "launcher.log"
+        # Access logs must not fill a pipe while the parent waits for a response.
+        with log_path.open("wb") as log, subprocess.Popen(
             [sys.executable, str(app / "launch.py"), "--port", "0", "--no-browser",
              "--workspace-db", str(root / "test-workspace.sqlite3")],
-            cwd=root, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+            cwd=root, stdout=subprocess.PIPE, stderr=log, text=True,
         ) as process:
             try:
                 status = process.stdout.readline()
-                assert "running at http://localhost:" in status, status or process.stderr.read()
+                assert "running at http://localhost:" in status, status or "The launcher did not start."
                 address = status.split()[4]
                 for path, content in [("", b"Lodestar"), ("client/index.html", b"Opportunity"), ("client/workspace-storage.js", b"localStorage")]:
                     with urlopen(address + path, timeout=5) as response:
@@ -316,6 +318,9 @@ def main():
                 with urlopen(Request(address + "api/local-workspace/sample",
                                      headers=read_headers), timeout=5) as response:
                     assert json.load(response) == {"revision": 0, "workspace": None}
+            except Exception:
+                print(log_path.read_text(encoding="utf-8", errors="replace"), file=sys.stderr)
+                raise
             finally:
                 process.terminate()
 
