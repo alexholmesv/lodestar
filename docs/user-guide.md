@@ -36,7 +36,7 @@ Use **Save changes** to keep your edits and approve each document when it is rea
 
 ## Apply on the employer’s website
 
-In **Applications**, approve the listing and both documents. **Apply** opens the submission route and gives you access to your approved files and an autofill profile. If using the optional Chrome helper, open it on the employer's form, paste the profile, review the suggested fields, and choose which ones to fill. Upload the reviewed files, check the form and submit it yourself. Mark the application as submitted in Lodestar to keep the tracker up to date. [Install the Chrome helper](../chrome-helper/README.md)
+Each application card shows one next action. Use **Other actions** to return to another step. A recorded submission stays visible when it advances to interview or offer. In **Applications**, approve the listing and both documents. **Apply** opens the submission route and gives you access to your approved files and an autofill profile. If using the optional Chrome helper, open it on the employer's form, paste the profile, review the suggested fields, and choose which ones to fill. Upload the reviewed files, check the form and submit it yourself. Mark the application as submitted in Lodestar to keep the tracker up to date. [Install the Chrome helper](../chrome-helper/README.md)
 
 ## Contact recruiters
 

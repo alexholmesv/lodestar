@@ -37,3 +37,17 @@ test('the approved application opens the same origin it prepares for autofill', 
   job.description='Changed requirements';
   assert.equal(context.applicationState(job).ready,false);
 });
+
+test('application cards prioritise the blocking step and retain completed progress', () => {
+  const elements = {};
+  const context = createContext({$:id=>elements[id]??={}});
+  runInContext(readFileSync(new URL('applications.js',client),'utf8'),context);
+  const review = {screen:{canApply:true},listing:true,cv:true,letter:true,ready:true};
+  assert.equal(context.nextApplicationAction({...review,screen:{canApply:false}}),'source');
+  assert.equal(context.nextApplicationAction({...review,listing:false}),'listing');
+  assert.equal(context.nextApplicationAction({...review,letter:false}),'documents');
+  assert.equal(context.nextApplicationAction(review),'apply');
+  assert.equal(context.applicationInHistory({stage:'Interview'}),true);
+  assert.equal(context.applicationInHistory({stage:'Closed',applicationRecorded:true}),true);
+  assert.equal(context.applicationInHistory({stage:'Closed'}),false);
+});

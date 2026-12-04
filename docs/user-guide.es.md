@@ -38,7 +38,7 @@ Pulsa **Save changes** para guardar tus ediciones y aprueba cada documento cuand
 
 ## Presenta tu candidatura en la web de la empresa
 
-En **Applications**, aprueba la oferta y los dos documentos. **Apply** abre la página de candidatura y te da acceso a los archivos aprobados y a los datos del perfil para autocompletar. Si usas la extensión opcional de Chrome, ábrela en el formulario de la empresa, pega el perfil y elige qué campos quieres rellenar. Adjunta los archivos revisados, comprueba el formulario y envíalo. Marca la candidatura como enviada en Lodestar para actualizar el seguimiento. [Instalar la extensión de Chrome](../chrome-helper/README.es.md)
+Cada candidatura muestra una acción principal. Abre **Other actions** para volver a otro paso. Una candidatura enviada sigue visible cuando pasa a entrevista o a una oferta de contratación. En **Applications**, aprueba la oferta y los dos documentos. **Apply** abre la página de candidatura y te da acceso a los archivos aprobados y a los datos del perfil para autocompletar. Si usas la extensión opcional de Chrome, ábrela en el formulario de la empresa, pega el perfil y elige qué campos quieres rellenar. Adjunta los archivos revisados, comprueba el formulario y envíalo. Marca la candidatura como enviada en Lodestar para actualizar el seguimiento. [Instalar la extensión de Chrome](../chrome-helper/README.es.md)
 
 ## Contacta con profesionales de selección
 

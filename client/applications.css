@@ -25,3 +25,17 @@
  .application-review-steps { grid-template-columns: 1fr; }
  .application-review-steps li { grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; }
 }
+
+.application-actions {
+ display: flex;
+ flex-wrap: wrap;
+ align-items: baseline;
+ gap: .75rem 1rem;
+}
+.application-actions > p { margin: 0; }
+.application-more-actions summary { cursor: pointer; }
+.application-more-actions .filters { margin: .55rem 0 0; }
+@media (max-width: 600px) {
+ .application-actions { display: grid; align-items: start; }
+ .application-next-action { width: 100%; }
+}

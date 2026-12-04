@@ -43,31 +43,54 @@ function applicationReviewSteps(review) {
  return steps;
 }
 
-// Wire listing review, draft review, and form actions while keeping approval changes explicit.
+// Recognise submitted records that have advanced or closed since they were sent.
+function applicationInHistory(job){
+ return ['Applied','Interview','Offer'].includes(job.stage)||job.applicationRecorded===true||Boolean(job.submittedAt);
+}
+
+function nextApplicationAction(review){
+ if(!review.screen.canApply)return 'source';
+ if(!review.listing)return 'listing';
+ if(!review.cv||!review.letter)return 'documents';
+ return review.ready?'apply':'source';
+}
+
+// Show the next action first and keep other valid actions available on demand.
 function applicationReviewActions(job, review) {
- const actions = node('div', undefined, 'filters');
- if (job.stage === 'Applied') {
-  actions.append(node('span', 'Applied', 'pill positive'));
+ const actions=node('div',undefined,'application-actions');
+ if(applicationInHistory(job)){
+  const label={Interview:'Interview',Offer:'Offer',Closed:'Closed'}[job.stage]||'Submitted';
+  actions.append(node('span',label,'pill positive'));
+  if(typeof job.submittedAt==='string'&&job.submittedAt)actions.append(node('p','Submitted '+job.submittedAt.slice(0,10),'muted'));
   return actions;
  }
 
- const listingAction = button(review.listing ? 'Revoke listing approval' : 'Approve listing', () => {
-  if (!review.listing && !confirm('Approve ' + job.role + ' at ' + job.company + ' for your application queue?')) return;
-  job.listingApproval = review.listing ? null : listingSnapshot(job);
-  save();
-  renderApplications();
- });
- const documents = button('Review CV and cover letter', () => {
-  startDraft(job, false);
-  selectDraft('cv');
- });
- const apply = button('Open application options', () => openApplication(job.id));
- apply.disabled = !review.ready;
- const sourceCheck = button('Edit source check', () => edit('jobs', job));
- const nextAction = review.ready ? apply : !review.listing ? listingAction :
-  review.cv && review.letter ? sourceCheck : documents;
- nextAction.classList.add('primary');
- actions.append(listingAction, documents, apply, sourceCheck);
+ const buttons={
+  listing:button(review.listing?'Revoke listing approval':'Approve listing',()=>{
+   if(!review.listing&&!confirm('Approve '+job.role+' at '+job.company+' for your application queue?'))return;
+   job.listingApproval=review.listing?null:listingSnapshot(job);
+   save();
+   renderApplications();
+   document.getElementById('application-'+job.id)?.querySelector('.application-next-action')?.focus();
+  }),
+  documents:button('Review CV and cover letter',()=>{
+   startDraft(job,false);
+   selectDraft('cv');
+  }),
+  apply:button('Open application options',()=>openApplication(job.id)),
+  source:button('Edit listing or source check',()=>edit('jobs',job))
+ };
+ const next=nextApplicationAction(review);
+ const main=buttons[next];
+ main.className='primary application-next-action';
+ actions.append(main);
+ const more=node('details',undefined,'application-more-actions');
+ const secondary=node('div',undefined,'filters');
+ for(const [key,control] of Object.entries(buttons)){
+  if(key!==next&&key!=='apply')secondary.append(control);
+ }
+ more.append(node('summary','Other actions'),secondary);
+ actions.append(more);
  return actions;
 }
 
@@ -75,10 +98,10 @@ function applicationReviewActions(job, review) {
 function renderApplications() {
  const queue = $('application-queue');
  const entries = state.jobs
-  .filter(job => ['Saved', 'Drafting', 'Applied'].includes(job.stage))
+  .filter(job => ['Saved','Drafting'].includes(job.stage)||applicationInHistory(job))
   .map(job => ({ job, review: applicationState(job) }))
-  .sort((a, b) => Number(b.review.ready && b.job.stage !== 'Applied') -
-   Number(a.review.ready && a.job.stage !== 'Applied'));
+  .sort((a,b)=>Number(applicationInHistory(a.job))-Number(applicationInHistory(b.job))||
+   Number(b.review.ready)-Number(a.review.ready));
  queue.replaceChildren();
  if (!entries.length) {
   queue.append(node('p', 'Save a role in Opportunities to start an application here.', 'panel muted'));
@@ -96,7 +119,7 @@ function renderApplications() {
    node('p', screen.status + ' · ' + screen.fit, 'pill' + tone),
    applicationListingDetails(job, screen)
   );
-  if (job.stage !== 'Applied') card.append(applicationReviewSteps(review));
+  if(!applicationInHistory(job))card.append(applicationReviewSteps(review));
   card.append(applicationReviewActions(job, review));
   queue.append(card);
  }
@@ -106,13 +129,13 @@ function renderApplications() {
 function openApplication(id){
  const job=state.jobs.find(r=>r.id===id);
  const current=job&&applicationState(job);
- if(!current?.ready||job.stage==='Applied')return;
+ if(!current?.ready||applicationInHistory(job))return;
  const dialog=$('apply-dialog');
  $('apply-role').textContent=job.role;
  $('apply-caption').textContent=job.company+' · '+job.market;
  const withCurrent=(action)=>()=>{
   const latest=state.jobs.find(r=>r.id===id),check=latest&&applicationState(latest);
-  if(!check?.ready||!currentCandidateDraft(check.item)||latest.stage==='Applied'){dialog.close();renderApplications();notify('This application needs fresh approval.');return;}
+  if(!check?.ready||!currentCandidateDraft(check.item)||applicationInHistory(latest)){dialog.close();renderApplications();notify('This application needs fresh approval.');return;}
   return action(latest,check.item);
  };
  const employer=button('Open form & copy autofill profile',withCurrent(latest=>{
