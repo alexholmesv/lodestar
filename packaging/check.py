@@ -46,6 +46,21 @@ def main():
                     assert error.code == 403
                 else:
                     raise AssertionError("The launcher accepted a non-local hostname")
+                route = address + "api/local-ai/source-review"
+                with urlopen(route, timeout=5) as response:
+                    assert response.headers["Cache-Control"] == "no-store"
+                    assert b'"available": true' in response.read()
+                for headers, status in (
+                    ({"Origin": "https://example.test", "Content-Type": "application/json"}, 403),
+                    ({"Content-Type": "application/json"}, 403),
+                    ({"Origin": address.rstrip("/"), "Content-Type": "application/json"}, 400),
+                ):
+                    try:
+                        urlopen(Request(route, data=b'{}', headers=headers), timeout=5)
+                    except HTTPError as error:
+                        assert error.code == status
+                    else:
+                        raise AssertionError("Invalid local AI request was accepted")
             finally:
                 process.terminate()
 

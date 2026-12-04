@@ -183,3 +183,28 @@ test('source review rejects bad line IDs, keeps employer headings and blocks a s
   form.elements.description.value='New vacancy';
   assert.equal(context.reviewedCvSources(),false);
 });
+
+test('local Qwen offers suggestions without confirming them and the hosted demo does not call it', async () => {
+  const elements = new Proxy({}, {get(target,id){return target[id] ??= mockLanguageField();}});
+  elements['draft-form'].elements={description:{value:'Coordinate releases'}};
+  elements['ai-experience'].value='Example Studio\nCoordinated releases';
+  const calls=[];
+  const request=async (url,options)=>{
+    calls.push({url,options});
+    return {ok:true,json:async()=>options.method==='POST'?
+      {required:[1],optional:[],heading:[1],fact:[2]}:{available:true}};
+  };
+  const globals={$:id=>elements[id],node:mockLanguageField,fetch:request,Option:class {}};
+  runInContext(sourceReviewScript,createContext({...globals,location:{hostname:'demo.example.test'}}));
+  assert.equal(calls.length,0);
+
+  const local=createContext({...globals,location:{hostname:'localhost'}});
+  runInContext(sourceReviewScript,local);
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(elements['suggest-local-cv-sources'].hidden,false);
+  elements['start-cv-source-review'].onclick();
+  await elements['suggest-local-cv-sources'].onclick();
+  assert.equal(calls[1].options.method,'POST');
+  assert.match(elements['cv-source-response'].value,/"heading":\[1\]/);
+  assert.equal(local.reviewedCvSources(),false);
+});

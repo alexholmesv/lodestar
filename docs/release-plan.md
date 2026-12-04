@@ -159,6 +159,8 @@ Start with a local model in the personal edition. Show the model size before its
 - **CV data.** Show the provider and exactly what will be sent before the user requests a rewrite. Send only the job requirements and verified experience needed for the draft. Keep contact details and unrelated records local. Before release, document the lawful basis, retention and deletion, provider roles, applicable processing agreements and transfer safeguards. The user reviews the output before using it. [GDPR, Articles 5, 6, 13, 28, 32 and 44](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
 - **Optional top-ups.** If we offer them, sell Lodestar rewrites under the applicable provider terms. Keep provider credentials on the server. Verify payments, prevent duplicate charges or credit grants, and enforce user quotas and a total spending ceiling. Review buyer disclosures, refund rules and taxes for the intended markets before accepting payments.
 
+The portable launcher can now request source selections from local Qwen on demand. A clean macOS ZIP test confirmed the expected IDs on a structured fictional fixture. In a prose stress case, Qwen misclassified context as a requirement and a whole line could not represent a heading and fact together. Keep the confirmation step and the copy-and-paste drafting flow. Next, test more pasted layouts and connect local clarification after the user confirms the source selections.
+
 ## Security testing
 
 - Verify that signed-out requests cannot read or change private records. Use isolated accounts and fictional data to check ownership, same-origin writes, and non-cacheable responses. Review Gmail callback state, token storage and revocation without sending real mail.

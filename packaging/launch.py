@@ -1,10 +1,14 @@
 """Serve the extracted Lodestar package on this computer and open it in a browser."""
 
 import argparse
+from http.client import HTTPException
+import json
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import webbrowser
+
+from local_ai import MAX_REQUEST_BYTES, ROUTE, suggest_sources, validate_sources
 
 HOST = "127.0.0.1"
 DEFAULT_PORT = 8000
@@ -29,6 +33,51 @@ class WorkspaceHandler(SimpleHTTPRequestHandler):
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Referrer-Policy", "no-referrer")
         super().end_headers()
+
+    def json_reply(self, status, payload):
+        """Return local AI responses without caching source selections."""
+        body = json.dumps(payload).encode()
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_GET(self):
+        if self.path == ROUTE:
+            self.json_reply(200, {"available": True})
+        else:
+            super().do_GET()
+
+    def do_POST(self):
+        """Allow only the launcher's own browser origin to request suggestions."""
+        if self.path != ROUTE:
+            self.send_error(404)
+            return
+        origin = "http://" + self.headers["Host"].lower()
+        if (self.headers.get("Origin") != origin or
+                self.headers.get_content_type() != "application/json"):
+            self.json_reply(403, {"error": "Open the local Lodestar workspace to use Qwen."})
+            return
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+            if not 0 < length <= MAX_REQUEST_BYTES:
+                raise ValueError("The source review request is too large or empty.")
+            data = validate_sources(json.loads(self.rfile.read(length)))
+        except (ValueError, UnicodeError):
+            self.json_reply(400, {"error": "Use a vacancy and CV excerpt with up to 200 lines each."})
+            return
+        try:
+            result = suggest_sources(data)
+        except RuntimeError as error:
+            self.json_reply(503, {"error": str(error)})
+        except (HTTPException, OSError):
+            self.json_reply(503, {"error": "Start Ollama on this computer and try again."})
+        except (ValueError, TypeError, KeyError, AttributeError):
+            self.json_reply(502, {"error": "Qwen returned an incomplete source review. Retry or select the lines yourself."})
+        else:
+            self.json_reply(200, result)
 
     def list_directory(self, path):
         self.send_error(404)

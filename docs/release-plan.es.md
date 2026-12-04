@@ -101,6 +101,8 @@ Empieza con un modelo local en la edición personal. Indica el tamaño antes de 
 
 En el flujo de copiar y pegar se pueden cargar las preguntas de la IA. Hay que responder a cada una u omitir el dato antes de copiar la instrucción actualizada. Las respuestas confirmadas se pueden reutilizar. Hacer todo el intercambio dentro de Lodestar queda pendiente de la conexión con un modelo. Chrome en ordenador permite guardar un PDF con texto seleccionable para sistemas de escritura que la fuente integrada no admite. Quedan pendientes los adjuntos automáticos en esos casos y la comprobación en otros navegadores.
 
+El iniciador local ya puede pedir a Qwen que sugiera qué líneas revisar. Una prueba con un ZIP recién extraído en macOS devolvió los identificadores esperados para un caso ficticio estructurado. En un caso escrito en párrafos, Qwen confundió contexto con requisitos y una sola línea no pudo representar un encabezado y un dato a la vez. Se mantienen la confirmación y la redacción mediante copiar y pegar. El siguiente paso es probar más formatos y conectar las preguntas del modelo local después de que se confirmen las fuentes.
+
 ## Pruebas de seguridad
 
 - Comprueba que sin iniciar sesión no se puede leer ni modificar información privada. Usa cuentas separadas y datos ficticios para comprobar la propiedad de los datos, las escrituras desde el mismo origen y las respuestas sin caché. Revisa la seguridad de la conexión de Gmail, el almacenamiento de los tokens y su revocación sin enviar correos reales.

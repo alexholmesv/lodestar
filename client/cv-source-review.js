@@ -183,3 +183,38 @@ $('cancel-cv-sources').onclick=()=>{
  clearCvSourceReview();
  $('start-cv-source-review').focus();
 };
+
+
+// Detect the packaged launcher only on this computer. The hosted demo skips this request.
+if(typeof fetch==='function'&&['localhost','127.0.0.1'].includes(globalThis.location?.hostname)){
+ const route='/api/local-ai/source-review';
+ const suggest=$('suggest-local-cv-sources');
+ fetch(route,{cache:'no-store'}).then(response=>response.ok?response.json():null).then(info=>{
+  suggest.hidden=info?.available!==true;
+ }).catch(()=>{});
+ suggest.onclick=async()=>{
+  const review=cvSourceReview;
+  if(!review||!sameCvSources(review.snapshot)){
+   $('cv-source-status').textContent='Source text changed. Start the review again.';
+   return;
+  }
+  suggest.disabled=true;
+  $('cv-source-status').textContent='Qwen is checking the source lines on this computer…';
+  try{
+   const body=Object.fromEntries(Object.entries(review.snapshot).map(([key,text])=>
+    [key,Object.fromEntries(numberedCvLines(text))]));
+   const response=await fetch(route,{
+    method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)
+   });
+   const result=await response.json();
+   if(cvSourceReview!==review||!sameCvSources(review.snapshot))return;
+   if(!response.ok)throw Error(result.error||'Local suggestions were unavailable.');
+   const suggestions=JSON.stringify(result);
+   parseCvSourceSuggestions(suggestions,review.rows);
+   $('cv-source-response').value=suggestions;
+   $('cv-source-status').textContent='Qwen suggestions are ready. Choose Load suggestions and check the selections.';
+  }catch(error){
+   if(cvSourceReview===review&&sameCvSources(review.snapshot))$('cv-source-status').textContent=error.message;
+  }finally{suggest.disabled=false;}
+ };
+}
