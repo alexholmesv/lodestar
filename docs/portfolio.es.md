@@ -2,9 +2,9 @@
 
 **Un espacio de búsqueda de empleo local de Alexander Holmes, gestor de proyectos tecnológicos**
 
-Echo de menos la época en que cualquiera podía crear algo útil y compartirlo en internet con quien lo necesitara. Hoy, demasiadas herramientas de uso cotidiano quedan detrás de un muro de pago. Creé Lodestar con aquel espíritu. Cualquiera puede usarlo gratis, porque creo que las personas deberían poder automatizar sus propias tareas sin tener que pagar por ello.
+Echo de menos la época en que cualquiera podía crear algo útil y compartirlo en internet. La IA facilita hacer una herramienta para uso propio, pero buscar trabajo ya ocupa bastante tiempo como para tener que crear y mantener una aplicación. Yo dediqué ese tiempo a Lodestar para que cualquiera pueda usarlo gratis.
 
-Lodestar nació de mi propia búsqueda de empleo. Quería dedicar menos tiempo a seguir ofertas y preparar documentos sin perder el control sobre lo que enviaba. Un correo escrito con prisas, un CV con errores o una avalancha de candidaturas hacen perder tiempo y pueden dañar relaciones. A mí ya me ayuda. Si a alguien más le devuelve tiempo durante su búsqueda, para mí ya es un logro.
+Empecé por lo que más tiempo me quitaba en mi propia búsqueda: seguir ofertas, comprobar datos y preparar cada candidatura. Quería crear algo que otras personas pudieran usar y que alguien más pudiera mantener. Si Lodestar le devuelve tiempo a alguien durante su búsqueda, para mí ya es un logro.
 
 ## Cómo dirigí el desarrollo
 

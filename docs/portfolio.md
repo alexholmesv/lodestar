@@ -2,9 +2,9 @@
 
 **A local job-search workspace by Alexander Holmes, Technical Project Manager**
 
-I miss the internet where someone could build a useful tool and share it with anyone who needed it. Too many everyday tools now sit behind paywalls. I built Lodestar in that older spirit. It’s free for anyone to use because I believe people should be able to automate their own work without paying for the privilege.
+I miss the internet where someone could build a useful tool and share it with anyone who needed it. AI makes it easier to build something for yourself, but job seekers already have enough work without having to build and maintain their own software. I put in that time so anyone can use Lodestar for free.
 
-Lodestar grew out of my own job search. I wanted to spend less time tracking vacancies and preparing documents while keeping control over what I sent. A rushed email, an inaccurate CV or a flood of applications can waste recruiters’ time and damage relationships. Lodestar already helps me. If it gives someone else time back in their search, that’s a win.
+I started with the parts of my own search that took the most time: tracking vacancies, checking facts and preparing each application. I wanted something other people could use and another developer could maintain. If Lodestar gives someone time back in their search, that’s a win.
 
 ## How I led the build
 
