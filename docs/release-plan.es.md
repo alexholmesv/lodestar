@@ -117,6 +117,12 @@ Cuando Qwen solo pudo elegir identificadores de datos aprobados, seleccionó el 
 
 La edición local ya ordena los datos elegidos por la persona candidata con Qwen. El navegador comprueba el orden y prepara el texto para copiar a partir de los datos seleccionados, sin reescribirlos. En la prueba del ZIP, el dato en francés sobre la implantación quedó primero. Quedan pendientes la redacción completa de los documentos y la integración de las respuestas revisadas.
 
+### Instalación guiada y mantenimiento pendiente
+
+El ZIP abre un asistente en inglés y español si faltan Ollama o Qwen. Explica las dependencias, abre las descargas oficiales y gestiona la descarga del modelo con progreso y reintento. El siguiente hito es un instalador nativo firmado que incluya el entorno del iniciador y abra la configuración admitida de Ollama. Hay que probarlo en instalaciones limpias de macOS y Windows, con y sin IA, con descargas interrumpidas y al actualizar espacios de trabajo existentes.
+
+La revisión técnica deja tres tareas pendientes. Haz explícitas las dependencias del navegador, automatiza las pruebas de los flujos principales en Chrome y actualiza la arquitectura y el inventario de dependencias al cambiar los paquetes. Completa las pruebas de acceso a la instalación privada y la revocación de Gmail antes de publicar.
+
 ## Pruebas de seguridad
 
 - Comprueba que sin iniciar sesión no se puede leer ni modificar información privada. Usa cuentas separadas y datos ficticios para comprobar la propiedad de los datos, las escrituras desde el mismo origen y las respuestas sin caché. Revisa la seguridad de la conexión de Gmail, el almacenamiento de los tokens y su revocación sin enviar correos reales.

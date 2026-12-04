@@ -30,6 +30,8 @@ The Kotodama Familiar is the portfolio demo and uses fictional records. A downlo
 
 Extract the ZIP before opening Lodestar. In the extracted folder, double-click **Open Lodestar.command** on Mac or **Open Lodestar.cmd** on Windows. The launcher opens the app in your browser. Leave the launcher window open while you use Lodestar. If the launcher asks for Python, install [Python 3](https://www.python.org/downloads/) and try again.
 
+If setup is needed, Lodestar checks what is installed, explains the Python or Ollama step, and downloads the optional Qwen model after you choose **Download Qwen**. You can continue without local AI and return from **Set up local AI**.
+
 The launcher keeps the same local address so your workspace is there when you reopen it in the same browser profile. Use **Export backup** before clearing browser data or moving to a different computer.
 
 Developers can build the ZIP with `python3 packaging/build.py dist/Lodestar.zip` and check it with `python3 packaging/check.py`.

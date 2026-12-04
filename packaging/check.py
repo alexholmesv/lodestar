@@ -9,9 +9,61 @@ from urllib.request import Request, urlopen
 from zipfile import ZipFile
 
 from build import package
+from setup_runtime import MODEL, SETUP_ROUTE, download_model, setup_status, update_job
+from unittest.mock import patch
+
+
+
+def check_model_download():
+    """Exercise progress, completion and failure without fetching a real model."""
+    class FakeConnection:
+        def __init__(self, *args, **kwargs):
+            self.status = 200
+            self.lines = iter([
+                b'{"digest":"fake","completed":50,"total":100}\n',
+                b'{"status":"success"}\n',
+            ])
+
+        def request(self, method, path, body, headers):
+            assert (method, path) == ("POST", "/api/pull")
+            assert MODEL in body and "insecure" not in body
+
+        def getresponse(self):
+            return self
+
+        def readline(self, limit):
+            return next(self.lines, b"")
+
+        def close(self):
+            pass
+
+    with patch("setup_runtime.HTTPConnection", FakeConnection), patch(
+        "setup_runtime.update_job", wraps=update_job
+    ) as progress:
+        download_model()
+        assert progress.call_args_list[0].args == ("downloading", 50)
+        assert progress.call_args_list[-1].args == ("idle",)
+    class StoppedConnection(FakeConnection):
+        def request(self, *args, **kwargs):
+            raise OSError("Not running")
+
+    with patch("setup_runtime.HTTPConnection", StoppedConnection):
+        assert setup_status()["phase"] == "runtime"
+    class FailedDownload(FakeConnection):
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, **kwargs)
+            self.lines = iter([b'{"error":"fake interrupted download"}\n'])
+
+    with patch("setup_runtime.HTTPConnection", FailedDownload), patch(
+        "setup_runtime.update_job", wraps=update_job
+    ) as progress:
+        download_model()
+        assert progress.call_args.args == ("failed",)
+    update_job("idle")
 
 
 def main():
+    check_model_download()
     with TemporaryDirectory() as work:
         root = Path(work)
         archive = root / "Lodestar.zip"
@@ -50,6 +102,11 @@ def main():
                 with urlopen(route, timeout=5) as response:
                     assert response.headers["Cache-Control"] == "no-store"
                     assert b'"available": true' in response.read()
+                with urlopen(address + SETUP_ROUTE.lstrip("/"), timeout=5) as response:
+                    assert response.headers["Cache-Control"] == "no-store"
+                    assert b'"phase"' in response.read()
+                with urlopen(address + "setup-local.html", timeout=5) as response:
+                    assert b"setup-model" in response.read()
                 for endpoint in (route, address + "api/local-ai/clarify", address + "api/local-ai/rank-evidence"):
                     for headers, status in (
                         ({"Origin": "https://example.test", "Content-Type": "application/json"}, 403),
@@ -62,6 +119,17 @@ def main():
                             assert error.code == status
                         else:
                             raise AssertionError("Invalid local AI request was accepted")
+                setup_url = address + SETUP_ROUTE.lstrip("/")
+                for headers, body, status in (
+                    ({"Origin": "https://example.test", "Content-Type": "application/json"}, b'{}', 403),
+                    ({"Origin": address.rstrip("/"), "Content-Type": "application/json"}, b'{"model":"other"}', 400),
+                ):
+                    try:
+                        urlopen(Request(setup_url, data=body, headers=headers), timeout=5)
+                    except HTTPError as error:
+                        assert error.code == status
+                    else:
+                        raise AssertionError("Invalid installer request was accepted")
             finally:
                 process.terminate()
 

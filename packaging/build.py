@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 APP_FILES = ("index.html",)
 ASSET_SUFFIXES = {".html", ".js", ".css"}
 HELPER_SUFFIXES = ASSET_SUFFIXES | {".json", ".md"}
-LAUNCH_FILES = ("launch.py", "local_ai.py", "Open Lodestar.command", "Open Lodestar.cmd")
+LAUNCH_FILES = ("launch.py", "local_ai.py", "setup_runtime.py", "setup-local.html", "setup-local.js", "Open Lodestar.command", "Open Lodestar.cmd")
 
 
 def package(output):

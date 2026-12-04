@@ -188,6 +188,12 @@ When limited to choosing from approved fact IDs, Qwen selected the relevant fact
 
 The personal edition now ranks user-selected evidence with local Qwen. The browser validates the returned order and assembles the copyable result from the exact selected facts. The clean ZIP check placed the relevant French deployment fact first. Generating complete documents from that evidence and integrating reviewed answers into those documents remain open.
 
+### Guided installation and maintenance follow-up
+
+The portable ZIP now opens a bilingual guided setup when the local runtime or Qwen is missing. It explains the dependencies, opens official installer downloads, and manages the model download with progress and retry. A signed native package that ships its launcher runtime and starts the supported Ollama setup is the next installer milestone. Verify it from clean macOS and Windows systems, including optional AI, interrupted downloads, restart, and upgrade with existing workspace data.
+
+The engineering review also leaves three separate items in scope. Make browser dependencies explicit to remove hidden load-order coupling, add automated Chrome coverage for the main workflows, and update the architecture and dependency notes as the packages change. Finish the private ownership and Gmail revocation checks before public release.
+
 ## Security testing
 
 - Verify that signed-out requests cannot read or change private records. Use isolated accounts and fictional data to check ownership, same-origin writes, and non-cacheable responses. Review Gmail callback state, token storage and revocation without sending real mail.

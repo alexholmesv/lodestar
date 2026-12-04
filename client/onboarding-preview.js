@@ -124,6 +124,7 @@ const setupLanguagePickers = Object.fromEntries([
 function renderPreview(focus = false) {
   const copy = onboardingCopy[language.value];
   document.documentElement.lang = language.value;
+  element('local-ai-setup-link').textContent = language.value === 'es' ? 'Configurar IA local' : 'Set up local AI';
   element('privacy-title').textContent = copy['privacy-open'];
   for (const id of copyIds) element(id).textContent = copy[id];
   for (const [key,{id,picker}] of Object.entries(setupLanguagePickers)) {
@@ -218,3 +219,11 @@ privacyLink.addEventListener('click', () => privacyDialog.showModal());
 privacyDialog.addEventListener('close', () => privacyLink.focus());
 
 renderPreview();
+
+
+// Offer the setup wizard only when the personal launcher serves it.
+if(!hostedDemo&&typeof fetch==='function'){
+ fetch('/api/local-ai/setup',{cache:'no-store'}).then(response=>response.ok?response.json():null).then(info=>{
+  if(info?.phase)element('local-ai-setup-link').hidden=false;
+ }).catch(()=>{});
+}

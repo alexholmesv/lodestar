@@ -13,6 +13,8 @@ from local_ai import (
     validate_clarification, validate_reviewed_sources, validate_sources,
 )
 
+from setup_runtime import SETUP_ROUTE, begin_model_download, setup_status
+
 LOCAL_AI_ROUTES = {
     ROUTE: (validate_sources, suggest_sources),
     CLARIFY_ROUTE: (validate_clarification, suggest_questions),
@@ -54,14 +56,16 @@ class WorkspaceHandler(SimpleHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
-        if self.path == ROUTE:
+        if self.path == SETUP_ROUTE:
+            self.json_reply(200, setup_status())
+        elif self.path == ROUTE:
             self.json_reply(200, {"available": True, "clarification": True, "evidenceRanking": True})
         else:
             super().do_GET()
 
     def do_POST(self):
         """Allow only the launcher's own browser origin to request suggestions."""
-        if self.path not in LOCAL_AI_ROUTES:
+        if self.path != SETUP_ROUTE and self.path not in LOCAL_AI_ROUTES:
             self.send_error(404)
             return
         origin = "http://" + self.headers["Host"].lower()
@@ -69,7 +73,7 @@ class WorkspaceHandler(SimpleHTTPRequestHandler):
                 self.headers.get_content_type() != "application/json"):
             self.json_reply(403, {"error": "Open the local Lodestar workspace to use Qwen."})
             return
-        validate, run_model = LOCAL_AI_ROUTES[self.path]
+        validate, run_model = (validate_setup_request, lambda _: begin_model_download()) if self.path == SETUP_ROUTE else LOCAL_AI_ROUTES[self.path]
         try:
             length = int(self.headers.get("Content-Length", "0"))
             if not 0 < length <= MAX_REQUEST_BYTES:
@@ -94,6 +98,13 @@ class WorkspaceHandler(SimpleHTTPRequestHandler):
         return None
 
 
+def validate_setup_request(data):
+    """Accept an empty object, without model names, commands or file paths."""
+    if data != {}:
+        raise ValueError("Unexpected setup options")
+    return data
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=DEFAULT_PORT)
@@ -111,7 +122,8 @@ def main():
         address = f"http://localhost:{server.server_port}/"
         print(f"Lodestar is running at {address} Keep this window open while you use it.", flush=True)
         if not args.no_browser:
-            webbrowser.open(address)
+            page = "" if setup_status()["phase"] == "ready" else "setup-local.html?launch=1"
+            webbrowser.open(address + page)
         try:
             server.serve_forever()
         except KeyboardInterrupt:
