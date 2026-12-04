@@ -59,7 +59,7 @@ def call_local_model(data, instructions, schema, *, max_tokens):
                            {"Content-Type": "application/json"})
         response = connection.getresponse()
         if response.status == 404:
-            raise RuntimeError(f"Install {MODEL} in Ollama, then try again.")
+            raise RuntimeError("Download the AI model from Set up local AI, then try again.")
         if response.status != 200:
             raise RuntimeError("Ollama could not generate suggestions. Check that the local model is running.")
         raw = response.read(MAX_REPLY_BYTES + 1)

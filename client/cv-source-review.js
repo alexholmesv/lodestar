@@ -204,7 +204,7 @@ if(typeof fetch==='function'&&['localhost','127.0.0.1'].includes(globalThis.loca
    return;
   }
   suggest.disabled=true;
-  $('cv-source-status').textContent='Qwen is checking the source lines on this computer…';
+  $('cv-source-status').textContent='Checking the source lines on this computer…';
   try{
    const body=Object.fromEntries(Object.entries(review.snapshot).map(([key,text])=>
     [key,Object.fromEntries(numberedCvLines(text))]));
@@ -217,7 +217,7 @@ if(typeof fetch==='function'&&['localhost','127.0.0.1'].includes(globalThis.loca
    const suggestions=JSON.stringify(result);
    parseCvSourceSuggestions(suggestions,review.rows);
    $('cv-source-response').value=suggestions;
-   $('cv-source-status').textContent='Qwen suggestions are ready. Choose Load suggestions and check the selections.';
+   $('cv-source-status').textContent='AI suggestions are ready. Choose Load suggestions and check the selections.';
   }catch(error){
    if(cvSourceReview===review&&sameCvSources(review.snapshot))$('cv-source-status').textContent=error.message;
   }finally{suggest.disabled=false;}

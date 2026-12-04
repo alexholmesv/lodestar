@@ -31,7 +31,7 @@ function localizeInterviewFeedback() {
  const labels = {
   'interview-answer-title': 'Practica tu respuesta',
   'interview-answer-label': 'Tu respuesta',
-  'interview-answer-rate': 'Valorar con Qwen local',
+  'interview-answer-rate': 'Valorar con IA',
   'interview-answer-rubric': 'Pertinencia, estructura, acciones y resultado. Cada criterio vale de 0 a 2. La valoración sirve para practicar.',
   'interview-answer-scale': '0 = ausente · 1 = parcial · 2 = claro y concreto'
  };
@@ -102,7 +102,7 @@ interviewAnswerForm.onsubmit = async event => {
  answerRatingRequest = request;
  interviewRatingButton.disabled = true;
  $('interview-answer-results').replaceChildren();
- interviewRatingStatus.textContent = interviewText('Qwen is reviewing your answer…', 'Qwen está revisando tu respuesta…');
+ interviewRatingStatus.textContent = interviewText('Reviewing your answer…', 'Revisando tu respuesta…');
  try {
   const response = await fetch('/api/local-ai/interview-feedback', {
    method: 'POST', headers: {'Content-Type': 'application/json'}, signal: request.signal,
@@ -115,8 +115,8 @@ interviewAnswerForm.onsubmit = async event => {
   if (answerRatingRequest !== request || !interviewPrepDialog.open) return;
   interviewRatingStatus.textContent = error.message === 'launcher'
    ? interviewText('Open Lodestar using its launcher to get feedback.', 'Abre Lodestar con el iniciador para obtener una valoración.')
-   : interviewText('Qwen could not rate this answer. Check Ollama and try again.',
-    'Qwen no ha podido valorar la respuesta. Comprueba Ollama y vuelve a intentarlo.');
+   : interviewText('Could not rate this answer. Check your local AI setup and try again.',
+    'No se ha podido valorar la respuesta. Comprueba la configuración de la IA local y vuelve a intentarlo.');
  } finally {
   if (answerRatingRequest === request) {
    answerRatingRequest = null;

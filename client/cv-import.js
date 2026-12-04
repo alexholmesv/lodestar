@@ -5,10 +5,10 @@ const cvImportRoute = '/api/local-ai/import-cv';
 const cvImportMaxBytes = 2 * 1024 * 1024;
 const cvImportSpanish = {
  'cv-import-heading': 'Importar CV',
- 'cv-import-help': 'Qwen lee el CV en este ordenador y propone datos del perfil, experiencia y formación para revisar.',
+ 'cv-import-help': 'La IA local lee tu CV y propone datos de perfil, experiencia y formación para que los revises.',
  'cv-import-file-label': 'Archivo del CV (Word, PDF o texto, hasta 2 MB)',
  'cv-import-paste-label': 'Pegar el texto del CV',
- 'cv-import-run': 'Leer con Qwen en local',
+ 'cv-import-run': 'Leer CV con IA',
  'cv-import-setup': 'Configurar IA local',
  'cv-import-source-label': 'Consultar el texto del CV'
 };
@@ -31,7 +31,7 @@ async function cvImportRequest(file, pastedText) {
 function previewCvImport(result) {
  if (typeof result?.text !== 'string' || !result.text.trim() || result.text.length > 12000 ||
      !result.profile || !result.history || !validProfileHistory(result.history)) {
-  throw Error('Qwen did not return a readable CV review.');
+  throw Error('The CV suggestions could not be read.');
  }
  stageProfileImport(result.profile, result.history);
  pendingCvText = result.text;
@@ -45,7 +45,7 @@ async function requestCvImport() {
  if (!token) return;
  const status = $('cv-import-status');
  const spanish = previewSetup?.profile.locale === 'es';
- status.textContent = spanish ? 'Qwen está leyendo el CV en este ordenador…' : 'Qwen is reading the CV on this computer…';
+ status.textContent = spanish ? 'Leyendo el CV en este ordenador…' : 'Reading your CV on this computer…';
  try {
   const request = await cvImportRequest($('cv-import-file').files[0], $('cv-import-paste').value);
   if (activeProfileImport !== token) return;

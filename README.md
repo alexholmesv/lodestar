@@ -30,7 +30,7 @@ Lodestar is a downloadable web app. GitHub Releases will provide the versioned Z
 
 Extract the ZIP before opening Lodestar. In the extracted folder, double-click **Open Lodestar.command** on Mac or **Open Lodestar.cmd** on Windows. The launcher opens the app in your browser. Leave the launcher window open while you use Lodestar. If the launcher asks for Python, install [Python 3](https://www.python.org/downloads/) and try again.
 
-If setup is needed, Lodestar checks what is installed, explains the Python or Ollama step, and downloads the optional Qwen model after you choose **Download Qwen**. You can continue without local AI and return from **Set up local AI**.
+If setup is needed, Lodestar checks what is installed, explains the Python or Ollama step, and downloads the optional model after you choose **Download AI model**. You can continue without local AI and return from **Set up local AI**.
 
 The launcher saves the workspace to SQLite in your user data folder. Safari and Chrome can reopen the same saved workspace on this computer when you choose the same workspace mode. Use **Export backup** before clearing browser data or moving to a different computer.
 

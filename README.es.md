@@ -30,7 +30,7 @@ Lodestar es una aplicación web descargable. El ZIP de cada versión se publicar
 
 Descomprime el ZIP antes de abrir Lodestar. En la carpeta descomprimida, haz doble clic en **Open Lodestar.command** en Mac o en **Open Lodestar.cmd** en Windows. El iniciador abre la aplicación en el navegador. Deja abierta la ventana del iniciador mientras uses Lodestar. Si te pide Python, instala [Python 3](https://www.python.org/downloads/) y vuelve a intentarlo.
 
-Si hace falta configurar algo, Lodestar comprueba qué está instalado, explica cómo instalar Python u Ollama y descarga el modelo opcional Qwen cuando pulses **Descargar Qwen**. Puedes continuar sin IA local y volver desde **Configurar IA local**.
+Si hace falta configurar algo, Lodestar comprueba qué está instalado, explica cómo instalar Python u Ollama y descarga el modelo opcional cuando pulses **Descargar modelo de IA**. Puedes continuar sin IA local y volver desde **Configurar IA local**.
 
 El iniciador guarda el espacio de trabajo en SQLite, en la carpeta de datos de tu usuario. Safari y Chrome pueden abrir el mismo espacio en este ordenador al elegir la misma modalidad. Usa **Export backup** antes de borrar los datos del navegador o cambiar de ordenador.
 

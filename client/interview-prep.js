@@ -17,7 +17,7 @@ function localizeInterviewPrep() {
   'interview-prep-evidence-label': 'Ejemplos de tu experiencia confirmada (opcional)',
   'interview-prep-hint': 'Incluye un ejemplo por línea. Usa solo hechos que puedas explicar en la entrevista.',
   'interview-prep-use-cv': 'Traer ejemplos del CV aprobado',
-  'interview-prep-generate': 'Preparar con Qwen local',
+  'interview-prep-generate': 'Generar preguntas',
   'interview-prep-copy': 'Copiar resumen para practicar',
   'interview-prep-output-label': 'Resumen para practicar'
  };
@@ -56,13 +56,13 @@ function openInterviewPrep(job, round) {
 // Render a fixed preview for the fictional role without making model or network requests.
 function showInterviewDemo(job, round) {
  if (job.id !== fictionalInterviewJobId || !['demo-interview-intro','demo-interview-panel'].includes(round.id)) {
-  $('interview-prep-status').textContent = interviewText('Local Qwen is available in the downloadable edition.',
-   'Qwen local está disponible en la edición descargable.');
+  $('interview-prep-status').textContent = interviewText('Local AI is available in the downloadable edition.',
+   'La IA local está disponible en la edición descargable.');
   return;
  }
  const intro = round.id === 'demo-interview-intro';
- $('interview-prep-status').textContent = interviewText('Fictional practice example. The personal edition can generate questions with local Qwen.',
-  'Ejemplo ficticio de práctica. La edición personal puede generar preguntas con Qwen local.');
+ $('interview-prep-status').textContent = interviewText('Fictional practice example. The personal edition can generate questions with local AI.',
+  'Ejemplo ficticio de práctica. La edición personal puede generar preguntas con IA local.');
  const question = intro
   ? interviewText('How have you coordinated a release across teams?','¿Cómo has coordinado un lanzamiento entre distintos equipos?')
   : interviewText('How would you handle a change in priorities just before release?','¿Cómo gestionarías un cambio de prioridades justo antes de un lanzamiento?');
@@ -126,7 +126,7 @@ interviewPrepForm.onsubmit = async event => {
  $('interview-prep-generate').disabled = true;
  $('interview-prep-results').replaceChildren();
  interviewPracticeBrief = '';
- status.textContent = interviewText('Preparing questions with Qwen…','Qwen está preparando las preguntas…');
+ status.textContent = interviewText('Generating practice questions…','Generando preguntas de práctica…');
  try {
   const response = await fetch('/api/local-ai/interview-prep', {
    method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(brief), signal: request.signal
@@ -147,8 +147,8 @@ interviewPrepForm.onsubmit = async event => {
  } catch (error) {
   if (interviewPrepRequest !== request || !interviewPrepDialog.open) return;
   status.textContent = error.message === 'launcher'
-   ? interviewText('Open Lodestar using its launcher to use Qwen.', 'Abre Lodestar con el iniciador para usar Qwen.')
-   : interviewText('Check that Ollama and Qwen are running, then try again.', 'Comprueba que Ollama y Qwen estén en marcha y vuelve a intentarlo.');
+   ? interviewText('Open Lodestar with its launcher to use local AI.', 'Abre Lodestar con el iniciador para usar la IA local.')
+   : interviewText('Check your local AI setup and try again.', 'Comprueba la configuración de la IA local y vuelve a intentarlo.');
  } finally {
   if (interviewPrepRequest === request) {
    interviewPrepRequest = null;

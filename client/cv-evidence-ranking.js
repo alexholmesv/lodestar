@@ -22,7 +22,7 @@ function clearRankedCvResult(){
 function formatRankedCvEvidence(evidence,order){
  if(!Array.isArray(order)||order.length!==evidence.length||new Set(order).size!==order.length||
     order.some(index=>!Number.isInteger(index)||index<0||index>=evidence.length)){
-  throw Error('Qwen returned an incomplete evidence order. Try again.');
+  throw Error('The AI returned an incomplete evidence order. Try again.');
  }
  return order.map(index=>{
   const {project,fact}=evidence[index];
@@ -80,7 +80,7 @@ $('run-local-cv-ranking').onclick=async()=>{
  const run=$('run-local-cv-ranking');
  run.disabled=true;
  clearRankedCvResult();
- status.textContent='Qwen is ranking your approved evidence on this computer…';
+ status.textContent='Prioritising your approved evidence on this computer…';
  try{
   const response=await fetch('/api/local-ai/rank-evidence',{
    method:'POST',headers:{'Content-Type':'application/json'},

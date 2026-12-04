@@ -115,7 +115,7 @@ class WorkspaceHandler(SimpleHTTPRequestHandler):
         except (HTTPException, OSError):
             self.json_reply(503, {"error": "Start Ollama on this computer and try again."})
         except (ValueError, TypeError, KeyError, AttributeError):
-            self.json_reply(502, {"error": "Qwen returned an incomplete review. Try again or use the copy-and-paste prompt."})
+            self.json_reply(502, {"error": "The local AI returned an incomplete result. Try again or use the copy-and-paste prompt."})
         else:
             self.json_reply(200, result)
 

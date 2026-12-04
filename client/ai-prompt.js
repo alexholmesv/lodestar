@@ -184,7 +184,7 @@ askLocalCvQuestions.onclick=async()=>{
   return;
  }
  askLocalCvQuestions.disabled=true;
- status.textContent='Qwen is checking the confirmed sources on this computer…';
+ status.textContent='Checking the confirmed sources on this computer…';
  try{
   const response=await fetch('/api/local-ai/clarify',{
    method:'POST',headers:{'Content-Type':'application/json'},
@@ -194,14 +194,14 @@ askLocalCvQuestions.onclick=async()=>{
   if(reviewedCvSources()!==sources)return;
   if(!response.ok)throw Error(result.error||'Local clarification was unavailable.');
   if(Array.isArray(result.questions)&&!result.questions.length){
-   status.textContent='Qwen did not suggest questions. Check the selected requirements before copying the drafting prompt.';
+   status.textContent='No questions were suggested. Check the selected requirements before copying the drafting prompt.';
    return;
   }
   const questions=readAiQuestions(JSON.stringify(result));
   const requirements=result.requirements;
   if(!questions||!Array.isArray(requirements)||requirements.length!==questions.length||
      requirements.some(requirement=>!sources.required.includes(requirement))){
-   throw Error('Qwen returned an unreadable question list.');
+   throw Error('The AI returned an unreadable question list.');
   }
   status.textContent='Check the clarification questions below.';
   appendCvQuestions(questions,requirements);
@@ -264,7 +264,7 @@ $('copy-ai-prompt').onclick=async()=>{
  const regions=$('ai-regions').value.trim().slice(0,160)||form.elements.market?.value||'';
  const sourceReview=reviewedCvSources();
  if(askLocalCvQuestions.disabled){
-  status.textContent='Wait for local Qwen to finish checking the sources.';
+  status.textContent='Wait for the local AI to finish checking the sources.';
   return;
  }
  if(sourceReview===false){
