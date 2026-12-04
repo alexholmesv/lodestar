@@ -10,6 +10,15 @@ Los nombres de los apartados se indican tal como aparecen en la interfaz.
 
 En la edición personal, después de elegir el puesto que buscas, pulsa **Importar CV y revisar datos**. Selecciona un CV en Word, texto o PDF con texto seleccionable de hasta 2 MB, o pega su contenido. Los PDF requieren `pdftotext` de Poppler. Una vez configurada la IA local, pulsa **Leer con Qwen en local**. Qwen propone datos de contacto, experiencia y formación. Abre **Consultar el texto del CV** para cotejar los datos, corrige o elimina lo que haga falta y confirma la revisión antes de guardar el perfil. El texto extraído se guarda como variante del CV y la extensión opcional de Chrome puede rellenar formularios con los datos confirmados. La importación está disponible en la edición personal. [Poppler](https://poppler.freedesktop.org/)
 
+**Importa la experiencia y la formación de LinkedIn.** Tras elegir el puesto que buscas, pulsa **Importar datos de LinkedIn**. También encontrarás esta opción en **CV library**.
+
+1. En un ordenador, abre LinkedIn y entra en **Yo → Ajustes y privacidad → Privacidad de datos → Descargar tus datos**.
+2. Selecciona los datos de puestos y formación y pulsa **Solicitar archivo**. Descarga el ZIP cuando LinkedIn te avise por correo.
+3. Arrastra el ZIP sin descomprimir a la zona de importación o selecciona el archivo. Si ya lo descomprimiste, puedes seleccionar `Positions.csv` y `Education.csv`.
+4. Revisa los nuevos registros en **Work and education for form autofill**. Corrige las fechas o los datos que falten, confirma la revisión y guarda el perfil. Puedes añadir tus datos de contacto y un resumen más adelante, antes de preparar una candidatura.
+
+La importación lee los puestos y estudios en tu ordenador sin utilizar IA ni conectar tu cuenta de LinkedIn. Admite un ZIP de hasta 10 MB o archivos CSV de hasta 512 KB cada uno. [Ayuda de LinkedIn para descargar tus datos](https://www.linkedin.com/help/linkedin/answer/a1339364)
+
 ## Consulta tu progreso
 
 En **Dashboard** puedes ver las ofertas guardadas que siguen abiertas, las candidaturas enviadas, las que llegaron a entrevista y las ofertas de contratación registradas. También muestra cuántos contactos de selección están pendientes, cuántos se han contactado y cuántos han respondido. Los recuentos se basan en fichas guardadas. Si escribes dos veces a la misma persona, solo se cuenta una vez. Para registrar una entrevista o una oferta de contratación, cambia la etapa de la candidatura. El hito se conserva al cerrar la ficha.

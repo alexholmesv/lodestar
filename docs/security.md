@@ -14,6 +14,7 @@ A job search can include your contact details, work history and private correspo
 | Use the Chrome helper | The extension uses the profile you paste. The fields you choose go into the form on the intended website. The website can read those fields once they are filled. |
 | Ask local Qwen for source suggestions | The personal launcher sends the vacancy and CV excerpt to Ollama on this computer when you click the button. The launcher accepts these requests from its own local browser origin and does not cache the response. |
 | Import a CV for autofill | The personal launcher extracts text on your computer and sends it to the local Ollama process. The document file is processed in memory. Confirm and save to keep the extracted text and reviewed facts in your local workspace. The Chrome helper receives them only through the autofill profile you choose to copy. |
+| Import a LinkedIn export | The personal launcher reads only the positions and education CSVs, even if the ZIP contains other data. It processes the file in memory and keeps only the entries you review and save to your workspace. This import uses neither LinkedIn sign-in nor AI. |
 | Use your own AI | Lodestar builds the prompt locally. Your AI provider receives the text you choose to paste into its tool. |
 | Use the private deployment | This workspace has server-side records and a separate Gmail connection. Access to those records and to Gmail is checked on the server. |
 

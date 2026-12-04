@@ -8,6 +8,15 @@ Choose **Try with sample data** to practise with fictional records, or enter you
 
 In the personal edition, choose **Import CV and review details** after setting your target role. Select a Word, plain-text or text-based PDF CV up to 2 MB, or paste its text. PDF import requires Poppler’s `pdftotext`. Choose **Read with local Qwen** after setting up local AI. Qwen suggests contact details and work and education history. Open **Read the source text** to compare the suggestions with your CV, correct or remove entries, and confirm the review before choosing **Save profile**. The app saves the extracted CV text as a CV variant and makes the confirmed history available to the optional Chrome helper. The hosted demo leaves CV import unavailable. [Poppler](https://poppler.freedesktop.org/)
 
+**Import work and education from LinkedIn.** After setting your target role, choose **Import LinkedIn export**. You can also find it in **CV library**.
+
+1. On a computer, open LinkedIn and go to **Me → Settings & Privacy → Data privacy → Download your data**.
+2. Select **Positions** and **Education**, then choose **Request archive**. When LinkedIn emails you, download the ZIP.
+3. Drop the unopened ZIP into the import area, or choose **Choose files**. You can also select the individual `Positions.csv` and `Education.csv` files if you already extracted them.
+4. Review the new rows under **Work and education for form autofill**. Fix any blank dates or missing details, confirm the review, then choose **Save profile**. You can fill in contact details and a short summary later, before preparing an application.
+
+The import reads work and education on your computer without AI or a LinkedIn connection. It accepts a ZIP up to 10 MB or individual CSV files up to 512 KB each. [LinkedIn download help](https://www.linkedin.com/help/linkedin/answer/a1339364)
+
 ## See your progress
 
 **Dashboard** shows open saved opportunities, applications submitted, applications that reached interview, and offers recorded. It also shows how many recruiters are still to contact, how many were contacted, and how many replied. Each count is based on saved records. For example, sending two messages to the same recruiter still counts as one recruiter contacted. To record an interview or offer, edit the opportunity stage. The dashboard retains that milestone when the opportunity closes.

@@ -1,6 +1,7 @@
 """Serve the extracted Lodestar package on this computer and open it in a browser."""
 
 import argparse
+import csv
 from http.client import HTTPException
 import json
 import sqlite3
@@ -10,6 +11,7 @@ from pathlib import Path
 import webbrowser
 
 import cv_import
+import linkedin_import
 from local_ai import (
     CLARIFY_ROUTE, MAX_REQUEST_BYTES, RANK_ROUTE, ROUTE, rank_evidence, suggest_questions, suggest_sources,
     validate_clarification, validate_reviewed_sources, validate_sources,
@@ -69,22 +71,26 @@ class WorkspaceHandler(SimpleHTTPRequestHandler):
         elif self.path == SETUP_ROUTE:
             self.json_reply(200, setup_status())
         elif self.path == ROUTE:
-            self.json_reply(200, {"available": True, "clarification": True, "evidenceRanking": True, "cvImport": True})
+            self.json_reply(200, {"available": True, "clarification": True, "evidenceRanking": True,
+                                  "cvImport": True, "linkedinImport": True})
         else:
             super().do_GET()
 
     def do_POST(self):
-        """Allow only the launcher's own browser origin to request suggestions."""
+        """Restrict local imports and AI requests to the launcher's own browser origin."""
         if self.path in WORKSPACE_ROUTES:
             self.handle_workspace()
             return
-        if self.path != SETUP_ROUTE and self.path not in LOCAL_AI_ROUTES:
+        if self.path not in (SETUP_ROUTE, linkedin_import.ROUTE) and self.path not in LOCAL_AI_ROUTES:
             self.send_error(404)
             return
         origin = "http://" + self.headers["Host"].lower()
         if (self.headers.get("Origin") != origin or
                 self.headers.get_content_type() != "application/json"):
-            self.json_reply(403, {"error": "Open the local Lodestar workspace to use Qwen."})
+            self.json_reply(403, {"error": "Open the local Lodestar workspace to use this feature."})
+            return
+        if self.path == linkedin_import.ROUTE:
+            self.handle_linkedin_import()
             return
         validate, run_model = (validate_setup_request, lambda _: begin_model_download()) if self.path == SETUP_ROUTE else LOCAL_AI_ROUTES[self.path]
         try:
@@ -106,6 +112,19 @@ class WorkspaceHandler(SimpleHTTPRequestHandler):
             self.json_reply(503, {"error": "Start Ollama on this computer and try again."})
         except (ValueError, TypeError, KeyError, AttributeError):
             self.json_reply(502, {"error": "Qwen returned an incomplete review. Try again or use the copy-and-paste prompt."})
+        else:
+            self.json_reply(200, result)
+
+    def handle_linkedin_import(self):
+        """Return local, read-only LinkedIn suggestions after the origin check."""
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+            if not 0 < length <= linkedin_import.MAX_REQUEST_BYTES:
+                raise ValueError("LinkedIn import request is too large or empty.")
+            files = linkedin_import.validate_request(json.loads(self.rfile.read(length)))
+            result = linkedin_import.import_history(files)
+        except (ValueError, csv.Error, UnicodeError):
+            self.json_reply(400, {"error": "Choose a readable export ZIP with Positions or Education, or the matching CSV files."})
         else:
             self.json_reply(200, result)
 

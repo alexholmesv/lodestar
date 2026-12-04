@@ -1,6 +1,7 @@
 """Build, extract and smoke-test the personal edition from a clean directory."""
 
 from io import BytesIO
+from base64 import b64encode
 import json
 import subprocess
 import sys
@@ -12,6 +13,8 @@ from zipfile import ZipFile
 
 from build import package
 from cv_import import suggest_cv, validate_request
+from linkedin_import import import_history as import_linkedin_history
+from linkedin_import import ROUTE as LINKEDIN_ROUTE, validate_request as validate_linkedin_request
 from setup_runtime import MODEL, SETUP_ROUTE, download_model, setup_status, update_job
 from unittest.mock import patch
 
@@ -90,9 +93,49 @@ def check_cv_import():
     assert validate_request({"kind": "text", "content": "  Fictional CV  "}) == ("text", "  Fictional CV  ")
 
 
+def linkedin_fixture():
+    """Produce example exports with multiline text, partial dates and unrelated files."""
+    positions = ("Company Name,Title,Description,Location,Started On,Finished On\r\n"
+                 'Example Studio,Delivery Lead,"Built launch plans,\r\ncoordinated releases.",Barcelona,May 2022,\r\n').encode()
+    education = ("\ufeffSchool Name,Start Date,End Date,Notes,Degree Name,Activities\r\n"
+                 "Example University,2016,2019,,BSc Computing,\r\n").encode()
+    files = {"Positions.csv": positions, "Education.csv": education}
+    archive = BytesIO()
+    with ZipFile(archive, "w") as package:
+        for name, content in files.items():
+            package.writestr("LinkedIn Export/" + name, content)
+        package.writestr("Messages.csv", b"\x90\x91 unrelated data that must be ignored")
+    payload = {"files": [{"name": "LinkedIn Export.zip", "content": b64encode(archive.getvalue()).decode()}]}
+    return payload, files
+
+
+def check_linkedin_import():
+    """Verify equivalent archive and CSV results and rejection of unsupported data."""
+    payload, files = linkedin_fixture()
+    imported = import_linkedin_history(validate_linkedin_request(payload))
+    csv_payload = {"files": [{"name": name, "content": b64encode(content).decode()} for name, content in files.items()]}
+    assert import_linkedin_history(validate_linkedin_request(csv_payload)) == imported
+    assert imported == {"history": {
+        "work": [{"title": "Delivery Lead", "employer": "Example Studio", "start": "2022-05", "end": "",
+                  "description": "Built launch plans,\r\ncoordinated releases."}],
+        "education": [{"institution": "Example University", "qualification": "BSc Computing",
+                       "field": "", "start": "2016", "end": "2019"}],
+    }}
+    for bad_files in ({"education.csv": b"Email,First Name\nuser@example.test,Sample"},
+                      {"export.zip": b"Not a ZIP"}):
+        try:
+            import_linkedin_history(bad_files)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("An invalid LinkedIn file was accepted")
+    return payload, imported
+
+
 def main():
     check_model_download()
     check_cv_import()
+    linkedin_payload, linkedin_expected = check_linkedin_import()
     with TemporaryDirectory() as work:
         root = Path(work)
         archive = root / "Lodestar.zip"
@@ -137,8 +180,9 @@ def main():
                     assert b'"phase"' in response.read()
                 with urlopen(address + "setup-local.html", timeout=5) as response:
                     assert b"setup-model" in response.read()
+                linkedin_route = address + LINKEDIN_ROUTE.lstrip("/")
                 for endpoint in (route, address + "api/local-ai/clarify", address + "api/local-ai/rank-evidence",
-                                 address + "api/local-ai/import-cv"):
+                                 address + "api/local-ai/import-cv", linkedin_route):
                     for headers, status in (
                         ({"Origin": "https://example.test", "Content-Type": "application/json"}, 403),
                         ({"Content-Type": "application/json"}, 403),
@@ -149,7 +193,12 @@ def main():
                         except HTTPError as error:
                             assert error.code == status
                         else:
-                            raise AssertionError("Invalid local AI request was accepted")
+                            raise AssertionError("Invalid local import or AI request was accepted")
+                request = Request(linkedin_route, data=json.dumps(linkedin_payload).encode(),
+                                  headers={"Origin": address.rstrip("/"), "Content-Type": "application/json"})
+                with urlopen(request, timeout=5) as response:
+                    assert response.headers["Cache-Control"] == "no-store"
+                    assert json.load(response) == linkedin_expected
                 setup_url = address + SETUP_ROUTE.lstrip("/")
                 for headers, body, status in (
                     ({"Origin": "https://example.test", "Content-Type": "application/json"}, b'{}', 403),

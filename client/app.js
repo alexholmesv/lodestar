@@ -242,5 +242,6 @@ render();
 if(customPreview){
  $('sample-recruiter-note').hidden=true;
  $('candidate-name').textContent=state.candidateProfile?.name||previewSetup.profile.name||'Your workspace';
- show(globalThis.location?.hash === '#profile' ? 'profile' : 'dashboard',{focusHeading:false});
+ const openingProfile = ['#profile', '#linkedin-import'].includes(globalThis.location?.hash);
+ show(openingProfile ? 'profile' : 'dashboard',{focusHeading:false});
 }

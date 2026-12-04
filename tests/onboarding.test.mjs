@@ -7,7 +7,7 @@ const markup = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const scripts = ['workspace-storage.js', 'writing-languages.js', 'onboarding-preview.js'].map(name =>
   readFileSync(new URL('../client/' + name, import.meta.url), 'utf8'));
 
-function openPreview(storage, now = 1000, hostname = 'demo.example.test') {
+function openPreview(storage, now = 1000, hostname = 'demo.example.test', fetch) {
   const elements = new Map([...markup.matchAll(/\bid="([^"]+)"/g)].map(([, id]) => [id, {
     fields: {},
     elements: { role: { focus() {} }, name: {}, background: {}, regions: {} },
@@ -19,7 +19,7 @@ function openPreview(storage, now = 1000, hostname = 'demo.example.test') {
   }]));
   const document = { documentElement: {}, getElementById: id => elements.get(id) };
   const context = createContext({
-    document, URL, Option: class { constructor(text,value) { this.text=text; this.value=value; } }, location: { hostname }, Date: { now: () => now },
+    document, URL, fetch, Option: class { constructor(text,value) { this.text=text; this.value=value; } }, location: { hostname }, Date: { now: () => now },
     FormData: class {
       constructor(form) { this.fields = form.fields; }
       [Symbol.iterator]() { return Object.entries(this.fields)[Symbol.iterator](); }
@@ -47,6 +47,23 @@ test('custom onboarding requires a role and keeps sample records out', () => {
   assert.equal(ui.get('example-listing').hidden, true);
   assert.equal(ui.get('open-workspace').href, 'client/index.html');
   assert.equal(storage.get('unrelated-browser-data'), 'unrelated fixture');
+});
+
+test('LinkedIn import is offered only for local onboarding with the import capability', async () => {
+  const fetch = async path => ({ok:true,json:async()=>path.endsWith('source-review') ? {linkedinImport:true} : {}});
+  const personal = openPreview(new Map(), 1000, 'localhost', fetch);
+  const demo = openPreview(new Map(), 1000, 'demo.example.test', fetch);
+  for (const ui of [personal, demo]) {
+    ui.get('language').value = 'es';
+    ui.get('setup').fields = {role:'Responsable de producto'};
+    ui.get('setup').submit({preventDefault(){}});
+  }
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(personal.get('start-linkedin-import').hidden, false);
+  assert.equal(personal.get('start-linkedin-import').textContent, 'Importar datos de LinkedIn');
+  assert.equal(demo.get('start-linkedin-import').hidden, true);
+  personal.get('sample').click();
+  assert.equal(personal.get('start-linkedin-import').hidden, true);
 });
 
 test('Spanish sample setup reopens and expires after seven days', () => {

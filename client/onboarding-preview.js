@@ -114,6 +114,7 @@ function loadPreview() {
 let savedPreview = loadPreview();
 let profile = savedPreview?.profile || null;
 let localCvImport = false;
+let localLinkedInImport = false;
 language.value = profile?.locale || 'en';
 
 const setupLanguagePickers = Object.fromEntries([
@@ -129,6 +130,9 @@ function renderPreview(focus = false) {
   const importLink = element('start-cv-import');
   importLink.textContent = language.value === 'es' ? 'Importar CV y revisar datos' : 'Import CV and review details';
   importLink.hidden = !localCvImport || profile?.mode !== 'custom' || !savedPreview;
+  const linkedInLink = element('start-linkedin-import');
+  linkedInLink.textContent = language.value === 'es' ? 'Importar datos de LinkedIn' : 'Import LinkedIn export';
+  linkedInLink.hidden = !localLinkedInImport || profile?.mode !== 'custom' || !savedPreview;
   element('privacy-title').textContent = copy['privacy-open'];
   for (const id of copyIds) element(id).textContent = copy[id];
   for (const [key,{id,picker}] of Object.entries(setupLanguagePickers)) {
@@ -231,6 +235,8 @@ if(!hostedDemo&&typeof fetch==='function'){
   if(info?.phase)element('local-ai-setup-link').hidden=false;
  }).catch(()=>{});
  fetch('/api/local-ai/source-review',{cache:'no-store'}).then(response=>response.ok?response.json():null).then(info=>{
-  if(info?.cvImport){localCvImport=true;renderPreview();}
+  localCvImport = info?.cvImport === true;
+  localLinkedInImport = info?.linkedinImport === true;
+  if(localCvImport || localLinkedInImport)renderPreview();
  }).catch(()=>{});
 }
