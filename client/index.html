@@ -58,6 +58,7 @@
  <script defer src="interview-studio.js"></script>
  <script defer src="interview-prep.js"></script>
  <script defer src="interview-feedback.js"></script>
+ <script defer src="interview-dictation.js"></script>
  <script defer src="screening.js">
  </script>
  <script defer src="search-profile.js">
@@ -202,7 +203,11 @@
   <p id="interview-answer-rubric" class="muted">Relevance, structure, actions and outcome. Each is rated from 0 to 2 for practice.</p>
   <p id="interview-answer-scale" class="muted">0 = missing · 1 = partial · 2 = clear and specific</p>
   <label><span id="interview-answer-label">Your answer</span><textarea id="interview-answer-text" rows="6" maxlength="3000" required aria-describedby="interview-answer-question"></textarea></label>
-  <button id="interview-answer-rate" class="primary">Rate with local Qwen</button>
+  <div class="filters">
+   <button id="interview-answer-dictate" type="button" aria-describedby="interview-dictation-status">Dictate answer</button>
+   <button id="interview-answer-rate" class="primary">Rate with local Qwen</button>
+  </div>
+  <p id="interview-dictation-status" role="status"></p>
   <p id="interview-answer-status" role="status"></p>
   <ul id="interview-answer-results"></ul>
  </form>

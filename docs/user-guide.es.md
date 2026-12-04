@@ -33,6 +33,8 @@ En una ronda, elige **Preparar entrevista**. Revisa los requisitos de la vacante
 
 Elige **Practicar esta pregunta**, escribe tu respuesta y pulsa **Valorar con Qwen local**. La pertinencia, la estructura, tus acciones y el resultado se valoran de 0 a 2. En una pregunta hipotética puedes explicar cómo comprobarías que tu propuesta ha funcionado. Usa los fragmentos y los comentarios para mejorar la respuesta y volver a intentarlo. La puntuación se basa en lo que escribas y sirve para practicar. No puede predecir la decisión de una empresa. Lodestar borra la respuesta y la valoración al cerrar la preparación.
 
+Pulsa **Dictar respuesta** para usar el dictado local en un navegador compatible. Puede que antes tengas que configurar un paquete de idioma. Cuando termines, pulsa **Detener dictado** y revisa la transcripción editable antes de pedir una valoración. Si el dictado del navegador no está disponible, puedes escribir o usar el atajo de dictado de tu sistema. Consulta la configuración del sistema para saber cómo procesa el audio.
+
 ## Encuentra y revisa ofertas
 
 1. En **Opportunities → Job search profile**, indica el puesto, otros nombres habituales, palabras clave y una ubicación. Lodestar usa esos datos para crear enlaces de búsqueda y señalar coincidencias. Abre cada enlace para ver los resultados en el portal correspondiente.

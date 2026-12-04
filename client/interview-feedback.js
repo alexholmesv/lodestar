@@ -50,6 +50,7 @@ function clearInterviewFeedback() {
 
 // Open the next answer inline and give focus to its textarea.
 function practiceInterviewQuestion(question) {
+ resetInterviewDictation();
  clearInterviewFeedback();
  selectedPracticeQuestion = question;
  interviewAnswerInput.value = '';
@@ -60,6 +61,7 @@ function practiceInterviewQuestion(question) {
 
 // Forget the answer when leaving the selected question or closing the parent dialog.
 function resetInterviewPractice() {
+ resetInterviewDictation();
  clearInterviewFeedback();
  selectedPracticeQuestion = undefined;
  interviewAnswerInput.value = '';
@@ -85,6 +87,11 @@ function renderInterviewRating({ratings, total, maximum}) {
 interviewAnswerForm.onsubmit = async event => {
  event.preventDefault();
  if (hostedDemo || answerRatingRequest || !selectedPracticeQuestion) return;
+ if (interviewDictationPending()) {
+  interviewRatingStatus.textContent = interviewText('Stop dictation and review the transcript before rating.',
+   'Detén el dictado y revisa la transcripción antes de valorar.');
+  return;
+ }
  const brief = currentInterviewBrief();
  const answer = interviewAnswerInput.value.trim();
  if (!brief || !answer || answer.length > 3000) {

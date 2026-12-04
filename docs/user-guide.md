@@ -31,6 +31,8 @@ In a round, choose **Prepare for interview**. Check the vacancy requirements, ch
 
 Choose **Practise this question**, type an answer and select **Rate with local Qwen**. Relevance, structure, your actions and the outcome each get a score from 0 to 2. A hypothetical answer can describe how you would measure success. Use the excerpts and feedback to revise your answer and try again. This is a practice score based on the text you entered. It cannot predict an employer’s decision. Lodestar clears the answer and rating when you close preparation.
 
+Choose **Dictate answer** to use on-device dictation in a supported browser. The browser may first offer to set up a language pack. Choose **Stop dictation** when you finish, then check the editable transcript before rating it. If browser dictation is unavailable, you can type or use your operating system’s dictation shortcut. Check the system settings for how that option handles audio.
+
 ## Find and screen opportunities
 
 1. In **Opportunities → Job search profile**, set a target title, alternate titles, keywords and a location. Lodestar uses those preferences to create search links and assess matches. Open a search link to see results on the relevant job site.
