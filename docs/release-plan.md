@@ -188,9 +188,11 @@ When limited to choosing from approved fact IDs, Qwen selected the relevant fact
 
 The personal edition now ranks user-selected evidence with local Qwen. The browser validates the returned order and assembles the copyable result from the exact selected facts. The clean ZIP check placed the relevant French deployment fact first. Generating complete documents from that evidence and integrating reviewed answers into those documents remain open.
 
-### Guided installation and maintenance follow-up
+### Web distribution and maintenance follow-up
 
-The portable ZIP now opens a bilingual guided setup when the local runtime or Qwen is missing. It explains the dependencies, opens official installer downloads, and manages the model download with progress and retry. A signed native package that ships its launcher runtime and starts the supported Ollama setup is the next installer milestone. Verify it from clean macOS and Windows systems, including optional AI, interrupted downloads, restart, and upgrade with existing workspace data.
+The primary release is an HTTPS web app with a usable core workflow in the browser. Users can optionally add it to the Dock in Safari. The web release has no native installer, Apple Developer ID signing or App Store submission. Verify browser onboarding, persistence, shortcuts and exports on desktop and mobile. [Safari web apps](https://support.apple.com/en-ca/104996) · [Apple native software distribution](https://developer.apple.com/macos/distribution/)
+
+The personal ZIP remains an optional developer and local-use path. Its guided setup can help users install Ollama and download Qwen. The hosted demo uses no model calls. The web workflow supports review, export and copy-and-paste AI without Python or Ollama. On-device inference in the browser can be evaluated separately on suitable hardware before becoming a release feature.
 
 The engineering review also leaves three separate items in scope. Make browser dependencies explicit to remove hidden load-order coupling, add automated Chrome coverage for the main workflows, and update the architecture and dependency notes as the packages change. Finish the private ownership and Gmail revocation checks before public release.
 

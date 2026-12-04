@@ -117,9 +117,11 @@ Cuando Qwen solo pudo elegir identificadores de datos aprobados, seleccionó el 
 
 La edición local ya ordena los datos elegidos por la persona candidata con Qwen. El navegador comprueba el orden y prepara el texto para copiar a partir de los datos seleccionados, sin reescribirlos. En la prueba del ZIP, el dato en francés sobre la implantación quedó primero. Quedan pendientes la redacción completa de los documentos y la integración de las respuestas revisadas.
 
-### Instalación guiada y mantenimiento pendiente
+### Distribución web y mantenimiento pendiente
 
-El ZIP abre un asistente en inglés y español si faltan Ollama o Qwen. Explica las dependencias, abre las descargas oficiales y gestiona la descarga del modelo con progreso y reintento. El siguiente hito es un instalador nativo firmado que incluya el entorno del iniciador y abra la configuración admitida de Ollama. Hay que probarlo en instalaciones limpias de macOS y Windows, con y sin IA, con descargas interrumpidas y al actualizar espacios de trabajo existentes.
+La versión principal se abre como aplicación web por HTTPS. En Safari se puede añadir al Dock de forma opcional. La versión web no necesita instalador nativo, firma con Developer ID ni publicación en la App Store. Comprueba el inicio, la persistencia, los accesos directos y las exportaciones en ordenadores y móviles. [Aplicaciones web de Safari](https://support.apple.com/en-ca/104996) · [Distribución de software nativo de Apple](https://developer.apple.com/macos/distribution/)
+
+El ZIP sigue siendo una opción para desarrollo y uso local. Su asistente ayuda a instalar Ollama y descargar Qwen. La demo web no llama a ningún modelo. Desde el navegador se pueden revisar y exportar documentos y copiar instrucciones para una IA externa sin instalar Python ni Ollama. La ejecución de modelos en el navegador se puede evaluar por separado antes de incorporarla a una versión.
 
 La revisión técnica deja tres tareas pendientes. Haz explícitas las dependencias del navegador, automatiza las pruebas de los flujos principales en Chrome y actualiza la arquitectura y el inventario de dependencias al cambiar los paquetes. Completa las pruebas de acceso a la instalación privada y la revocación de Gmail antes de publicar.
 
