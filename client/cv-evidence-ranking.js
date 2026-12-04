@@ -1,6 +1,7 @@
 'use strict';
 
 let rankedCvSelection=null;
+let rankedCvFacts=[];
 
 // Clear the result whenever its inputs are replaced or selected facts change.
 function clearLocalCvRanking(){
@@ -11,6 +12,8 @@ function clearLocalCvRanking(){
 }
 
 function clearRankedCvResult(){
+ rankedCvFacts=[];
+ $('ranked-evidence-insert').hidden=true;
  $('local-cv-ranked-text').value='';
  $('local-cv-ranked-result').hidden=true;
 }
@@ -87,11 +90,45 @@ $('run-local-cv-ranking').onclick=async()=>{
   if(!current())return;
   if(!response.ok)throw Error(result.error||'Local evidence ranking was unavailable.');
   $('local-cv-ranked-text').value=formatRankedCvEvidence(evidence,result.order);
+  rankedCvFacts=result.order.map(index=>evidence[index]);
+  const picker=$('ranked-evidence-choice');
+  picker.replaceChildren(...rankedCvFacts.map(({project,fact},index)=>new Option(project+' · '+fact,String(index))));
+  $('ranked-evidence-insert').hidden=false;
   $('local-cv-ranked-result').hidden=false;
   status.textContent='Evidence ranked. Review and copy the original facts in the suggested order.';
  }catch(error){
   if(current())status.textContent=error.message;
  }finally{if(rankedCvSelection===selection)run.disabled=false;}
+};
+
+// Insert a complete paragraph without overwriting any draft text or changing a fact.
+function insertEvidenceParagraph(text,cursor,paragraph){
+ const before=text.slice(0,cursor);
+ const after=text.slice(cursor);
+ const left=before.trim()?'\n'.repeat(Math.max(0,2-(before.match(/\n*$/)?.[0].length??0))):'';
+ const right=after.trim()?'\n'.repeat(Math.max(0,2-(after.match(/^\n*/)?.[0].length??0))):'';
+ return {text:before+left+paragraph+right+after,cursor:before.length+left.length+paragraph.length+right.length};
+}
+
+$('insert-ranked-evidence').onclick=()=>{
+ const sources=reviewedCvSources();
+ const fact=rankedCvFacts[Number($('ranked-evidence-choice').value)];
+ const editor=$('draft-text');
+ if(!sources||!fact||!currentCandidateDraft(pack)||pack.sentId||editor.readOnly)return;
+ if(!resolveCvQuestions(questionList.children,sources.required)){
+  notify('Answer or omit each open question before inserting evidence.');
+  return;
+ }
+ if(editor.value.includes(fact.fact)){
+  notify('This verified fact is already in the current draft.');
+  return;
+ }
+ const paragraph=activeDraft==='cv'?fact.project+'\n'+fact.fact:fact.fact;
+ const inserted=insertEvidenceParagraph(editor.value,editor.selectionStart,paragraph);
+ editor.value=inserted.text;
+ editor.dispatchEvent(new Event('input',{bubbles:true}));
+ editor.focus();
+ editor.setSelectionRange(inserted.cursor,inserted.cursor);
 };
 
 // Hide ranked output as soon as the underlying source text is edited.

@@ -270,3 +270,14 @@ test('evidence ranking returns original wording and cannot add or duplicate a fa
     assert.throws(()=>context.formatRankedCvEvidence(evidence,order),/incomplete evidence order/);
   }
 });
+
+test('evidence insertion preserves the original fact and existing draft text', () => {
+  const elements=new Proxy({}, {get(target,id){return target[id] ??= mockLanguageField();}});
+  const context=createContext({$:id=>elements[id]});
+  runInContext(rankingScript,context);
+  const original='Hello,\n\nBest wishes';
+  const fact='Reduced median waiting time by 18%.';
+  const inserted=context.insertEvidenceParagraph(original,8,fact);
+  assert.equal(inserted.text,'Hello,\n\n'+fact+'\n\nBest wishes');
+  assert.equal(inserted.text.slice(inserted.cursor),'Best wishes');
+});
