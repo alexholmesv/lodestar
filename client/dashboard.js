@@ -30,7 +30,9 @@ function dashboardTotals(workspace){
  const sent=sentWorkspaceRecords(workspace.packs||[]);
  const applicationReplies = new Set((workspace.applicationEvents || [])
   .filter(event => event.kind === 'employer-reply').map(event => event.jobId));
- const totals={opportunities:0,applied:0,applicationReplies:0,interviews:0,offers:0,toContact:0,contacted:0,replied:0};
+ const rounds = interviewMilestones(workspace);
+ const totals={opportunities:0,applied:0,applicationReplies:0,interviews:0,
+  scheduledRounds:rounds.scheduled,attendedRounds:rounds.attended,offers:0,toContact:0,contacted:0,replied:0};
  for(const job of workspace.jobs){
   const applied=job.applicationRecorded===true||Boolean(job.submittedAt)||
    submittedJobStages.includes(job.stage)||sent.has('job:'+job.id);
@@ -39,7 +41,7 @@ function dashboardTotals(workspace){
    if(applicationReplies.has(job.id))totals.applicationReplies++;
   }
   if(!applied&&['Saved','Drafting'].includes(job.stage)&&job.sourceCheck!=='Closed or removed')totals.opportunities++;
-  if(job.interviewRecorded===true||job.stage==='Interview')totals.interviews++;
+  if(job.interviewRecorded===true||job.stage==='Interview'||rounds.reached.has(job.id))totals.interviews++;
   if(job.offerRecorded===true||job.stage==='Offer')totals.offers++;
  }
  for(const recruiter of workspace.recruiters){
@@ -57,7 +59,9 @@ function renderDashboard(){
   ['dashboard-applications',[
    ['Open saved opportunities','opportunities'],['Applications submitted','applied'],
    [previewSetup?.profile.locale === 'es' ? 'Candidaturas con respuesta' : 'Applications with a reply','applicationReplies'],
-   ['Applications that reached interview','interviews'],['Offers recorded','offers']
+   ['Applications that reached interview','interviews'],['Offers recorded','offers'],
+   [previewSetup?.profile.locale === 'es' ? 'Rondas programadas' : 'Interview rounds scheduled','scheduledRounds'],
+   [previewSetup?.profile.locale === 'es' ? 'Rondas realizadas' : 'Interview rounds attended','attendedRounds']
   ]],
   ['dashboard-outreach',[
    ['Recruiters to contact','toContact'],['Recruiters contacted','contacted'],['Recruiters who replied','replied']

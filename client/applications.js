@@ -59,7 +59,11 @@ function nextApplicationAction(review){
 function applicationReviewActions(job, review) {
  const actions=node('div',undefined,'application-actions');
  if(applicationInHistory(job)){
-  actions.append(button(applicationActivityLabel(),()=>openApplicationActivity(job)));
+  const hasRounds = (state.interviewRounds || []).some(round => round.jobId === job.id);
+  const interviewAction = hasRounds ? interviewText('View interviews','Ver entrevistas')
+   : interviewText('Move to Interview','Pasar a entrevista');
+  actions.append(button(applicationActivityLabel(),()=>openApplicationActivity(job)),
+   button(interviewAction,()=>moveToInterview(job)));
   const label={Interview:'Interview',Offer:'Offer',Closed:'Closed'}[job.stage]||'Submitted';
   actions.append(node('span',label,'pill positive'));
   if(typeof job.submittedAt==='string'&&job.submittedAt)actions.append(node('p','Submitted '+job.submittedAt.slice(0,10),'muted'));

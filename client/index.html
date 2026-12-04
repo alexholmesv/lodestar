@@ -17,6 +17,7 @@
  <script defer src="target-companies.js">
  </script>
  <script defer src="application-events.js"></script>
+ <script defer src="interview-rounds.js"></script>
  <script defer src="workspace-backup.js">
  </script>
  <script defer src="dashboard.js"></script>
@@ -54,6 +55,7 @@
  <script defer src="applications.js">
  </script>
  <script defer src="application-activity.js"></script>
+ <script defer src="interview-studio.js"></script>
  <script defer src="screening.js">
  </script>
  <script defer src="search-profile.js">
@@ -64,7 +66,7 @@
  </script>
  <script defer src="local-workspace-sync.js"></script>
 </head>
-<body><a class="skip-workspace" href="#workspace-main">Skip to workspace</a><aside class="workspace-rail"><div class="brand"><img src="lodestar-logo-dark.png" alt="Lodestar · Job hunting made easier" width="2172" height="724"></div><nav aria-label="Workspace"><button data-tab="dashboard" aria-current="page">Dashboard</button><button data-tab="recruiters">Recruiters</button><button data-tab="companies">Target companies</button><button data-tab="jobs">Opportunities</button><button data-tab="applications">Applications</button><button data-tab="studio">Application studio</button><button data-tab="profile">CV library</button><button data-tab="about">About</button><a class="setup-link" href="../index.html">Workspace setup</a></nav><div class="sidefoot">Lodestar</div></aside>
+<body><a class="skip-workspace" href="#workspace-main">Skip to workspace</a><aside class="workspace-rail"><div class="brand"><img src="lodestar-logo-dark.png" alt="Lodestar · Job hunting made easier" width="2172" height="724"></div><nav aria-label="Workspace"><button data-tab="dashboard" aria-current="page">Dashboard</button><button data-tab="recruiters">Recruiters</button><button data-tab="companies">Target companies</button><button data-tab="jobs">Opportunities</button><button data-tab="applications">Applications</button><button id="interview-nav" data-tab="interviews">Interview Studio</button><button data-tab="studio">Application studio</button><button data-tab="profile">CV library</button><button data-tab="about">About</button><a class="setup-link" href="../index.html">Workspace setup</a></nav><div class="sidefoot">Lodestar</div></aside>
 <main id="workspace-main" tabindex="-1">
 <section id="demo-notice" class="panel" aria-labelledby="demo-notice-title" hidden>
  <h2 id="demo-notice-title">Demo only</h2>
@@ -153,6 +155,27 @@
  </div>
  <div id="application-queue"></div>
 </section>
+<section id="interviews" hidden aria-labelledby="interview-rounds-title">
+ <div class="toolbar"><h2 id="interview-rounds-title">Interview rounds</h2><button id="interviews-applications">View applications</button></div>
+ <p id="interviews-empty" class="muted">Open a submitted application and choose Move to Interview to record your first round.</p>
+ <div id="interview-round-list"></div>
+</section>
+<dialog id="interview-dialog" aria-labelledby="interview-dialog-title">
+ <div class="toolbar"><h2 id="interview-dialog-title">Add interview round</h2><form method="dialog"><button id="interview-close">Close</button></form></div>
+ <p id="interview-dialog-role"></p>
+ <form id="interview-form">
+  <div class="grid">
+   <label><span id="interview-name-label">Round name</span><input name="name" maxlength="100" required></label>
+   <label><span id="interview-date-label">Interview date</span><input type="date" name="date" required></label>
+   <label><span id="interview-status-label">Status</span><select name="status"><option id="interview-scheduled" value="Scheduled">Scheduled</option><option id="interview-attended" value="Attended">Attended</option><option id="interview-cancelled" value="Cancelled">Cancelled</option></select></label>
+   <label><span id="interview-format-label">Format (optional)</span><input name="format" maxlength="100" placeholder="Video, phone or in person"></label>
+   <label><span id="interview-followup-label">Follow-up date (optional)</span><input type="date" name="followUp"></label>
+  </div>
+  <label><span id="interview-note-label">Notes (optional)</span><textarea name="note" rows="3" maxlength="2000"></textarea></label>
+  <button id="interview-save" class="primary">Save round</button>
+  <p id="interview-form-status" role="status"></p>
+ </form>
+</dialog>
 <dialog id="application-activity" aria-labelledby="application-activity-title">
  <div class="toolbar"><h2 id="application-activity-title">Application activity</h2><form method="dialog"><button id="application-activity-close">Close</button></form></div>
  <p id="application-activity-role"></p>

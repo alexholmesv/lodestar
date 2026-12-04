@@ -8,6 +8,7 @@ const parser = createContext();
 runInContext(readFileSync(new URL('../client/cv-answers.js', import.meta.url), 'utf8'), parser);
 runInContext(readFileSync(new URL('../client/profile-history.js', import.meta.url), 'utf8'), parser);
 runInContext(readFileSync(new URL('../client/application-events.js', import.meta.url), 'utf8'), parser);
+runInContext(readFileSync(new URL('../client/interview-rounds.js', import.meta.url), 'utf8'), parser);
 runInContext(readFileSync(url, 'utf8'), parser);
 const { parseWorkspaceBackup, backupJSON, restoreWorkspaceBackup } = parser;
 const schemas = {

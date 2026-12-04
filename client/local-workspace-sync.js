@@ -50,6 +50,7 @@ function installDiskWorkspace(workspace){
  renderPriorityResults();
  $('auto-refresh-priority').checked=Boolean(state.autoRefreshPriority);
  if(customPreview)renderCandidateProfile();
+ if(!$('interviews').hidden)renderInterviewStudio();
 }
 
 // Capture the exact edit before later UI changes mutate the workspace.

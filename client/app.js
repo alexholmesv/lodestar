@@ -26,7 +26,7 @@ TECHNICAL SKILLS
 Agile delivery, requirements, project reporting and risk management.`;
 const defaults = () => ({
  recruiters:seed.map(([company,market,focus,url,email=''],i)=>({id:'agency-'+i,company,market,focus,url,email,contact:'',stage:'To contact',notes:''})),
- jobs:[{id:'demo-job',role:'Technical Delivery Manager',company:'Example Studio',market:'Spain',description:'Lead software releases and coordinate a distributed engineering team.',url:'https://example.com/jobs/delivery',sponsor:'Unknown',evidence:'',sourceCheck:'Matched on employer or authorised recruiter site',officialUrl:'https://example.com/jobs/delivery',sourceNote:'Fictional source match for the demo.',stage:'Saved'}],variants:[{id:'core',name:'Technical PM · Core',body:core}]
+ jobs:[{id:'demo-job',role:'Technical Delivery Manager',company:'Example Studio',market:'Spain',description:'Lead software releases and coordinate a distributed engineering team.',url:'https://example.com/jobs/delivery',sponsor:'Unknown',evidence:'',sourceCheck:'Matched on employer or authorised recruiter site',officialUrl:'https://example.com/jobs/delivery',sourceNote:'Fictional source match for the demo.',stage:'Saved'}, fictionalInterviewJob()],interviewRounds:fictionalInterviewRounds(),variants:[{id:'core',name:'Technical PM · Core',body:core}]
 });
 let state=readWorkspace()||(customPreview?{recruiters:[],jobs:[],variants:[],packs:[]}:defaults()), editing, activeDraft='email', drafts=null, recipient='', subject='', toastTimer;
 if(customPreview&&state.onboardingRole!==previewSetup.profile.role){
@@ -64,6 +64,9 @@ const pages={
  recruiters:['Recruiter pipeline','Build relationships with technology recruiters across your target markets.'],
  companies:['Target companies','Track employers by country and decide which opportunities to prioritise.'],
  jobs:['Opportunity tracker','Search for your target role and track where you plan to apply.'],
+ interviews:previewSetup?.profile.locale === 'es'
+  ? ['Entrevistas','Consulta las rondas y el seguimiento de tus candidaturas.']
+  : ['Interview Studio','Track each interview round and follow-up for your applications.'],
  applications:['Applications','Review listings and documents before opening each application.'],
  studio:['Application studio','Turn a job description or recruiter brief into editable application materials.'],
  profile:['CV library','Keep role-specific CV variants ready for your next application.'],
@@ -80,6 +83,7 @@ function show(tab,{focusHeading=true}={}){
  const heading=$('page-title');
  [heading.textContent,$('subtitle').textContent]=pages[tab];
  if(tab==='applications')renderApplications();
+ if(tab==='interviews')renderInterviewStudio();
  if(focusHeading)heading.focus();
 }
 document.querySelectorAll('nav button').forEach(el=>el.onclick=()=>show(el.dataset.tab));

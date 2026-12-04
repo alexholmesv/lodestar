@@ -15,7 +15,7 @@ function workspaceContext(globals, files) {
 const employerReply = {id: 'reply-1', jobId: 'job-1', kind: 'employer-reply', date: '2026-12-03', note: ''};
 
 test('replies keep independent histories and count only unique submitted applications with an employer reply', () => {
- const context = workspaceContext({}, ['application-events.js', 'dashboard.js']);
+ const context = workspaceContext({}, ['application-events.js', 'interview-rounds.js', 'dashboard.js']);
  const later = {...employerReply, id: 'reply-2', date: '2026-12-04'};
  const workspace = {
   recruiters: [{id: 'agency', stage: 'Replied'}],

@@ -284,3 +284,17 @@ test('priority refresh is opt-in, respects its daily window and keeps results af
     })()
   `);
 });
+
+test('the fictional interview has two rounds and stays out of a fresh personal workspace', () => {
+ const demo = openWorkspace({hostname:'example.test'});
+ assert.equal(demo('state.interviewRounds.length'), 2);
+ assert.equal(demo('dashboardTotals(state).interviews'), 1);
+ assert.equal(demo('dashboardTotals(state).attendedRounds'), 1);
+ demo("show('interviews')");
+ assert.equal(demo("$('interview-round-list').children.length"), 2);
+ const storage = new Map([['lodestar-setup-v1:local', JSON.stringify({profile:{mode:'custom',role:'Product Lead',locale:'es'}})]]);
+ const personal = openWorkspace({storage});
+ assert.equal(personal('(state.interviewRounds || []).length'), 0);
+ personal("show('interviews')");
+ assert.equal(personal("$('page-title').textContent"), 'Entrevistas');
+});
