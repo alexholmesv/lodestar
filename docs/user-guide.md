@@ -21,6 +21,8 @@ The import reads the selected application details on your computer without AI or
 
 **Dashboard** shows open saved opportunities, applications submitted, applications that reached interview, and offers recorded. It also shows how many recruiters are still to contact, how many were contacted, and how many replied. Each count is based on saved records. For example, sending two messages to the same recruiter still counts as one recruiter contacted. To record an interview or offer, edit the opportunity stage. The dashboard retains that milestone when the opportunity closes.
 
+Open **Application activity** on a submitted application to record a reply from the employer, their recruiter or yourself. Choose the date and add a note if useful. **Applications with a reply** counts each submitted application once when the employer or recruiter has replied.
+
 ## Find and screen opportunities
 
 1. In **Opportunities → Job search profile**, set a target title, alternate titles, keywords and a location. Lodestar uses those preferences to create search links and assess matches. Open a search link to see results on the relevant job site.

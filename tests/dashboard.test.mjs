@@ -21,5 +21,5 @@ test('dashboard counts unique records and preserves milestones after closing',()
    {record:'recruiter:waiting'}]
  };
  assert.deepEqual({...context.dashboardTotals(workspace)},
-  {opportunities:1,applied:5,interviews:2,offers:1,toContact:1,contacted:2,replied:1});
+  {opportunities:1,applied:5,applicationReplies:0,interviews:2,offers:1,toContact:1,contacted:2,replied:1});
 });

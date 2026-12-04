@@ -28,11 +28,16 @@ function recordDashboardProgress(kind,previous,next){
 // Count one record per milestone, including older workspaces that use stage alone.
 function dashboardTotals(workspace){
  const sent=sentWorkspaceRecords(workspace.packs||[]);
- const totals={opportunities:0,applied:0,interviews:0,offers:0,toContact:0,contacted:0,replied:0};
+ const applicationReplies = new Set((workspace.applicationEvents || [])
+  .filter(event => event.kind === 'employer-reply').map(event => event.jobId));
+ const totals={opportunities:0,applied:0,applicationReplies:0,interviews:0,offers:0,toContact:0,contacted:0,replied:0};
  for(const job of workspace.jobs){
   const applied=job.applicationRecorded===true||Boolean(job.submittedAt)||
    submittedJobStages.includes(job.stage)||sent.has('job:'+job.id);
-  if(applied)totals.applied++;
+  if(applied){
+   totals.applied++;
+   if(applicationReplies.has(job.id))totals.applicationReplies++;
+  }
   if(!applied&&['Saved','Drafting'].includes(job.stage)&&job.sourceCheck!=='Closed or removed')totals.opportunities++;
   if(job.interviewRecorded===true||job.stage==='Interview')totals.interviews++;
   if(job.offerRecorded===true||job.stage==='Offer')totals.offers++;
@@ -51,6 +56,7 @@ function renderDashboard(){
  for(const [id,items] of [
   ['dashboard-applications',[
    ['Open saved opportunities','opportunities'],['Applications submitted','applied'],
+   [previewSetup?.profile.locale === 'es' ? 'Candidaturas con respuesta' : 'Applications with a reply','applicationReplies'],
    ['Applications that reached interview','interviews'],['Offers recorded','offers']
   ]],
   ['dashboard-outreach',[

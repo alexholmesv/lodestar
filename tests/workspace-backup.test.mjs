@@ -7,6 +7,7 @@ const url = new URL('../client/workspace-backup.js', import.meta.url);
 const parser = createContext();
 runInContext(readFileSync(new URL('../client/cv-answers.js', import.meta.url), 'utf8'), parser);
 runInContext(readFileSync(new URL('../client/profile-history.js', import.meta.url), 'utf8'), parser);
+runInContext(readFileSync(new URL('../client/application-events.js', import.meta.url), 'utf8'), parser);
 runInContext(readFileSync(url, 'utf8'), parser);
 const { parseWorkspaceBackup, backupJSON, restoreWorkspaceBackup } = parser;
 const schemas = {
@@ -97,4 +98,13 @@ test('backups preserve saved answers and reject duplicate answer IDs', () => {
   assert.throws(() => parseWorkspaceBackup(
     backupJSON({...source,cvAnswers:[fact,fact]},'sample'),'sample',schemas
   ), /invalid saved CV answers/);
+});
+
+test('application activity survives a backup round-trip and rejects invalid dates', () => {
+ const data = sample();
+ const reply = {id: 'reply-1', jobId: 'job', kind: 'employer-reply', date: '2026-12-03', note: 'Asked for a call'};
+ data.applicationEvents = [reply];
+ assert.deepEqual(JSON.parse(JSON.stringify(parseWorkspaceBackup(backupJSON(data, 'sample'), 'sample', schemas).applicationEvents)), [reply]);
+ reply.date = '2026-02-30';
+ assert.throws(() => parseWorkspaceBackup(backupJSON(data, 'sample'), 'sample', schemas), /invalid application activity/);
 });

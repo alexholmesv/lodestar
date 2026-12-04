@@ -16,6 +16,7 @@
  <script defer src="profile-history.js"></script>
  <script defer src="target-companies.js">
  </script>
+ <script defer src="application-events.js"></script>
  <script defer src="workspace-backup.js">
  </script>
  <script defer src="dashboard.js"></script>
@@ -52,6 +53,7 @@
  </script>
  <script defer src="applications.js">
  </script>
+ <script defer src="application-activity.js"></script>
  <script defer src="screening.js">
  </script>
  <script defer src="search-profile.js">
@@ -151,6 +153,26 @@
  </div>
  <div id="application-queue"></div>
 </section>
+<dialog id="application-activity" aria-labelledby="application-activity-title">
+ <div class="toolbar"><h2 id="application-activity-title">Application activity</h2><form method="dialog"><button id="application-activity-close">Close</button></form></div>
+ <p id="application-activity-role"></p>
+ <p id="application-activity-empty" class="muted">No replies recorded for this application.</p>
+ <ol id="application-activity-events"></ol>
+ <form id="application-reply-form">
+  <div class="grid">
+   <label><span id="application-reply-who">Who replied?</span>
+    <select name="kind">
+     <option id="application-reply-employer" value="employer-reply">Employer or recruiter</option>
+     <option id="application-reply-candidate" value="candidate-reply">I replied</option>
+    </select>
+   </label>
+   <label><span id="application-reply-date">Reply date</span><input type="date" name="date" required></label>
+  </div>
+  <label><span id="application-reply-note">Reply notes (optional)</span><textarea name="note" rows="3" maxlength="2000"></textarea></label>
+  <button id="application-reply-save" class="primary">Record reply</button>
+  <p id="application-activity-status" role="status"></p>
+ </form>
+</dialog>
 <dialog id="cv-preview-dialog" aria-labelledby="cv-preview-title"><div class="toolbar"><h2 id="cv-preview-title">CV PDF preview</h2><form method="dialog"><button>Close preview</button></form></div><div class="filters"><button class="primary" id="download-cv-pdf" type="button">Download CV PDF</button><button class="primary" id="print-cv-pdf" type="button" hidden>Print or save PDF</button></div><p id="cv-preview-count" role="status"></p><div id="cv-preview-pages"></div></dialog><dialog id="apply-dialog" aria-labelledby="apply-role"><div class="toolbar"><h2 id="apply-role"></h2><form method="dialog"><button>Close</button></form></div><p id="apply-caption"></p><div id="apply-actions" class="filters"></div><p class="muted">Complete the employer form and record the submission here once you have confirmation.</p></dialog>
 <section id="studio" hidden>
 <div class="studio-layout">

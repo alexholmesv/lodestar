@@ -23,6 +23,8 @@ La importación lee los datos de la candidatura en tu ordenador sin usar IA ni c
 
 En **Dashboard** puedes ver las ofertas guardadas que siguen abiertas, las candidaturas enviadas, las que llegaron a entrevista y las ofertas de contratación registradas. También muestra cuántos contactos de selección están pendientes, cuántos se han contactado y cuántos han respondido. Los recuentos se basan en fichas guardadas. Si escribes dos veces a la misma persona, solo se cuenta una vez. Para registrar una entrevista o una oferta de contratación, cambia la etapa de la candidatura. El hito se conserva al cerrar la ficha.
 
+Abre **Actividad de la candidatura** en una candidatura enviada para registrar una respuesta de la empresa, del contacto de selección o tuya. Elige la fecha y añade una nota si te resulta útil. **Candidaturas con respuesta** cuenta una vez cada candidatura que haya recibido respuesta de la empresa o del contacto de selección.
+
 ## Encuentra y revisa ofertas
 
 1. En **Opportunities → Job search profile**, indica el puesto, otros nombres habituales, palabras clave y una ubicación. Lodestar usa esos datos para crear enlaces de búsqueda y señalar coincidencias. Abre cada enlace para ver los resultados en el portal correspondiente.

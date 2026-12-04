@@ -43,6 +43,7 @@ function parseWorkspaceBackup(text, mode, schemas) {
  }
  if(mode === 'sample' && !data.variants.length)throw Error('The backup is missing its CV variant.');
 
+ if(!validApplicationEvents(data.applicationEvents))throw Error('The backup contains invalid application activity.');
  if(!validCvAnswers(data.cvAnswers))throw Error('The backup contains invalid saved CV answers.');
  if(data.packs === undefined)data.packs = [];
  validateBackupRecords(data.packs, item =>
