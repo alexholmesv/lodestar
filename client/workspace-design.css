@@ -1,12 +1,25 @@
 /* Shared visual direction for the overview, listing and drafting workflow. */
 body {
+ font-family: "Avenir Next", Avenir, "Segoe UI Variable", "Segoe UI", sans-serif;
  --design-accent: #ff9559;
  --design-focus: #ffe080;
  --design-raised: #2a2520;
  --design-border: #52443a;
+ --control-radius: 3px;
+ --panel-radius: 8px;
  background: radial-gradient(ellipse at 68% 0, #2c221b, transparent 38rem), #151311;
 }
-h1, h2, h3 { font-family: inherit; }
+h1, h2, h3 { font-family: inherit; text-wrap: balance; }
+h2, h3 { font-weight: 600; letter-spacing: -.025em; }
+.workspace-rail .brand { font-weight: 600; }
+.panel, .workspace-rail .brand span { border-radius: var(--panel-radius); }
+button, input, select, textarea, #draft-text,
+#draft-tabs.review-documents > button, .opportunity-guide a {
+ border-radius: var(--control-radius);
+}
+button, label { font-weight: 600; }
+input, select, textarea { font-weight: 500; }
+input::placeholder, textarea::placeholder { color: #b1a397; opacity: 1; }
 .workspace-header {
  padding: .8rem 0 1.3rem;
  margin-block: 0 1.2rem;
@@ -15,7 +28,7 @@ h1, h2, h3 { font-family: inherit; }
  border-bottom: 1px solid var(--design-border);
  border-radius: 0;
 }
-.workspace-header h1 { font-weight: 720; font-size: clamp(2.35rem, 5vw, 4.25rem); }
+.workspace-header h1 { font-weight: 600; font-size: clamp(2.35rem, 5vw, 4.25rem); }
 .workspace-header .eyebrow { color: var(--muted); letter-spacing: .1em; }
 .workspace-rail { background: #1d1916; }
 .workspace-rail nav { gap: .3rem; }
@@ -29,6 +42,35 @@ h1, h2, h3 { font-family: inherit; }
  outline-offset: 3px;
 }
 .primary { background: var(--design-accent); border-color: var(--design-accent); color: #211109; }
+input:focus, select:focus, textarea:focus, #draft-text:focus { border-color: var(--design-accent); }
+@media (hover: hover) and (pointer: fine) {
+ button:not(:disabled):hover { filter: none; border-color: #b57d5a; background-color: #352a23; }
+ .primary:not(:disabled):hover { background-color: #ffab7b; color: #211109; }
+ .workspace-rail nav button:not([aria-current]):hover { background-color: #32271f; }
+ input:not(:disabled):hover, select:not(:disabled):hover, textarea:not(:disabled):hover {
+  border-color: #bf9476;
+ }
+ .opportunity-guide a:hover { background-color: #ffad7724; }
+}
+
+/* Hover motion is for pointer users. Keep focus and state cues with reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+ button, input, select, textarea, .opportunity-guide a {
+  transition: background-color 155ms ease-out, border-color 155ms ease-out,
+   box-shadow 155ms ease-out, transform 155ms ease-out;
+ }
+ main > :is(#dashboard, #jobs, #applications, #studio, #recruiters, #companies, #profile, #about):not([hidden]) {
+  animation: workspace-enter 175ms ease-out both;
+ }
+ @keyframes workspace-enter {
+  from { opacity: .8; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+ }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+ button:not(:disabled):hover, .opportunity-guide a:hover { transform: translateY(-1px); }
+ button:not(:disabled):active { transform: translateY(0); }
+}
 .workspace-overview { display: grid; gap: 1rem; }
 .overview-start {
  display: flex;
@@ -38,7 +80,7 @@ h1, h2, h3 { font-family: inherit; }
  gap: 1.15rem;
  padding: clamp(1.25rem, 3.8vw, 2.4rem);
  border: 1px solid #73513b;
- border-radius: .95rem;
+ border-radius: var(--panel-radius);
  background: radial-gradient(ellipse at 0 0, #513520, transparent 75%), #2b231c;
  box-shadow: 0 14px 36px #0004, inset 0 1px #ffbd9030;
 }
@@ -69,7 +111,7 @@ h1, h2, h3 { font-family: inherit; }
  padding: .8rem;
  background: #201b17;
  border: 1px solid var(--design-border);
- border-radius: .55rem;
+ border-radius: var(--control-radius);
  font-size: .88rem;
  color: var(--muted);
 }
@@ -82,7 +124,7 @@ h1, h2, h3 { font-family: inherit; }
 }
 .studio-layout {
  display: grid;
- grid-template-columns: minmax(0, 1fr) minmax(13rem, 17rem);
+ grid-template-columns: minmax(0, 1fr) minmax(12rem, 14rem);
  align-items: start;
  gap: 1rem;
 }
