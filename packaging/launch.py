@@ -12,6 +12,7 @@ import webbrowser
 
 import cv_import
 import linkedin_import
+import interview_feedback
 import interview_prep
 from local_ai import (
     CLARIFY_ROUTE, MAX_REQUEST_BYTES, RANK_ROUTE, ROUTE, rank_evidence, suggest_questions, suggest_sources,
@@ -27,6 +28,7 @@ from workspace_db import (
 
 LOCAL_AI_ROUTES = {
     ROUTE: (validate_sources, suggest_sources),
+    interview_feedback.ROUTE: (interview_feedback.validate_request, interview_feedback.rate_answer),
     interview_prep.ROUTE: (interview_prep.validate_request, interview_prep.prepare_interview),
     CLARIFY_ROUTE: (validate_clarification, suggest_questions),
     RANK_ROUTE: (validate_reviewed_sources, rank_evidence),

@@ -31,6 +31,8 @@ En una candidatura enviada, elige **Pasar a entrevista** para añadir la primera
 
 En una ronda, elige **Preparar entrevista**. Revisa los requisitos de la vacante, elige el idioma y añade ejemplos confirmados. Puedes traer ejemplos del CV aprobado para esa candidatura y editarlos o quitarlos antes de generar preguntas. **Preparar con Qwen local** envía los datos visibles a Ollama en tu equipo. Las sugerencias tienen en cuenta la vacante y la ronda. Revísalas antes de usarlas. Con **Copiar resumen para practicar** puedes llevar esos datos a la herramienta que elijas. La demo muestra un ejemplo ficticio sin llamar a ningún modelo.
 
+Elige **Practicar esta pregunta**, escribe tu respuesta y pulsa **Valorar con Qwen local**. La pertinencia, la estructura, tus acciones y el resultado se valoran de 0 a 2. En una pregunta hipotética puedes explicar cómo comprobarías que tu propuesta ha funcionado. Usa los fragmentos y los comentarios para mejorar la respuesta y volver a intentarlo. La puntuación se basa en lo que escribas y sirve para practicar. No puede predecir la decisión de una empresa. Lodestar borra la respuesta y la valoración al cerrar la preparación.
+
 ## Encuentra y revisa ofertas
 
 1. En **Opportunities → Job search profile**, indica el puesto, otros nombres habituales, palabras clave y una ubicación. Lodestar usa esos datos para crear enlaces de búsqueda y señalar coincidencias. Abre cada enlace para ver los resultados en el portal correspondiente.

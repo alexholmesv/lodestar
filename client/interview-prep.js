@@ -37,6 +37,7 @@ function approvedInterviewExamples(jobId) {
 // Load the chosen role and round. The hosted demo presents only authored fictional suggestions.
 function openInterviewPrep(job, round) {
  interviewPrepTarget = {jobId: job.id, roundId: round.id};
+ resetInterviewPractice();
  interviewPrepForm.reset();
  interviewPrepLanguage.set();
  $('interview-prep-context').textContent = job.role + ' · ' + job.company + ' · ' + round.name;
@@ -76,6 +77,8 @@ function renderInterviewQuestions(questions) {
  $('interview-prep-results').replaceChildren(...questions.map(item => {
   const row = node('li', undefined, 'record');
   row.append(node('strong', item.question));
+  if (!hostedDemo) row.append(button(interviewText('Practise this question','Practicar esta pregunta'),
+   () => practiceInterviewQuestion(item.question)));
   if (item.focus) row.append(node('p', item.focus));
   if (item.example) row.append(node('p', interviewText('Your example: ','Tu ejemplo: ') + item.example));
   else if (!hostedDemo) row.append(node('p', interviewText('Add an example if you have one.',
@@ -119,6 +122,7 @@ interviewPrepForm.onsubmit = async event => {
  }
  const request = new AbortController();
  interviewPrepRequest = request;
+ resetInterviewPractice();
  $('interview-prep-generate').disabled = true;
  $('interview-prep-results').replaceChildren();
  interviewPracticeBrief = '';
@@ -155,6 +159,7 @@ interviewPrepForm.onsubmit = async event => {
 
 // Keep the generated brief from being copied against revised inputs.
 interviewPrepForm.oninput = () => {
+ resetInterviewPractice();
  interviewPracticeBrief = '';
  $('interview-prep-results').replaceChildren();
  $('interview-prep-output').hidden = true;
@@ -188,6 +193,7 @@ $('interview-prep-copy').onclick = async () => {
 };
 
 interviewPrepDialog.addEventListener('close', () => {
+ resetInterviewPractice();
  interviewPrepRequest?.abort();
  interviewPrepRequest = null;
  $('interview-prep-generate').disabled = false;

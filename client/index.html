@@ -57,6 +57,7 @@
  <script defer src="application-activity.js"></script>
  <script defer src="interview-studio.js"></script>
  <script defer src="interview-prep.js"></script>
+ <script defer src="interview-feedback.js"></script>
  <script defer src="screening.js">
  </script>
  <script defer src="search-profile.js">
@@ -195,6 +196,16 @@
  </form>
  <p id="interview-prep-status" role="status"></p>
  <ol id="interview-prep-results"></ol>
+ <form id="interview-answer-form" aria-labelledby="interview-answer-title" hidden>
+  <h3 id="interview-answer-title">Practise your answer</h3>
+  <p id="interview-answer-question"></p>
+  <p id="interview-answer-rubric" class="muted">Relevance, structure, actions and outcome. Each is rated from 0 to 2 for practice.</p>
+  <p id="interview-answer-scale" class="muted">0 = missing · 1 = partial · 2 = clear and specific</p>
+  <label><span id="interview-answer-label">Your answer</span><textarea id="interview-answer-text" rows="6" maxlength="3000" required aria-describedby="interview-answer-question"></textarea></label>
+  <button id="interview-answer-rate" class="primary">Rate with local Qwen</button>
+  <p id="interview-answer-status" role="status"></p>
+  <ul id="interview-answer-results"></ul>
+ </form>
  <button id="interview-prep-copy" type="button">Copy practice brief</button>
  <label id="interview-prep-output" hidden><span id="interview-prep-output-label">Practice brief</span><textarea id="interview-prep-brief" rows="6" readonly></textarea></label>
 </dialog>

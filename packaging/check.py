@@ -13,6 +13,7 @@ from zipfile import ZipFile
 
 from build import package
 from cv_import import suggest_cv, validate_request
+from interview_feedback import ROUTE as FEEDBACK_ROUTE, rate_answer, validate_request as validate_feedback
 from interview_prep import ROUTE as INTERVIEW_ROUTE, prepare_interview, validate_request as validate_interview
 from linkedin_import import import_profile as import_linkedin_profile
 from linkedin_import import ROUTE as LINKEDIN_ROUTE, validate_request as validate_linkedin_request
@@ -175,7 +176,29 @@ def check_interview_prep():
             raise AssertionError("An unconfirmed interview example was accepted")
 
 
+def check_interview_feedback():
+    """Calculate totals and reject model references to anything outside the user's answer."""
+    data = validate_feedback({"question": "How did you handle a late scope change?", "answer": "I agreed a new scope. We shipped on time.",
+                              "vacancy": "Lead software delivery.", "language": "English"})
+    raw = {"addressesTopic": "1", "answersMainAsk": "1", "setsContext": "",
+           "linksSteps": "", "statesOwnAction": "1", "explainsReasoning": "",
+           "statesOutcome": "2", "makesItVerifiable": "2"}
+    with patch("interview_feedback.call_local_model", return_value=raw):
+        result = rate_answer(data)
+        assert result["total"] == 5 and result["maximum"] == 8
+        assert result["ratings"][-1]["evidence"]["statesOutcome"] == "We shipped on time."
+    invalid = {**raw, "statesOutcome": "9"}
+    with patch("interview_feedback.call_local_model", return_value=invalid):
+        try:
+            rate_answer(data)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("A rating cited an excerpt outside the answer")
+
+
 def main():
+    check_interview_feedback()
     check_interview_prep()
     check_model_download()
     check_cv_import()
@@ -229,7 +252,8 @@ def main():
                     assert b"setup-model" in response.read()
                 linkedin_route = address + LINKEDIN_ROUTE.lstrip("/")
                 for endpoint in (route, address + "api/local-ai/clarify", address + "api/local-ai/rank-evidence",
-                                 address + "api/local-ai/import-cv", linkedin_route, address + INTERVIEW_ROUTE.lstrip("/")):
+                                 address + "api/local-ai/import-cv", linkedin_route, address + INTERVIEW_ROUTE.lstrip("/"),
+                                 address + FEEDBACK_ROUTE.lstrip("/")):
                     for headers, status in (
                         ({"Origin": "https://example.test", "Content-Type": "application/json"}, 403),
                         ({"Content-Type": "application/json"}, 403),

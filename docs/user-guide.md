@@ -29,6 +29,8 @@ On a submitted application, choose **Move to Interview** to add the first round.
 
 In a round, choose **Prepare for interview**. Check the vacancy requirements, choose the language and enter confirmed examples. You can bring in bullet points from the approved CV for that application, then edit or remove them before generating anything. **Prepare with local Qwen** sends the visible inputs to Ollama on your computer. The suggestions reflect the role and round. Review them before using them. **Copy practice brief** lets you take the same context to a practice tool of your choice. The demo shows a fictional example without calling a model.
 
+Choose **Practise this question**, type an answer and select **Rate with local Qwen**. Relevance, structure, your actions and the outcome each get a score from 0 to 2. A hypothetical answer can describe how you would measure success. Use the excerpts and feedback to revise your answer and try again. This is a practice score based on the text you entered. It cannot predict an employer’s decision. Lodestar clears the answer and rating when you close preparation.
+
 ## Find and screen opportunities
 
 1. In **Opportunities → Job search profile**, set a target title, alternate titles, keywords and a location. Lodestar uses those preferences to create search links and assess matches. Open a search link to see results on the relevant job site.
