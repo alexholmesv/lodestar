@@ -9,6 +9,7 @@
  <link rel="stylesheet" href="opportunities.css">
  <link rel="stylesheet" href="applications.css">
  <link rel="stylesheet" href="dashboard.css">
+ <link rel="stylesheet" href="cv-library.css">
  <script defer src="workspace-storage.js">
  </script>
  <script defer src="profile-history.js"></script>
@@ -289,9 +290,10 @@
  </article>
 </section>
 <section id="profile" hidden>
-<form class="panel" id="personal-profile" hidden>
- <h2>Candidate profile</h2>
- <section id="cv-import" aria-labelledby="cv-import-heading" hidden>
+<form class="panel profile-editor" id="personal-profile" hidden>
+ <div class="toolbar"><h2>Candidate profile</h2><a href="#saved-cvs">Saved CVs</a></div>
+ <div class="profile-import-options">
+ <section id="cv-import" class="profile-import-option" aria-labelledby="cv-import-heading" hidden>
   <h3 id="cv-import-heading">Import your CV</h3>
   <p id="cv-import-help">Qwen reads your CV on this computer and suggests profile, work and education fields for you to check.</p>
   <label><span id="cv-import-file-label">CV file (Word, PDF or text, up to 2 MB)</span><input id="cv-import-file" type="file" accept=".docx,.pdf,.txt"></label>
@@ -304,12 +306,8 @@
    <a id="cv-import-setup" href="../setup-local.html" target="_blank" rel="noopener">Set up local AI</a>
   </div>
   <p id="cv-import-status" role="status" class="muted"></p>
-  <details id="cv-import-source" hidden>
-   <summary id="cv-import-source-label">Read the source text</summary>
-   <textarea id="cv-import-source-text" rows="8" readonly aria-labelledby="cv-import-source-label"></textarea>
-  </details>
  </section>
- <section id="linkedin-import" aria-labelledby="linkedin-import-title" hidden>
+ <section id="linkedin-import" class="profile-import-option" aria-labelledby="linkedin-import-title" hidden>
   <h3 id="linkedin-import-title" tabindex="-1">Import LinkedIn export</h3>
   <details id="linkedin-import-instructions">
    <summary id="linkedin-import-help">Where do I get the file?</summary>
@@ -328,6 +326,17 @@
   <p class="muted" id="linkedin-import-privacy">Your profile and career details are read on this computer. Review them before saving.</p>
   <p class="muted" id="linkedin-import-status" role="status"></p>
  </section>
+ </div>
+ <section class="profile-import-review" id="profile-import-review" aria-labelledby="profile-review-title" hidden>
+  <h3 id="profile-review-title" tabindex="-1">Review imported details</h3>
+  <p id="profile-review-help">Check the highlighted fields against your original, then confirm and save below.</p>
+  <details id="cv-import-source" hidden>
+   <summary id="cv-import-source-label">Read the source text</summary>
+   <textarea id="cv-import-source-text" rows="8" readonly aria-labelledby="cv-import-source-label"></textarea>
+  </details>
+ </section>
+ <section class="profile-fields" aria-labelledby="profile-contact-heading">
+ <h3 id="profile-contact-heading">Contact details and summary</h3>
  <div class="grid">
   <label>Full name<input name="name" autocomplete="name" maxlength="120"></label>
   <label>Email<input name="email" type="email" autocomplete="email" maxlength="254"></label>
@@ -336,13 +345,14 @@
   <label>LinkedIn URL (optional)<input name="linkedin" type="url" maxlength="300"></label>
  </div>
  <label>Relevant experience<textarea name="background" rows="5" maxlength="3000"></textarea></label>
- <details id="profile-application-details">
+ </section>
+ <details id="profile-application-details" class="profile-group">
   <summary id="profile-application-heading">Skills, languages and certifications</summary>
   <label><span id="profile-skills-label">Skills</span><textarea name="skills" rows="3" maxlength="3000"></textarea></label>
   <label><span id="profile-languages-label">Languages and proficiency</span><textarea name="languages" rows="3" maxlength="2000"></textarea></label>
   <label><span id="profile-certifications-label">Certifications and issuers</span><textarea name="certifications" rows="3" maxlength="2000"></textarea></label>
  </details>
- <details id="profile-history-editor">
+ <details id="profile-history-editor" class="profile-group">
   <summary>Work and education for form autofill</summary>
   <p>Add the entries you want to reuse on employer forms. Dates can be a year, year and month, or a full date.</p>
   <h3>Work history</h3>
@@ -352,8 +362,23 @@
   <div id="profile-education"></div>
   <button type="button" class="outline" id="add-profile-education">Add education</button>
  </details>
- <label id="cv-import-confirm-label" class="check" hidden><input id="cv-import-confirm" type="checkbox"><span id="cv-import-confirm-text">I checked each imported field against the original.</span></label>
- <button id="cv-import-discard" type="button" class="outline" hidden>Discard imported entries</button>
- <button class="primary">Save profile</button>
-</form><div class="panel"><div class="toolbar"><h2>CV variants</h2><button class="primary" id="add-variant">Add CV variant</button></div><p class="muted">Add other versions as plain text.</p><div id="variants"></div></div><div class="panel"><h2>Restore a backup</h2><p class="muted">Restore recruiters, opportunities, and CV variants from an exported workspace backup.</p><input aria-label="Workspace backup file" id="restore" type="file" accept=".json,application/json"></div></section>
+ <footer class="profile-save">
+  <label id="cv-import-confirm-label" class="check" hidden><input id="cv-import-confirm" type="checkbox"><span id="cv-import-confirm-text">I checked each imported field against the original.</span></label>
+  <div class="filters">
+   <button class="primary">Save profile</button>
+   <button id="cv-import-discard" type="button" class="outline" hidden>Discard imported entries</button>
+  </div>
+ </footer>
+</form>
+<section class="panel cv-library-panel" aria-labelledby="saved-cvs">
+ <div class="toolbar"><h2 id="saved-cvs">Saved CVs</h2><button class="primary" id="add-variant">Add CV</button></div>
+ <p class="muted">Keep a version for each type of role. Choose a saved CV when you prepare an application.</p>
+ <div id="variants" class="cv-library-list"></div>
+</section>
+<details class="panel">
+ <summary>Restore a backup</summary>
+ <p class="muted">Restore recruiters, opportunities, and CV variants from an exported workspace backup.</p>
+ <input aria-label="Workspace backup file" id="restore" type="file" accept=".json,application/json">
+</details>
+</section>
 </main><dialog id="dialog"><form id="record-form"><div class="toolbar"><h2 id="dialog-title"></h2><button class="outline" type="button" id="cancel">Close</button></div><div id="fields"></div><div class="filters"><button class="primary">Save changes</button><button class="outline danger" type="button" id="remove" hidden>Delete</button></div></form></dialog><div id="toast" role="status"></div></body></html>

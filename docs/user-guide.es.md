@@ -15,7 +15,7 @@ En la edición personal, después de elegir el puesto que buscas, pulsa **Import
 1. En un ordenador, abre LinkedIn y entra en **Yo → Ajustes y privacidad → Privacidad de datos → Descargar tus datos**.
 2. Selecciona **Perfil**, **Puestos** y **Formación**. Si quieres incluir otros datos, añade **Correo electrónico**, **Números de teléfono**, **Aptitudes**, **Idiomas** o **Certificaciones**. Pulsa **Solicitar archivo** y descarga el ZIP cuando LinkedIn te avise por correo.
 3. Arrastra el ZIP sin descomprimir a la zona de importación o selecciona el archivo. Si ya lo descomprimiste, puedes seleccionar los CSV compatibles.
-4. Revisa el perfil, los datos de contacto, la experiencia, la formación y las credenciales. Comprueba las fechas y los datos de contacto que falten, confirma la revisión y guarda el perfil. Los datos que ya tenías guardados se conservan. Si el archivo solo contiene correos antiguos o sin confirmar, el campo queda vacío.
+4. En **Revisa los datos importados**, comprueba los campos destacados con el original. Completa las fechas y los datos de contacto que falten, confirma la revisión y guarda el perfil. Los datos que ya tenías guardados se conservan. Si el archivo solo contiene correos antiguos o sin confirmar, el campo queda vacío.
 
 La importación lee los datos de la candidatura en tu ordenador sin usar IA ni conectar tu cuenta de LinkedIn. Admite un ZIP de hasta 10 MB o archivos CSV de hasta 512 KB cada uno. [Ayuda de LinkedIn para descargar tus datos](https://www.linkedin.com/help/linkedin/answer/a1339364)
 

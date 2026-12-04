@@ -25,6 +25,7 @@ function stageProfileImport(profile, history) {
   const suggestion = profile[field];
   if (!control.value.trim() && typeof suggestion === 'string' && suggestion) {
    control.value = suggestion.slice(0, control.maxLength);
+   control.dataset.imported = '';
    importedProfileFields.push({ control, value: control.value });
   }
  }
@@ -42,6 +43,7 @@ function stageProfileImport(profile, history) {
    if (seen.has(key)) continue;
    const row = addProfileHistoryEntry(kind, entry);
    if (row) {
+    row.dataset.imported = '';
     importedHistoryRows.push(row);
     seen.add(key);
    } else atCapacity = true;
@@ -55,6 +57,8 @@ function stageProfileImport(profile, history) {
  $('cv-import-confirm').checked = false;
  $('cv-import-confirm-label').hidden = false;
  $('cv-import-discard').hidden = false;
+ $('profile-import-review').hidden = false;
+ $('profile-review-title').focus();
  updateProfileImportControls();
  return { added: importedHistoryRows.length + importedProfileFields.length, atCapacity };
 }
@@ -83,12 +87,15 @@ function finishProfileImport(token) {
 
 // Clear the unsaved review when a saved workspace is reloaded or a review is accepted.
 function clearProfileImport() {
+ for (const { control } of importedProfileFields) delete control.dataset.imported;
+ for (const row of importedHistoryRows) delete row.dataset.imported;
  pendingCvText = '';
  pendingLinkedIn = false;
  activeProfileImport = null;
  importedProfileFields = [];
  importedHistoryRows = [];
  $('cv-import-confirm-label').hidden = true;
+ $('profile-import-review').hidden = true;
  $('cv-import-confirm').checked = false;
  $('cv-import-source').hidden = true;
  $('cv-import-source-text').value = '';
@@ -130,6 +137,8 @@ function saveReviewedProfileImport() {
 
 if (customPreview && !hostedDemo && typeof fetch === 'function') {
  if (previewSetup.profile.locale === 'es') {
+  $('profile-review-title').textContent = 'Revisa los datos importados';
+  $('profile-review-help').textContent = 'Comprueba los campos destacados con el original y confirma antes de guardar más abajo.';
   $('cv-import-confirm-text').textContent = 'He revisado cada dato importado con el documento original.';
   $('cv-import-discard').textContent = 'Descartar datos importados';
  }

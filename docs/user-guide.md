@@ -13,7 +13,7 @@ In the personal edition, choose **Import CV and review details** after setting y
 1. On a computer, open LinkedIn and go to **Me → Settings & Privacy → Data privacy → Download your data**.
 2. Select **Profile**, **Positions** and **Education**. Add **Email Addresses**, **Phone Numbers**, **Skills**, **Languages** or **Certifications** if you want to bring those over too. Choose **Request archive**, then download the ZIP when LinkedIn emails you.
 3. Drop the unopened ZIP into the import area, or choose **Choose files**. You can also select supported CSV files if you already extracted them.
-4. Review your profile, contact details, work and education, and any additional qualifications. Check blank dates and contact details, then confirm and choose **Save profile**. Existing profile values stay in place. The import leaves your email blank if the export only contains unconfirmed or historical addresses.
+4. In **Review imported details**, check the highlighted fields against your original. Fill any missing dates and contact details, then confirm and choose **Save profile**. Existing values stay in place. The import leaves your email blank if the export only contains unconfirmed or historical addresses.
 
 The import reads the selected application details on your computer without AI or a LinkedIn connection. It accepts a ZIP up to 10 MB or individual CSV files up to 512 KB each. [LinkedIn download help](https://www.linkedin.com/help/linkedin/answer/a1339364)
 

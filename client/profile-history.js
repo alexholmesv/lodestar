@@ -27,10 +27,10 @@ function validProfileHistory(history) {
 function addProfileHistoryEntry(kind, entry = {}) {
  const list = $('profile-' + kind);
  if (list.children.length >= profileHistoryLimit) return;
- const row = node('fieldset');
+ const row = node('fieldset', undefined, 'profile-history-entry');
  row.append(node('legend', kind === 'work' ? 'Job' : 'Education entry'));
  for (const [key, title] of Object.entries(profileHistoryFields[kind])) {
-  const label = node('label', title);
+  const label = node('label', title, key === 'description' ? 'profile-history-wide' : undefined);
   const input = node(key === 'description' ? 'textarea' : 'input');
   input.dataset.historyField = key;
   input.value = entry[key] || '';
