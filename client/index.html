@@ -56,6 +56,7 @@
  </script>
  <script defer src="application-activity.js"></script>
  <script defer src="interview-studio.js"></script>
+ <script defer src="interview-prep.js"></script>
  <script defer src="screening.js">
  </script>
  <script defer src="search-profile.js">
@@ -175,6 +176,27 @@
   <button id="interview-save" class="primary">Save round</button>
   <p id="interview-form-status" role="status"></p>
  </form>
+</dialog>
+<dialog id="interview-prep-dialog" aria-labelledby="interview-prep-title">
+ <div class="toolbar"><h2 id="interview-prep-title">Prepare for interview</h2><form method="dialog"><button id="interview-prep-close">Close</button></form></div>
+ <p id="interview-prep-context"></p>
+ <form id="interview-prep-form">
+  <div class="grid">
+   <label><span id="interview-prep-language-label">Interview language</span><select id="interview-prep-language"></select></label>
+   <input id="interview-prep-language-other" maxlength="60" hidden>
+  </div>
+  <label><span id="interview-prep-vacancy-label">Vacancy requirements</span><textarea id="interview-prep-vacancy" rows="4" maxlength="5000" required></textarea></label>
+  <label><span id="interview-prep-evidence-label">Verified experience examples (optional)</span><textarea id="interview-prep-evidence" rows="5" maxlength="5000" aria-describedby="interview-prep-hint"></textarea></label>
+  <p id="interview-prep-hint" class="muted">Use one example per line. Include only facts you can discuss in an interview.</p>
+  <div class="filters">
+   <button id="interview-prep-use-cv" type="button" hidden>Bring in examples from approved CV</button>
+   <button id="interview-prep-generate" class="primary">Prepare with local Qwen</button>
+  </div>
+ </form>
+ <p id="interview-prep-status" role="status"></p>
+ <ol id="interview-prep-results"></ol>
+ <button id="interview-prep-copy" type="button">Copy practice brief</button>
+ <label id="interview-prep-output" hidden><span id="interview-prep-output-label">Practice brief</span><textarea id="interview-prep-brief" rows="6" readonly></textarea></label>
 </dialog>
 <dialog id="application-activity" aria-labelledby="application-activity-title">
  <div class="toolbar"><h2 id="application-activity-title">Application activity</h2><form method="dialog"><button id="application-activity-close">Close</button></form></div>

@@ -12,6 +12,7 @@ import webbrowser
 
 import cv_import
 import linkedin_import
+import interview_prep
 from local_ai import (
     CLARIFY_ROUTE, MAX_REQUEST_BYTES, RANK_ROUTE, ROUTE, rank_evidence, suggest_questions, suggest_sources,
     validate_clarification, validate_reviewed_sources, validate_sources,
@@ -26,6 +27,7 @@ from workspace_db import (
 
 LOCAL_AI_ROUTES = {
     ROUTE: (validate_sources, suggest_sources),
+    interview_prep.ROUTE: (interview_prep.validate_request, interview_prep.prepare_interview),
     CLARIFY_ROUTE: (validate_clarification, suggest_questions),
     RANK_ROUTE: (validate_reviewed_sources, rank_evidence),
     cv_import.ROUTE: (cv_import.validate_request, cv_import.suggest_cv),
@@ -72,7 +74,7 @@ class WorkspaceHandler(SimpleHTTPRequestHandler):
             self.json_reply(200, setup_status())
         elif self.path == ROUTE:
             self.json_reply(200, {"available": True, "clarification": True, "evidenceRanking": True,
-                                  "cvImport": True, "linkedinImport": True})
+                                  "cvImport": True, "linkedinImport": True, "interviewPrep": True})
         else:
             super().do_GET()
 

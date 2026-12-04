@@ -25,6 +25,12 @@ En **Dashboard** puedes ver las ofertas guardadas que siguen abiertas, las candi
 
 Abre **Actividad de la candidatura** en una candidatura enviada para registrar una respuesta de la empresa, del contacto de selección o tuya. Elige la fecha y añade una nota si te resulta útil. **Candidaturas con respuesta** cuenta una vez cada candidatura que haya recibido respuesta de la empresa o del contacto de selección.
 
+## Registra y prepara tus entrevistas
+
+En una candidatura enviada, elige **Pasar a entrevista** para añadir la primera ronda. Añade más rondas desde **Entrevistas** y actualiza su estado cuando se realicen o se cancelen. Cada ronda conserva su fecha, formato, notas y seguimiento. El panel cuenta la candidatura una vez y muestra las rondas por separado.
+
+En una ronda, elige **Preparar entrevista**. Revisa los requisitos de la vacante, elige el idioma y añade ejemplos confirmados. Puedes traer ejemplos del CV aprobado para esa candidatura y editarlos o quitarlos antes de generar preguntas. **Preparar con Qwen local** envía los datos visibles a Ollama en tu equipo. Las sugerencias tienen en cuenta la vacante y la ronda. Revísalas antes de usarlas. Con **Copiar resumen para practicar** puedes llevar esos datos a la herramienta que elijas. La demo muestra un ejemplo ficticio sin llamar a ningún modelo.
+
 ## Encuentra y revisa ofertas
 
 1. En **Opportunities → Job search profile**, indica el puesto, otros nombres habituales, palabras clave y una ubicación. Lodestar usa esos datos para crear enlaces de búsqueda y señalar coincidencias. Abre cada enlace para ver los resultados en el portal correspondiente.

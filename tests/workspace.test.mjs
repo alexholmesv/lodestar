@@ -298,3 +298,13 @@ test('the fictional interview has two rounds and stays out of a fresh personal w
  personal("show('interviews')");
  assert.equal(personal("$('page-title').textContent"), 'Entrevistas');
 });
+
+test('the hosted sample shows round-specific preparation without contacting Qwen', () => {
+ const demo = openWorkspace({hostname:'example.test'});
+ demo("interviewPrepDialog.showModal = () => {}; interviewPrepForm.reset = () => {}; openInterviewPrep(state.jobs[1],state.interviewRounds[0]);");
+ assert.equal(demo("interviewPrepForm.hidden"), true);
+ assert.equal(demo("$('interview-prep-copy').hidden"), true);
+ assert.match(demo("$('interview-prep-results').children[0].children[0].textContent"), /coordinate.*release/i);
+ demo("openInterviewPrep(state.jobs[1],state.interviewRounds[1]);");
+ assert.match(demo("$('interview-prep-results').children[0].children[0].textContent"), /change in priorities/i);
+});

@@ -69,7 +69,8 @@ function renderInterviewStudio() {
   card.id = 'interview-' + round.id;
   card.tabIndex = -1;
   const actions = node('div', undefined, 'filters');
-  actions.append(button(interviewText('Edit round','Editar ronda'), () => editInterviewRound(job, round)),
+  actions.append(button(interviewText('Prepare for interview','Preparar entrevista'), () => openInterviewPrep(job, round)),
+   button(interviewText('Edit round','Editar ronda'), () => editInterviewRound(job, round)),
    button(interviewText('Add another round','Añadir otra ronda'), () => editInterviewRound(job)),
    button(interviewText('View application','Ver candidatura'), () => goToApplication(job)));
   card.append(node('h3', round.name), node('p', job.role + ' · ' + job.company),

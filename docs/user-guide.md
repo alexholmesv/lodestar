@@ -23,6 +23,12 @@ The import reads the selected application details on your computer without AI or
 
 Open **Application activity** on a submitted application to record a reply from the employer, their recruiter or yourself. Choose the date and add a note if useful. **Applications with a reply** counts each submitted application once when the employer or recruiter has replied.
 
+## Track and prepare for interviews
+
+On a submitted application, choose **Move to Interview** to add the first round. Add another round from **Interview Studio** and update it when it is attended or cancelled. Each round keeps its own date, format, notes and follow-up. The dashboard counts the application once and counts its rounds separately.
+
+In a round, choose **Prepare for interview**. Check the vacancy requirements, choose the language and enter confirmed examples. You can bring in bullet points from the approved CV for that application, then edit or remove them before generating anything. **Prepare with local Qwen** sends the visible inputs to Ollama on your computer. The suggestions reflect the role and round. Review them before using them. **Copy practice brief** lets you take the same context to a practice tool of your choice. The demo shows a fictional example without calling a model.
+
 ## Find and screen opportunities
 
 1. In **Opportunities → Job search profile**, set a target title, alternate titles, keywords and a location. Lodestar uses those preferences to create search links and assess matches. Open a search link to see results on the relevant job site.
