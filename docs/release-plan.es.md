@@ -96,6 +96,12 @@ Empieza con un modelo local en la edición personal. Indica el tamaño antes de 
 - **Datos del CV.** Antes de generar un borrador, indica qué proveedor recibirá los datos y qué se enviará. Envía solo los requisitos del puesto y la experiencia verificada que hagan falta. Conserva los datos de contacto y el resto de los registros en el dispositivo. Antes de publicar, documenta la base jurídica, la conservación y el borrado, el papel de cada proveedor, los acuerdos aplicables y las garantías para las transferencias. El usuario revisa el resultado antes de usarlo. [RGPD, artículos 5, 6, 13, 28, 32 y 44](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
 - **Recargas opcionales.** Si se ofrecen, consistirán en paquetes de borradores de Lodestar sujetos a las condiciones del proveedor. Guarda las credenciales del proveedor en el servidor. Verifica los pagos, evita cobros y abonos duplicados y aplica límites por usuario y un límite de gasto total. Revisa la información al comprador, las devoluciones y los impuestos de los mercados previstos antes de aceptar pagos.
 
+## Público y dispositivos previstos
+
+Lodestar es gratuito y está pensado principalmente para personas de unos 35 a 50 años que usan el ordenador para trabajar con documentos durante su búsqueda de empleo. Publica una aplicación web local para macOS y Windows. Diseña primero para pantallas estrechas y aprovecha el espacio adicional en pantallas grandes. La primera versión no incluye una aplicación independiente para iPhone o Android ni se publica en tiendas de aplicaciones.
+
+El primer inicio debe poder completarse sin comandos de terminal, una cuenta de desarrollador ni una cuenta de IA. Explica las dependencias en inglés y español, guía la configuración opcional de Ollama y Qwen y permite empezar a usar el programa sin IA local. Antes de publicar, comprueba el recorrido con una descarga limpia y una persona que use Lodestar por primera vez.
+
 ## Orden de trabajo · 3 de diciembre de 2026
 
 1. **Diseño y flujo de candidaturas.** Termina la interfaz adaptable con fondo oscuro cálido, acciones principales en naranja e indicadores de foco claros. Facilita el paso de Oportunidades a Candidaturas, la revisión de documentos y la consulta del estado de cada envío. Comprueba el contraste y la navegación con teclado en pantallas grandes y pequeñas.

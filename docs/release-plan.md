@@ -29,6 +29,12 @@
 
 The current slice covers the manual index and ranking. Automated discovery and refresh depend on supported sources and a place to run scheduled checks.
 
+## Release audience and device scope
+
+Lodestar is free and designed primarily for job seekers aged roughly 35–50 who use a computer for document-heavy work. Ship a local browser app for macOS and Windows. Use mobile-first layouts so the workflow stays readable at narrow widths, then use the space available on larger screens. A standalone iPhone or Android release and app-store distribution are outside the initial scope.
+
+Make the first run usable without terminal commands, a developer account, or an AI account. Explain missing prerequisites in English and Spanish, guide the optional Ollama and Qwen setup, and let people start the core workflow while skipping local AI. Check the first run with a clean download and a first-time user before release.
+
 ## Build order · 3 December 2026
 
 1. **Workspace design and application flow.** Finish the responsive dark interface, using warm charcoal, orange primary actions and clear focus indicators. On desktop and mobile, move from Opportunities to Applications with an explicit next step. Make approval state, document preview and submission history easy to find. Verify keyboard navigation and readable contrast.
