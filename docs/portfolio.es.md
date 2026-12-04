@@ -8,7 +8,7 @@ Lodestar nació de mi propia búsqueda de empleo. Quería dedicar menos tiempo a
 
 ## Cómo dirigí el desarrollo
 
-La IA escribió buena parte del código. Yo dirigí la arquitectura, el diseño, la selección de dependencias y las decisiones de publicación, con el rigor que aplico como gestor de proyectos tecnológicos. Definí cómo revisar, probar y publicar cada cambio. Esa es la capacidad que quiero mostrar.
+La IA escribió buena parte del código. Diseñé la arquitectura y fijé desde el inicio cómo elegir dependencias, probar cambios y publicar versiones. Mi trabajo fue dejar una aplicación que otra persona con experiencia pueda entender, mantener y ampliar.
 
 ## Qué se puede probar
 
@@ -26,7 +26,7 @@ Un iniciador en Python abre la aplicación en el navegador y guarda los datos en
 
 **Conservar el origen de cada dato.** Qwen detecta dudas y ordena la experiencia confirmada. Lodestar conserva el texto de cada dato y lo asocia a su empresa. Si cambia el documento, se vuelve a revisar y aprobar.
 
-**Facilitar el mantenimiento.** La revisión de ofertas, las aprobaciones, el almacenamiento y la exportación están separados. La vista previa y el PDF comparten maquetación. Probamos las migraciones, los guardados desde revisiones antiguas y el ZIP recién extraído.
+**Facilitar el mantenimiento.** La revisión de ofertas, las aprobaciones, el almacenamiento y la exportación tienen límites claros y pruebas propias. Cada descarga se ejecuta en su ordenador. Más instalaciones no añaden carga a una base de datos de CV ni a un servicio de IA compartido.
 
 **Probar la seguridad desde el inicio.** Las pruebas cubren la nueva aprobación tras una edición, el rechazo de escrituras desde otros orígenes, la separación de espacios y el autocompletado en la web prevista. La guía recoge las comprobaciones y lo que queda pendiente.
 

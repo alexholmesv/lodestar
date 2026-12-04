@@ -8,7 +8,7 @@ Lodestar grew out of my own job search. I wanted to spend less time tracking vac
 
 ## How I led the build
 
-AI wrote much of the code. I led the architecture, design, dependency choices and release decisions, applying the same discipline I bring to technical project management in IT. I set the review, testing and release standards. That’s the skill this project demonstrates.
+AI wrote much of the code. I designed the architecture and set the rules for dependencies, testing and releases from the start. My job was to make sure another developer could understand the decisions, take ownership and extend the app with confidence.
 
 ## What someone can try
 
@@ -26,7 +26,7 @@ A local Python launcher opens the app in the browser and saves the workspace to 
 
 **Keep the evidence attached.** Qwen flags gaps and ranks confirmed experience. Lodestar inserts facts verbatim and keeps results with the right employer. Edits invalidate the relevant approval.
 
-**Make changes easy to trace.** Separate modules handle screening, approvals, storage and exports. The CV preview and PDF share a layout. Tests cover migrations and stale writes, and we check each release ZIP from a clean extraction.
+**Make changes easy to trace.** Screening, approvals, storage and exports have clear boundaries. A developer can change one area and run its regression tests. Each personal download runs on its own computer, so more installs add no load to a shared CV database or AI service.
 
 **Test security from the start.** Tests cover fresh approval after edits, rejected cross-origin writes, workspace separation and autofill limited to the intended site. The security guide records what was tested and what remains open.
 
