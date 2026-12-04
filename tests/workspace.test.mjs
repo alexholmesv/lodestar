@@ -6,7 +6,8 @@ import { createContext, runInContext } from 'node:vm';
 const client = new URL('../client/', import.meta.url);
 const html = readFileSync(new URL('index.html', client), 'utf8');
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(([, id]) => id);
-const scripts = [...html.matchAll(/<script defer src="([^"]+)"/g)].map(([, name]) => name);
+const scriptTags = [...html.matchAll(/<script defer src="([^"]+)">([\s\S]*?)<\/script>/g)];
+const scripts = scriptTags.map(([, name]) => name);
 
 // Minimal DOM for workflow smoke tests. Layout, focus and actual downloads need browser tests.
 class TestElement {
@@ -60,6 +61,13 @@ function openWorkspace({ hostname = 'localhost', storage = new Map(), now = 1000
   }
   return code => runInContext(code, context);
 }
+
+test('workspace script tags close before the next dependency', () => {
+  for(const [,name,body] of scriptTags)assert.equal(body.trim(),'',name);
+  for(const dependency of ['cv-answers.js','writing-languages.js','cv-source-review.js']){
+    assert(scripts.indexOf(dependency)>=0&&scripts.indexOf(dependency)<scripts.indexOf('ai-prompt.js'),dependency);
+  }
+});
 
 test('the app boots with unique document IDs', () => {
   assert.equal(new Set(ids).size, ids.length);
