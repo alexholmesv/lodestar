@@ -74,6 +74,18 @@ test('the app boots with unique document IDs', () => {
   openWorkspace();
 });
 
+test('document review keeps CV preview available and preserves approval progress on save', () => {
+  assert.match(html,/<div class="toolbar review-heading">[\s\S]*?id="preview-cv"/);
+  openWorkspace()(`
+    startDraft(state.recruiters[0],true);
+    selectDraft('letter');
+    assert.equal($('active-document-label').textContent,'Cover letter draft');
+    $('save-pack').onclick();
+    assert.match($('draft-status').textContent,/Draft saved/);
+    assert.equal($('review-state').textContent,'0 of 3 approved');
+  `);
+});
+
 test('listing and document approvals gate the application workspace', () => {
   openWorkspace()(`
     const job=state.jobs[0];

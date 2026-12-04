@@ -44,12 +44,6 @@
  box-shadow: inset 0 2px 6px #0005;
 }
 .review-actions { margin-top: .85rem; }
-.review-actions #approve-part:not(:disabled) {
- background: #ff9858;
- color: #261209;
- border-color: #ffae79;
- box-shadow: 0 4px 14px #2b1408a0, inset 0 1px #ffd0af80;
-}
 #review-state { font-variant-numeric: tabular-nums; }
 #apply-dialog, #cv-preview-dialog {
  background: #251e1af5;
@@ -64,4 +58,23 @@
  #draft-tabs.review-documents { grid-template-columns: repeat(auto-fit, minmax(min(100%, 5rem), 1fr)); }
  #draft-tabs.review-documents > button { padding: .55rem .5rem; }
  .review-actions > button { flex: 1 1 8rem; }
+}
+
+.review-heading #review-state { margin: .25rem 0 0; color: var(--muted); }
+.draft-editor-toolbar { margin-top: .9rem; }
+.draft-editor-toolbar label { margin: 0; font-size: 1.05rem; }
+.draft-editor-toolbar .filters { margin: 0; }
+#draft-status:empty { display: none; }
+.review-actions {
+ border-top: 1px solid var(--review-border);
+ padding-top: .8rem;
+}
+.draft-editor-toolbar #approve-part:not(:disabled) {
+ background: #ff9858;
+ color: #261209;
+ border-color: #ffae79;
+}
+@media (max-width: 600px) {
+ .draft-editor-toolbar { display: grid; }
+ .draft-editor-toolbar .filters > button { flex: 1 1 7rem; }
 }

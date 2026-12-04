@@ -210,7 +210,12 @@
   <textarea id="ai-prompt-text" rows="8" readonly></textarea>
  </label>
 </details>
-<div class="panel review-panel" id="draft-output" hidden><div class="toolbar review-heading"><h2>Review your application</h2><button class="outline" id="download-draft">Download text</button></div><div id="route-detail"></div>
+<div class="panel review-panel" id="draft-output" hidden>
+ <div class="toolbar review-heading">
+  <div><h2>Review your application</h2><p id="review-state" role="status"></p></div>
+  <button class="outline" id="preview-cv" type="button">Preview CV PDF</button>
+ </div>
+ <div id="route-detail"></div>
 <div id="form-submission" class="submission-route" hidden>
  <h3>Submit on the recruiter site</h3>
  <p>This draft uses a website form. Approve your CV and cover letter, then open the form and submit it there.</p>
@@ -221,7 +226,17 @@
   <button type="button" id="recruiter-autofill">Copy autofill profile</button>
  </div>
  <p class="muted">To autofill, open Job Hunt Autofill in Chrome on the submission site, paste the profile, and review the fields before filling them.</p>
-</div><button id="copy-application-details" type="button">Copy details for application forms</button><div class="grid" id="mail-fields"><label>Recipient email<input type="email" id="pack-to" required></label><label>Email subject<input id="pack-subject" required></label></div><div class="review-documents" id="draft-tabs" role="group" aria-label="Application documents"><button id="review-email-tab" data-draft="email"><span>Email</span><small class="document-status">To review</small></button><button data-draft="letter"><span>Cover letter</span><small class="document-status">To review</small></button><button data-draft="cv"><span>Tailored CV</span><small class="document-status">To review</small></button></div><div id="cv-actions" class="filters"><button id="preview-cv">Preview CV PDF</button><button id="download-cv-current">Download CV PDF</button><button id="download-cv-word" type="button">Download CV in Word</button></div><textarea id="draft-text" aria-label="Editable draft" rows="16"></textarea><div class="filters" id="ranked-evidence-insert" hidden><label>Ranked CV evidence<select id="ranked-evidence-choice"></select></label><button id="insert-ranked-evidence" type="button">Insert at cursor</button></div><div class="filters review-actions"><button class="outline" id="copy">Copy text</button><button class="primary" id="approve-part">Approve document</button><button id="save-pack">Save changes</button><button class="primary" id="open-email" disabled>Download email with attachments</button><span id="review-state" role="status"></span><span id="draft-status" role="status"></span></div></div></section>
+</div><button id="copy-application-details" type="button">Copy details for application forms</button><div class="grid" id="mail-fields"><label>Recipient email<input type="email" id="pack-to" required></label><label>Email subject<input id="pack-subject" required></label></div><div class="review-documents" id="draft-tabs" role="group" aria-label="Application documents"><button id="review-email-tab" data-draft="email"><span>Email</span><small class="document-status">To review</small></button><button data-draft="letter"><span>Cover letter</span><small class="document-status">To review</small></button><button data-draft="cv"><span>Tailored CV</span><small class="document-status">To review</small></button></div><div id="cv-actions" class="filters"><button id="download-cv-current">Download CV PDF</button><button id="download-cv-word" type="button">Download CV in Word</button></div><div class="toolbar draft-editor-toolbar">
+ <label id="active-document-label" for="draft-text">Email draft</label>
+ <div class="filters">
+  <button class="outline" id="copy" type="button">Copy text</button>
+  <button class="outline" id="download-draft" type="button">Download text</button>
+  <button id="save-pack" type="button">Save changes</button>
+  <button class="primary" id="approve-part" type="button">Approve document</button>
+ </div>
+</div>
+<p id="draft-status" role="status"></p>
+<textarea id="draft-text" rows="16"></textarea><div class="filters" id="ranked-evidence-insert" hidden><label>Ranked CV evidence<select id="ranked-evidence-choice"></select></label><button id="insert-ranked-evidence" type="button">Insert at cursor</button></div><div class="filters review-actions"><button class="primary" id="open-email" disabled>Download email with attachments</button></div></div></section>
 <section id="about" hidden>
  <article class="panel">
   <h2>Built to be maintained</h2>
