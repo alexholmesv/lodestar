@@ -90,9 +90,15 @@ The portfolio demo will ship as a **Kotodama Familiar**. It is already a static 
 
 Automate deterministic rules and the main browser workflows. Reserve manual review for visual quality, OS installation behavior, keyboard and screen-reader checks, and release verification.
 
-The installed edition must let users specify the writing language for each CV, cover letter and recruiter message independently of the interface. Offer a dropdown for common languages and an option to enter another. Use the CV language as the default for the other documents. Use those settings with the local model and keep editing and review available for every output. Include German alongside English, Spanish and Japanese in the release matrix, with checks for layout and language quality. Add more script and language cases as coverage grows.
+English and Spanish are the only interface languages in scope. Setup offers both. Complete bilingual coverage of the workspace is still a release check. The installed edition must let users specify the writing language for each CV, cover letter and recruiter message independently of the interface. Offer a dropdown for common languages and an option to enter another. Use the CV language as the default for the other documents. Use those settings with the local model and keep editing and review available for every output. Keep writing language choices open. Test across Latin, Cyrillic, Devanagari, right-to-left and East Asian scripts. Check clarification language, factual fidelity, natural wording, and PDF and Word layout separately. Name the languages verified for each release.
 
 In one local mixed-language smoke test, Qwen wrote a German CV bullet, a French letter paragraph and an English recruiter message as requested. It changed the German go-live date into a project start date and added unsupported claims in French. Matching the requested languages and preserving the source facts are separate release checks.
+
+### Writing across languages
+
+The [language benchmark](../experiments/evaluate_cv_languages.py) checks French, Bulgarian, Portuguese, Hindi, and Arabic. Run `python3 -B experiments/evaluate_cv_languages.py`. It uses fictional evidence and an installed local Qwen model. The same test asks about an unconfirmed tool, then checks a CV bullet, cover letter paragraph, and recruiter message after a scripted omission.
+
+Qwen asked about the tool in all five languages and kept the number 18% in all 15 drafts. It changed or blurred the meaning of median wait time in every sample. The benchmark now checks the metric and percentage separately. Language matching and script checks are a minimum. Reviewers should also check local terminology, idiom and employer names, and test right-to-left reading order, glyph rendering and exports. Keep custom language and regional variants available even when a language has no release verification yet.
 
 ### Local AI evaluation
 

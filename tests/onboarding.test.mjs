@@ -107,3 +107,13 @@ test('search regions and writing languages survive a restart and are separate fr
   assert.equal(resumed.get('recruiterLanguage-custom').value,'Basque');
   assert.equal(resumed.get('coverLetterLanguage').value,'German');
 });
+
+test('the setup interface offers English and Spanish separately from writing languages', () => {
+  const [, choices] = markup.match(/<select id="language"[^>]*>([\s\S]*?)<\/select>/);
+  assert.deepEqual([...choices.matchAll(/<option value="([^"]+)"/g)].map(([,value])=>value),['en','es']);
+  const ui=openPreview(new Map());
+  const writingOptions=ui.get('documentLanguage').options.map(option=>option.value);
+  for(const name of ['French','Portuguese','Hindi','Arabic','__other__']){
+    assert(writingOptions.includes(name));
+  }
+});

@@ -21,9 +21,15 @@ El inventario bilingüe de dependencias registra los plazos de soporte. La revis
 - El ZIP de uso personal arrancó en una carpeta recién descomprimida. Incluye iniciadores para macOS y Windows y requiere Python 3.
 - La rama de integración reúne el aviso de privacidad, la restauración de copias, la búsqueda por empresa y el ZIP. Antes de publicar quedan las comprobaciones de GitHub, el arranque en equipos limpios con macOS y Windows y las pruebas de navegador.
 
-La edición instalada debe permitir elegir por separado el idioma de cada CV, carta y mensaje, con independencia del idioma de la interfaz. El desplegable recoge los idiomas más habituales y permite escribir otro si hace falta. Si no se indica otro idioma para la carta o el mensaje, se usa el del CV. El modelo local debe respetar esas opciones y permitir editar y revisar cada borrador. Incluye el alemán junto al inglés, el español y el japonés en las pruebas de publicación, con comprobaciones de redacción y formato. Amplía la cobertura con otros idiomas y sistemas de escritura.
+La interfaz se limita al inglés y al español. La configuración inicial ofrece ambos idiomas. Completar la traducción del espacio de trabajo sigue pendiente de verificación. La edición instalada debe permitir elegir por separado el idioma de cada CV, carta y mensaje, con independencia del idioma de la interfaz. El desplegable recoge los idiomas más habituales y permite escribir otro si hace falta. Si no se indica otro idioma para la carta o el mensaje, se usa el del CV. El modelo local debe respetar esas opciones y permitir editar y revisar cada borrador. Permite elegir cualquier idioma de redacción. Prueba escrituras latinas, cirílicas, devanagari, de derecha a izquierda y de Asia oriental. Comprueba por separado el idioma de las preguntas, la fidelidad a los datos, la naturalidad y el formato en PDF y Word. Indica los idiomas verificados en cada versión.
 
 En una prueba local con varios idiomas, Qwen generó un punto del CV en alemán, un párrafo de la carta en francés y un mensaje en inglés. En alemán confundió la fecha de puesta en producción con la de inicio del proyecto y en francés añadió afirmaciones sin confirmar. Respetar los idiomas solicitados y conservar los hechos originales son comprobaciones distintas.
+
+### Redacción en distintos idiomas
+
+La [prueba de idiomas](../experiments/evaluate_cv_languages.py) cubre el francés, el búlgaro, el portugués, el hindi y el árabe. Ejecuta `python3 -B experiments/evaluate_cv_languages.py`. Usa datos ficticios y un modelo Qwen instalado en el equipo. Primero comprueba si el modelo pregunta por una herramienta no confirmada. Después revisa un punto del CV, un párrafo de la carta y un mensaje tras simular la decisión de omitir esa herramienta.
+
+Qwen preguntó por la herramienta en los cinco idiomas y conservó el 18% en los 15 borradores. Cambió o desdibujó el significado de la mediana del tiempo de espera en todos. La prueba comprueba ahora el porcentaje y el indicador por separado. También hay que revisar la terminología, la naturalidad y los nombres de empresa, y probar el orden de lectura de derecha a izquierda, los caracteres y la exportación. Se pueden elegir idiomas y variantes regionales aunque todavía no se hayan verificado para una versión.
 
 ### Evaluación de IA local
 
