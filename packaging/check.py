@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 from build import package
 from cv_import import suggest_cv, validate_request
-from linkedin_import import import_history as import_linkedin_history
+from linkedin_import import import_profile as import_linkedin_profile
 from linkedin_import import ROUTE as LINKEDIN_ROUTE, validate_request as validate_linkedin_request
 from setup_runtime import MODEL, SETUP_ROUTE, download_model, setup_status, update_job
 from unittest.mock import patch
@@ -99,7 +99,17 @@ def linkedin_fixture():
                  'Example Studio,Delivery Lead,"Built launch plans,\r\ncoordinated releases.",Barcelona,May 2022,\r\n').encode()
     education = ("\ufeffSchool Name,Start Date,End Date,Notes,Degree Name,Activities\r\n"
                  "Example University,2016,2019,,BSc Computing,\r\n").encode()
-    files = {"Positions.csv": positions, "Education.csv": education}
+    files = {
+        "Positions.csv": positions, "Education.csv": education,
+        "Profile.csv": ("First Name,Last Name,Headline,Summary,City,Public Profile URL,Address,Birth Date\n"
+                        "Fictional,Alex,Delivery lead,Coordinated releases,Barcelona,"
+                        "https://www.linkedin.com/in/fictional-alex,Private address,Private date\n").encode(),
+        "Email Addresses.csv": b"Email Address,Confirmed,Primary\nold@example.test,Yes,No\nalex@example.test,Yes,Yes\n",
+        "Phone Numbers.csv": b"Number,Type\n+1 202 555 0100,Mobile\n",
+        "Skills.csv": b"Name\nProject delivery\nStakeholder engagement\n",
+        "Languages.csv": b"Name,Proficiency\nSpanish,Native\n",
+        "Certifications.csv": b"Name,Authority,License Number\nExample Certificate,Example Institute,Private identifier\n",
+    }
     archive = BytesIO()
     with ZipFile(archive, "w") as package:
         for name, content in files.items():
@@ -112,19 +122,30 @@ def linkedin_fixture():
 def check_linkedin_import():
     """Verify equivalent archive and CSV results and rejection of unsupported data."""
     payload, files = linkedin_fixture()
-    imported = import_linkedin_history(validate_linkedin_request(payload))
+    imported = import_linkedin_profile(validate_linkedin_request(payload))
     csv_payload = {"files": [{"name": name, "content": b64encode(content).decode()} for name, content in files.items()]}
-    assert import_linkedin_history(validate_linkedin_request(csv_payload)) == imported
-    assert imported == {"history": {
+    assert import_linkedin_profile(validate_linkedin_request(csv_payload)) == imported
+    assert imported == {"profile": {"name": "Fictional Alex", "background": "Coordinated releases", "city": "Barcelona",
+                                    "linkedin": "https://www.linkedin.com/in/fictional-alex", "email": "alex@example.test",
+                                    "phone": "+1 202 555 0100", "skills": "Project delivery\nStakeholder engagement",
+                                    "languages": "Spanish · Native", "certifications": "Example Certificate · Example Institute"},
+                        "history": {
         "work": [{"title": "Delivery Lead", "employer": "Example Studio", "start": "2022-05", "end": "",
                   "description": "Built launch plans,\r\ncoordinated releases."}],
         "education": [{"institution": "Example University", "qualification": "BSc Computing",
                        "field": "", "start": "2016", "end": "2019"}],
     }}
+    assert import_linkedin_profile({"profile.csv": b"First Name,Last Name\nFictional,Alex\n"}) == {
+        "profile": {"name": "Fictional Alex"}, "history": {}}
+    assert import_linkedin_profile({
+        "profile.csv": b"First Name,Last Name\nFictional,Alex\n",
+        "email addresses.csv": b"Email Address,Confirmed,Primary\nold@example.test,Yes,No\nunknown@example.test,No,Yes\n",
+        "phone numbers.csv": b"Phone Number\n+1 202 555 0100\n+1 202 555 0101\n",
+    })["profile"] == {"name": "Fictional Alex"}
     for bad_files in ({"education.csv": b"Email,First Name\nuser@example.test,Sample"},
                       {"export.zip": b"Not a ZIP"}):
         try:
-            import_linkedin_history(bad_files)
+            import_linkedin_profile(bad_files)
         except ValueError:
             pass
         else:

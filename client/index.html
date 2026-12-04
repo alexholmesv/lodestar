@@ -315,17 +315,17 @@
    <summary id="linkedin-import-help">Where do I get the file?</summary>
    <ol>
     <li id="linkedin-import-settings">Open LinkedIn on a computer. Under Me, choose Settings &amp; Privacy, then Data privacy and Download your data.</li>
-    <li id="linkedin-import-request">Select Positions and Education, then choose Request archive.</li>
+    <li id="linkedin-import-request">Select Profile, Positions and Education. Add Email Addresses, Phone Numbers, Skills, Languages or Certifications to include those details. Then choose Request archive.</li>
     <li id="linkedin-import-unzip">When LinkedIn emails you that it’s ready, download the ZIP. You can leave it zipped.</li>
    </ol>
    <a id="linkedin-import-guide" href="https://www.linkedin.com/help/linkedin/answer/a1339364" target="_blank" rel="noopener noreferrer">LinkedIn’s download instructions</a>
   </details>
   <label class="import-dropzone" id="linkedin-import-drop">
    <span id="linkedin-import-file-label">Drop the ZIP here or choose a file</span>
-   <small id="linkedin-import-formats">ZIP up to 10 MB, or select Positions.csv and Education.csv.</small>
+   <small id="linkedin-import-formats">ZIP up to 10 MB, or individual profile and career CSV files up to 512 KB each.</small>
    <input id="linkedin-import-file" type="file" accept=".zip,.csv" multiple>
   </label>
-  <p class="muted" id="linkedin-import-privacy">Your work and education entries are read on this computer. Review the entries before saving.</p>
+  <p class="muted" id="linkedin-import-privacy">Your profile and career details are read on this computer. Review them before saving.</p>
   <p class="muted" id="linkedin-import-status" role="status"></p>
  </section>
  <div class="grid">
@@ -336,6 +336,12 @@
   <label>LinkedIn URL (optional)<input name="linkedin" type="url" maxlength="300"></label>
  </div>
  <label>Relevant experience<textarea name="background" rows="5" maxlength="3000"></textarea></label>
+ <details id="profile-application-details">
+  <summary id="profile-application-heading">Skills, languages and certifications</summary>
+  <label><span id="profile-skills-label">Skills</span><textarea name="skills" rows="3" maxlength="3000"></textarea></label>
+  <label><span id="profile-languages-label">Languages and proficiency</span><textarea name="languages" rows="3" maxlength="2000"></textarea></label>
+  <label><span id="profile-certifications-label">Certifications and issuers</span><textarea name="certifications" rows="3" maxlength="2000"></textarea></label>
+ </details>
  <details id="profile-history-editor">
   <summary>Work and education for form autofill</summary>
   <p>Add the entries you want to reuse on employer forms. Dates can be a year, year and month, or a full date.</p>

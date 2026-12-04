@@ -48,7 +48,7 @@ The copy-and-paste AI flow imports the questions returned by the AI and requires
 
 ## Vacancy reliability and optional form autofill
 
-The personal edition can also import the Positions and Education files from a LinkedIn export into the same local review. Onboarding explains where to download the ZIP. The import needs no LinkedIn credentials or model calls. [Import guide](user-guide.md#set-up-your-search)
+The personal edition can also import profile, contact, employment, education, skills, languages and certifications from a LinkedIn export into the same local review. Onboarding explains which categories to request and where to download the ZIP. The import needs no LinkedIn credentials or model calls. [Import guide](user-guide.md#set-up-your-search)
 
 The first autofill build saves reusable work and education entries and previews matches on forms with clearly labelled sections. It pairs rows in saved order when the counts match and skips rows with conflicting answers. The personal edition now offers CV import during setup. Qwen reads CV text locally and the applicant reviews the profile fields and history before saving. PDF import requires a local text extractor. Automatic row creation on supported portals and store distribution are still pending. For the private workspace, plan an optional ChatGPT connection that reuses the same review flow after the user explicitly chooses which CV contents to share.
 

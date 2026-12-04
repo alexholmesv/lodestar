@@ -48,12 +48,15 @@ function stageProfileImport(profile, history) {
   }
  }
  if (!importedHistoryRows.length && !importedProfileFields.length && pendingLinkedIn) return { added: 0, atCapacity };
+ if (importedProfileFields.some(({ control }) => $('profile-application-details').contains(control))) {
+  $('profile-application-details').open = true;
+ }
  $('profile-history-editor').open = true;
  $('cv-import-confirm').checked = false;
  $('cv-import-confirm-label').hidden = false;
  $('cv-import-discard').hidden = false;
  updateProfileImportControls();
- return { added: importedHistoryRows.length, atCapacity };
+ return { added: importedHistoryRows.length + importedProfileFields.length, atCapacity };
 }
 
 // Prevent another import from replacing a pending request or an unsaved review.

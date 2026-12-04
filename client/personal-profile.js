@@ -1,7 +1,8 @@
 'use strict';
 
 const personalProfileForm = $('personal-profile');
-const profileFields = ['name', 'email', 'background', 'phone', 'city', 'linkedin'];
+const draftProfileFields = ['name', 'email', 'background', 'phone', 'city', 'linkedin'];
+const profileFields = [...draftProfileFields, 'skills', 'languages', 'certifications'];
 
 function candidateProfile(){
  return state.candidateProfile ?? {
@@ -42,6 +43,12 @@ function renderCandidateProfile(){
 
 if(customPreview){
  personalProfileForm.hidden=!previewSetup;
+ if(previewSetup.profile.locale==='es'){
+  $('profile-application-heading').textContent='Aptitudes, idiomas y certificaciones';
+  $('profile-skills-label').textContent='Aptitudes';
+  $('profile-languages-label').textContent='Idiomas y nivel';
+  $('profile-certifications-label').textContent='Certificaciones y entidades emisoras';
+ }
  renderCandidateProfile();
  for (const kind of Object.keys(profileHistoryFields)) {
   $('add-profile-' + kind).onclick = () => addProfileHistoryEntry(kind)?.querySelector('input').focus();
@@ -54,9 +61,9 @@ if(customPreview){
   if(!validProfileHistory(history)){notify('Check the work and education dates before saving.');return;}
   if(history)next.history=history;
   if(!saveReviewedProfileImport())return;
-  // Form-only records do not change the source text of existing draft documents.
+  // Only edits to fields used by the draft templates require new document approvals.
   const previous=candidateProfile();
-  if(profileFields.some(field=>next[field]!== (previous[field] || ''))){
+  if(draftProfileFields.some(field=>next[field]!== (previous[field] || ''))){
    state.candidateRevision=(state.candidateRevision || 0)+1;
    for(const item of state.packs){item.reviews={};item.approved=null;}
   }

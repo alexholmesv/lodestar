@@ -1,10 +1,11 @@
-"""Read only positions and education from a member-supplied LinkedIn export."""
+"""Read application-related fields from a member-supplied LinkedIn export."""
 
 import base64
 import csv
 from io import BytesIO, StringIO
 import re
 import unicodedata
+from urllib.parse import urlsplit
 from zipfile import BadZipFile, ZipFile
 from zlib import error as DecompressionError
 
@@ -15,7 +16,11 @@ MAX_ARCHIVE_BYTES = 10 * 1024 * 1024
 MAX_CSV_BYTES = 512 * 1024
 MAX_REQUEST_BYTES = (MAX_ARCHIVE_BYTES + 2) // 3 * 4 + 1024
 MAX_ROWS = 25
-CSV_KINDS = {"positions.csv": "work", "education.csv": "education"}
+CSV_KINDS = {
+    "positions.csv": "work", "education.csv": "education", "profile.csv": "profile",
+    "email addresses.csv": "email", "phone numbers.csv": "phone", "skills.csv": "skills",
+    "languages.csv": "languages", "certifications.csv": "certifications",
+}
 FIELDS = {
     "work": {
         "title": ("title", "job title", "cargo", "puesto"),
@@ -31,8 +36,31 @@ FIELDS = {
         "start": ("start date", "started on", "fecha de inicio"),
         "end": ("end date", "finished on", "fecha de finalizacion", "fecha de fin"),
     },
+    "profile": {
+        "first": ("first name", "nombre"), "last": ("last name", "apellidos"),
+        "name": ("full name", "name", "nombre completo"),
+        "background": ("summary", "about", "extracto", "acerca de"), "headline": ("headline", "titular"),
+        "city": ("city", "locality", "ciudad", "localidad"),
+        "linkedin": ("public profile url", "linkedin profile url", "profile url", "linkedin url", "url del perfil"),
+        "email": ("email address", "email", "correo electronico"),
+        "phone": ("phone number", "phone", "telefono"),
+    },
+    "email": {
+        "email": ("email address", "email", "direccion de correo electronico"),
+        "primary": ("primary", "is primary", "principal"),
+        "confirmed": ("confirmed", "verified", "confirmado"),
+    },
+    "phone": {"phone": ("phone number", "number", "telefono"), "primary": ("primary", "is primary", "principal")},
+    "skills": {"name": ("name", "skill", "skill name", "aptitud", "nombre")},
+    "languages": {"name": ("name", "language", "idioma", "nombre"), "detail": ("proficiency", "nivel", "competencia")},
+    "certifications": {
+        "name": ("name", "certification name", "certification", "nombre"),
+        "detail": ("authority", "issuing organization", "issuer", "entidad emisora", "autoridad"),
+    },
 }
 REQUIRED_COLUMNS = {"work": ("title", "employer"), "education": ("institution",)}
+PROFILE_LIMITS = {"name": 120, "email": 254, "phone": 60, "city": 120, "linkedin": 300, "background": 3000,
+                  "skills": 3000, "languages": 2000, "certifications": 2000}
 
 
 def archive_name(name):
@@ -41,11 +69,11 @@ def archive_name(name):
 
 
 def validate_request(data):
-    """Accept one ZIP or the one or two named CSV files from the browser."""
+    """Accept one ZIP or the explicitly supported CSV files from the browser."""
     if not isinstance(data, dict) or set(data) != {"files"} or not isinstance(files := data["files"], list):
         raise ValueError("Invalid LinkedIn import.")
-    if not 1 <= len(files) <= 2:
-        raise ValueError("Choose one archive or up to two CSVs.")
+    if not 1 <= len(files) <= len(CSV_KINDS):
+        raise ValueError("Choose one archive or supported CSV files.")
     decoded = {}
     for file in files:
         if not isinstance(file, dict) or set(file) != {"name", "content"} or not all(isinstance(v, str) for v in file.values()):
@@ -87,8 +115,8 @@ def header_key(header):
     return " ".join("".join(char for char in header if not unicodedata.combining(char)).split())
 
 
-def read_history(kind, data):
-    """Map known CSV columns and preserve only values the original export provided."""
+def read_rows(kind, data):
+    """Yield only columns explicitly mapped for this export category."""
     document = StringIO(data.decode("utf-8-sig"), newline="")
     # LinkedIn archives use commas. Some spreadsheet applications resave them with semicolons.
     header = document.readline()
@@ -100,18 +128,23 @@ def read_history(kind, data):
     fields = FIELDS[kind]
     columns = {key: next((headers.index(alias) for alias in aliases if alias in headers), None)
                for key, aliases in fields.items()}
-    identity = REQUIRED_COLUMNS[kind]
-    if any(columns[key] is None for key in identity):
-        raise ValueError("The CSV is missing LinkedIn history columns.")
-
-    records = []
+    if not any(index is not None for index in columns.values()) or any(
+        columns[key] is None for key in REQUIRED_COLUMNS.get(kind, ())
+    ):
+        raise ValueError("The CSV is missing recognised LinkedIn columns.")
     for row in reader:
         if not any(cell.strip() for cell in row):
             continue
         if len(row) != len(headers):
             raise ValueError("The CSV contains a malformed row.")
-        record = {key: row[index].strip() if index is not None else "" for key, index in columns.items()}
-        if not any(record[key] for key in identity):
+        yield {key: row[index].strip() if index is not None else "" for key, index in columns.items()}
+
+
+def read_history(kind, data):
+    """Normalize known dates without increasing their precision."""
+    records = []
+    for record in read_rows(kind, data):
+        if not any(record[key] for key in REQUIRED_COLUMNS[kind]):
             continue
         for field in ("start", "end"):
             raw = record[field]
@@ -125,11 +158,62 @@ def read_history(kind, data):
     return records
 
 
-def import_history(files):
-    """Return editable history to the browser. The launcher writes nothing to the workspace."""
+def unique_contact(rows, field, *, require_primary=False):
+    """Use a single primary value, or a single unambiguous phone if none is marked primary."""
+    affirmative = {"yes", "true", "1", "si", "sí"}
+    primary = {row[field] for row in rows if row[field] and row["primary"].casefold() in affirmative}
+    values = primary if primary or require_primary else {row[field] for row in rows if row[field]}
+    return next(iter(values)) if len(values) == 1 else ""
+
+
+def profile_url(value):
+    """Accept an HTTPS LinkedIn member URL supplied by the export."""
+    try:
+        url = urlsplit(value)
+    except ValueError:
+        return ""
+    hostname = url.hostname or ""
+    if (url.scheme == "https" and (hostname == "linkedin.com" or hostname.endswith(".linkedin.com"))
+       and url.path.startswith(("/in/", "/pub/")) and url.path.rstrip("/") not in ("/in", "/pub")
+       and url.username is None and not any(char.isspace() for char in value)):
+        return value
+    return ""
+
+
+def profile_details(files):
+    """Build application fields while excluding private profile columns and ambiguous contact values."""
+    details = {}
+    if "profile" in files:
+        rows = list(read_rows("profile", files["profile"]))
+        if len(rows) == 1:
+            row = rows[0]
+            details = {"name": row["name"] or " ".join(filter(None, (row["first"], row["last"]))),
+                       "background": row["background"] or row["headline"], "city": row["city"],
+                       "linkedin": profile_url(row["linkedin"]), "email": row["email"], "phone": row["phone"]}
+    if "email" in files and not details.get("email"):
+        rows = [row for row in read_rows("email", files["email"]) if row["confirmed"].casefold() not in {"no", "false", "0"}]
+        details["email"] = unique_contact(rows, "email", require_primary=True)
+    if "phone" in files and not details.get("phone"):
+        details["phone"] = unique_contact(list(read_rows("phone", files["phone"])), "phone")
+    if not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", details.get("email", "")):
+        details.pop("email", None)
+
+    for kind in ("skills", "languages", "certifications"):
+        if kind not in files:
+            continue
+        lines = (" · ".join(filter(None, (row["name"], row.get("detail"))))
+                 for row in read_rows(kind, files[kind]) if row["name"])
+        details[kind] = "\n".join(dict.fromkeys(lines))
+    return {key: value for key, value in details.items() if value and len(value) <= PROFILE_LIMITS[key]}
+
+
+def import_profile(files):
+    """Return editable application data without writing to the workspace."""
     if len(files) == 1 and next(iter(files)).endswith(".zip"):
         files = read_archive(next(iter(files.values())))
-    history = {CSV_KINDS[name]: read_history(CSV_KINDS[name], data) for name, data in files.items()}
-    if not any(history.values()):
-        raise ValueError("The export has no work or education entries.")
-    return {"history": history}
+    by_kind = {CSV_KINDS[name]: data for name, data in files.items()}
+    history = {kind: read_history(kind, by_kind[kind]) for kind in REQUIRED_COLUMNS if kind in by_kind}
+    profile = profile_details(by_kind)
+    if not profile and not any(history.values()):
+        raise ValueError("The export has no supported profile or career entries.")
+    return {"profile": profile, "history": history}

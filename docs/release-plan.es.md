@@ -156,7 +156,7 @@ La primera entrega cubre el índice manual y el orden de las ofertas. Las actual
 
 ## Fiabilidad de las ofertas y autocompletado opcional
 
-La edición personal también importa los archivos de puestos y formación descargados de LinkedIn y los muestra en la misma revisión local. La configuración indica dónde conseguir el ZIP. Esta importación no requiere credenciales de LinkedIn ni usa un modelo de IA. [Guía de importación](user-guide.es.md)
+La edición personal también importa el perfil, los datos de contacto, los puestos, la formación, las aptitudes, los idiomas y las certificaciones descargados de LinkedIn. La configuración explica qué categorías pedir y dónde conseguir el ZIP. Esta importación no requiere credenciales de LinkedIn ni usa un modelo de IA. [Guía de importación](user-guide.es.md)
 
 La primera versión guarda puestos y estudios reutilizables y muestra las coincidencias en formularios con bloques claramente identificados. Empareja los bloques en el orden guardado cuando coincide el número de registros y omite los bloques con respuestas contradictorias. La edición personal ya ofrece importar el CV durante la configuración. Qwen lee el texto en el ordenador y la persona candidata revisa el perfil y el historial antes de guardarlos. Los PDF requieren una herramienta local de extracción de texto. Quedan pendientes la creación automática de bloques en portales compatibles y la distribución en Chrome Web Store. Para el espacio privado, está prevista una conexión opcional con ChatGPT que reutilice la misma revisión después de que la persona elija qué contenido del CV compartir.
 

@@ -122,9 +122,9 @@ class WorkspaceHandler(SimpleHTTPRequestHandler):
             if not 0 < length <= linkedin_import.MAX_REQUEST_BYTES:
                 raise ValueError("LinkedIn import request is too large or empty.")
             files = linkedin_import.validate_request(json.loads(self.rfile.read(length)))
-            result = linkedin_import.import_history(files)
+            result = linkedin_import.import_profile(files)
         except (ValueError, csv.Error, UnicodeError):
-            self.json_reply(400, {"error": "Choose a readable export ZIP with Positions or Education, or the matching CSV files."})
+            self.json_reply(400, {"error": "Choose a readable LinkedIn ZIP or one of its supported profile and career CSV files."})
         else:
             self.json_reply(200, result)
 
