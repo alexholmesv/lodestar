@@ -8,6 +8,8 @@ Elige los datos de ejemplo para practicar con registros ficticios o indica el pu
 
 Los nombres de los apartados se indican tal como aparecen en la interfaz.
 
+En la edición personal, después de elegir el puesto que buscas, pulsa **Importar CV y revisar datos**. Selecciona un CV en Word, texto o PDF con texto seleccionable de hasta 2 MB, o pega su contenido. Los PDF requieren `pdftotext` de Poppler. Una vez configurada la IA local, pulsa **Leer con Qwen en local**. Qwen propone datos de contacto, experiencia y formación. Abre **Consultar el texto del CV** para cotejar los datos, corrige o elimina lo que haga falta y confirma la revisión antes de guardar el perfil. El texto extraído se guarda como variante del CV y la extensión opcional de Chrome puede rellenar formularios con los datos confirmados. La importación está disponible en la edición personal. [Poppler](https://poppler.freedesktop.org/)
+
 ## Consulta tu progreso
 
 En **Dashboard** puedes ver las ofertas guardadas que siguen abiertas, las candidaturas enviadas, las que llegaron a entrevista y las ofertas de contratación registradas. También muestra cuántos contactos de selección están pendientes, cuántos se han contactado y cuántos han respondido. Los recuentos se basan en fichas guardadas. Si escribes dos veces a la misma persona, solo se cuenta una vez. Para registrar una entrevista o una oferta de contratación, cambia la etapa de la candidatura. El hito se conserva al cerrar la ficha.

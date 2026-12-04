@@ -242,5 +242,5 @@ render();
 if(customPreview){
  $('sample-recruiter-note').hidden=true;
  $('candidate-name').textContent=state.candidateProfile?.name||previewSetup.profile.name||'Your workspace';
- show('dashboard',{focusHeading:false});
+ show(globalThis.location?.hash === '#profile' ? 'profile' : 'dashboard',{focusHeading:false});
 }

@@ -13,6 +13,7 @@ Una búsqueda de empleo puede incluir tus datos de contacto, tu trayectoria y me
 | Abrir un enlace de búsqueda o consultar las ofertas de una empresa | El portal de búsqueda recibe los términos incluidos en el enlace. Al consultar un tablón, el navegador solicita las ofertas públicas a Greenhouse o Ashby y Lodestar filtra los resultados. Esos servicios reciben la solicitud del navegador. |
 | Usar la extensión de Chrome | La extensión usa el perfil que pegas. Los datos se introducen en los campos que elijas del formulario previsto. La web puede leerlos en cuanto se rellenan. |
 | Pedir sugerencias a Qwen local | Al pulsar el botón, el iniciador envía la oferta y el fragmento del CV a Ollama en tu propio equipo. El iniciador acepta estas solicitudes desde su propia dirección local y no guarda la respuesta en caché. |
+| Importar un CV para autocompletar formularios | El iniciador personal extrae el texto en tu ordenador y lo envía al proceso local de Ollama. El archivo se procesa en memoria. Confirma la revisión y guarda para conservar el texto y los datos revisados en tu espacio local. La extensión de Chrome solo recibe los datos que decidas copiar en el perfil de autocompletado. |
 | Usar tu propia IA | Lodestar prepara la instrucción en tu navegador. La herramienta de IA recibe el texto que decidas pegar. |
 | Usar la instalación privada | Los datos se guardan en el servidor y la conexión con Gmail se gestiona por separado. El servidor comprueba el acceso a los datos y a Gmail. |
 

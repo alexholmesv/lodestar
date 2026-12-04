@@ -6,6 +6,8 @@
 
 Choose **Try with sample data** to practise with fictional records, or enter your target role to start a workspace of your own. In **Where and in which languages?**, choose your regions and default languages for documents and outreach. The setup language is a separate choice. In **CV library**, save your candidate profile and keep reusable CV versions for different roles.
 
+In the personal edition, choose **Import CV and review details** after setting your target role. Select a Word, plain-text or text-based PDF CV up to 2 MB, or paste its text. PDF import requires Poppler’s `pdftotext`. Choose **Read with local Qwen** after setting up local AI. Qwen suggests contact details and work and education history. Open **Read the source text** to compare the suggestions with your CV, correct or remove entries, and confirm the review before choosing **Save profile**. The app saves the extracted CV text as a CV variant and makes the confirmed history available to the optional Chrome helper. The hosted demo leaves CV import unavailable. [Poppler](https://poppler.freedesktop.org/)
+
 ## See your progress
 
 **Dashboard** shows open saved opportunities, applications submitted, applications that reached interview, and offers recorded. It also shows how many recruiters are still to contact, how many were contacted, and how many replied. Each count is based on saved records. For example, sending two messages to the same recruiter still counts as one recruiter contacted. To record an interview or offer, edit the opportunity stage. The dashboard retains that milestone when the opportunity closes.

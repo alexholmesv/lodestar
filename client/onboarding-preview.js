@@ -113,6 +113,7 @@ function loadPreview() {
 
 let savedPreview = loadPreview();
 let profile = savedPreview?.profile || null;
+let localCvImport = false;
 language.value = profile?.locale || 'en';
 
 const setupLanguagePickers = Object.fromEntries([
@@ -125,6 +126,9 @@ function renderPreview(focus = false) {
   const copy = onboardingCopy[language.value];
   document.documentElement.lang = language.value;
   element('local-ai-setup-link').textContent = language.value === 'es' ? 'Configurar IA local' : 'Set up local AI';
+  const importLink = element('start-cv-import');
+  importLink.textContent = language.value === 'es' ? 'Importar CV y revisar datos' : 'Import CV and review details';
+  importLink.hidden = !localCvImport || profile?.mode !== 'custom' || !savedPreview;
   element('privacy-title').textContent = copy['privacy-open'];
   for (const id of copyIds) element(id).textContent = copy[id];
   for (const [key,{id,picker}] of Object.entries(setupLanguagePickers)) {
@@ -225,5 +229,8 @@ renderPreview();
 if(!hostedDemo&&typeof fetch==='function'){
  fetch('/api/local-ai/setup',{cache:'no-store'}).then(response=>response.ok?response.json():null).then(info=>{
   if(info?.phase)element('local-ai-setup-link').hidden=false;
+ }).catch(()=>{});
+ fetch('/api/local-ai/source-review',{cache:'no-store'}).then(response=>response.ok?response.json():null).then(info=>{
+  if(info?.cvImport){localCvImport=true;renderPreview();}
  }).catch(()=>{});
 }

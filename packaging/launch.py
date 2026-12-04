@@ -9,6 +9,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import webbrowser
 
+import cv_import
 from local_ai import (
     CLARIFY_ROUTE, MAX_REQUEST_BYTES, RANK_ROUTE, ROUTE, rank_evidence, suggest_questions, suggest_sources,
     validate_clarification, validate_reviewed_sources, validate_sources,
@@ -25,6 +26,7 @@ LOCAL_AI_ROUTES = {
     ROUTE: (validate_sources, suggest_sources),
     CLARIFY_ROUTE: (validate_clarification, suggest_questions),
     RANK_ROUTE: (validate_reviewed_sources, rank_evidence),
+    cv_import.ROUTE: (cv_import.validate_request, cv_import.suggest_cv),
 }
 
 HOST = "127.0.0.1"
@@ -67,7 +69,7 @@ class WorkspaceHandler(SimpleHTTPRequestHandler):
         elif self.path == SETUP_ROUTE:
             self.json_reply(200, setup_status())
         elif self.path == ROUTE:
-            self.json_reply(200, {"available": True, "clarification": True, "evidenceRanking": True})
+            self.json_reply(200, {"available": True, "clarification": True, "evidenceRanking": True, "cvImport": True})
         else:
             super().do_GET()
 
@@ -87,11 +89,14 @@ class WorkspaceHandler(SimpleHTTPRequestHandler):
         validate, run_model = (validate_setup_request, lambda _: begin_model_download()) if self.path == SETUP_ROUTE else LOCAL_AI_ROUTES[self.path]
         try:
             length = int(self.headers.get("Content-Length", "0"))
-            if not 0 < length <= MAX_REQUEST_BYTES:
+            limit = cv_import.MAX_REQUEST_BYTES if self.path == cv_import.ROUTE else MAX_REQUEST_BYTES
+            if not 0 < length <= limit:
                 raise ValueError("The source review request is too large or empty.")
             data = validate(json.loads(self.rfile.read(length)))
         except (ValueError, UnicodeError):
-            self.json_reply(400, {"error": "Check the vacancy and CV excerpts and try again."})
+            message = ("Choose a supported CV up to 2 MB or paste up to 12,000 characters."
+                       if self.path == cv_import.ROUTE else "Check the vacancy and CV excerpts and try again.")
+            self.json_reply(400, {"error": message})
             return
         try:
             result = run_model(data)

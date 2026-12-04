@@ -32,6 +32,8 @@ function exportStem(){return customPreview?(candidateProfile().name.replace(/[^\
 
 function renderCandidateProfile(){
  const profile=candidateProfile();
+ // Startup renders before the import script loads. Later full renders reset unsaved suggestions.
+ if(typeof clearCvImport==='function')clearCvImport();
  for(const field of profileFields)personalProfileForm.elements[field].value=profile[field] || '';
  renderProfileHistory(profile.history);
  $('candidate-name').textContent=profile.name || 'Your workspace';
@@ -51,6 +53,7 @@ if(customPreview){
   if(!validProfileHistory(history)){notify('Check the work and education dates before saving.');return;}
   if(history)next.history=history;
   if(!next.name||!next.email||!next.background){notify('Enter your name and experience.');return;}
+  if(!saveReviewedCvImport())return;
   // Form-only records do not change the source text of existing draft documents.
   const previous=candidateProfile();
   if(profileFields.some(field=>next[field]!== (previous[field] || ''))){

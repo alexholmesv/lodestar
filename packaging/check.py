@@ -1,5 +1,6 @@
 """Build, extract and smoke-test the personal edition from a clean directory."""
 
+from io import BytesIO
 import json
 import subprocess
 import sys
@@ -10,6 +11,7 @@ from urllib.request import Request, urlopen
 from zipfile import ZipFile
 
 from build import package
+from cv_import import suggest_cv, validate_request
 from setup_runtime import MODEL, SETUP_ROUTE, download_model, setup_status, update_job
 from unittest.mock import patch
 
@@ -63,8 +65,34 @@ def check_model_download():
     update_job("idle")
 
 
+def check_cv_import():
+    """Verify Word extraction, source matching and date precision without Ollama."""
+    word = BytesIO()
+    with ZipFile(word, "w") as archive:
+        archive.writestr("word/document.xml", """\
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>
+<w:p><w:r><w:t>Fictional Alex</w:t></w:r></w:p>
+<w:p><w:r><w:t>Delivery Lead · Example Studio · abril de 2022 – Present</w:t></w:r></w:p>
+<w:p><w:r><w:t>BSc · Example University · 2015 – 2019</w:t></w:r></w:p>
+</w:body></w:document>""")
+    suggestions = {"profile": {"name": "Fictional Alex", "email": "made-up@example.test"},
+                   "work": [{"title": "Delivery Lead", "employer": "Example Studio", "period": "April 2022 – Present",
+                             "description": "Invented description"}],
+                   "education": [{"institution": "Example University", "qualification": "BSc", "field": "BSc", "period": "2015 – 2019"}]}
+    with patch("cv_import.call_local_model", return_value=suggestions) as model:
+        imported = suggest_cv(("docx", word.getvalue()))
+    assert model.call_args.args[0]["cv"].startswith("Fictional Alex\n")
+    assert imported["profile"]["email"] == ""
+    assert imported["history"]["work"] == [{"title": "Delivery Lead", "employer": "Example Studio",
+                                           "start": "2022-04", "end": "", "description": ""}]
+    assert imported["history"]["education"][0]["end"] == "2019"
+    assert imported["history"]["education"][0]["field"] == ""
+    assert validate_request({"kind": "text", "content": "  Fictional CV  "}) == ("text", "  Fictional CV  ")
+
+
 def main():
     check_model_download()
+    check_cv_import()
     with TemporaryDirectory() as work:
         root = Path(work)
         archive = root / "Lodestar.zip"
@@ -109,7 +137,8 @@ def main():
                     assert b'"phase"' in response.read()
                 with urlopen(address + "setup-local.html", timeout=5) as response:
                     assert b"setup-model" in response.read()
-                for endpoint in (route, address + "api/local-ai/clarify", address + "api/local-ai/rank-evidence"):
+                for endpoint in (route, address + "api/local-ai/clarify", address + "api/local-ai/rank-evidence",
+                                 address + "api/local-ai/import-cv"):
                     for headers, status in (
                         ({"Origin": "https://example.test", "Content-Type": "application/json"}, 403),
                         ({"Content-Type": "application/json"}, 403),
