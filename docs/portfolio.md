@@ -1,14 +1,18 @@
 # Lodestar
 
-**A local job-search workspace designed by Alexander Holmes**
+**A local job-search workspace by Alexander Holmes, Technical Project Manager**
 
 I miss the internet where someone could build a useful tool and share it with anyone who needed it. Too many everyday tools now sit behind paywalls. I built Lodestar in that older spirit. It’s free for anyone to use because I believe people should be able to automate their own work without paying for the privilege.
 
 Lodestar grew out of my own job search. I wanted to spend less time tracking vacancies and preparing documents while keeping control over what I sent. A rushed email, an inaccurate CV or a flood of applications can waste recruiters’ time and damage relationships. Lodestar already helps me. If it gives someone else time back in their search, that’s a win.
 
+## How I led the build
+
+AI wrote much of the code. I led the architecture, design, dependency choices and release decisions, applying the same discipline I bring to technical project management in IT. I set the review, testing and release standards. That’s the skill this project demonstrates.
+
 ## What someone can try
 
-Start with a role, save a vacancy, and check its source and work-authorisation details. In Application Studio, review the CV and cover letter, preview the PDF, and approve the versions you want to use. Recruiter outreach has its own workflow. The dashboard shows what’s open, what’s been sent, and which applications reached interview.
+Save a vacancy, check its source and work-authorisation details, and review and approve your documents in Application Studio. The dashboard tracks applications and interviews, with recruiter outreach handled separately.
 
 ## How it works
 
@@ -16,16 +20,18 @@ A local Python launcher opens the app in the browser and saves the workspace to 
 
 ## The engineering choices
 
-**Keep people in control.** The app automates the preparation and tracking. The person applying reviews the facts and chooses what to send. The aim is to make the search less stressful and leave time for the rest of life.
+**Keep people in control.** Lodestar handles preparation and tracking. The applicant reviews the facts and chooses what to send.
 
-**Keep AI local.** When using local Qwen, the model runs on the user’s computer and its prompts and answers stay there. Recruiters and employers receive the documents the user chooses to share.
+**Keep AI local.** Local Qwen processes prompts and answers on the user’s computer.
 
-**Keep the evidence attached.** Local Qwen can flag gaps and rank confirmed experience. Lodestar inserts the original facts in the suggested order, keeping results with the right employer. Users can edit the document, and changes to reviewed content require a fresh approval before exporting a reviewed outreach pack or opening the approved application handoff.
+**Keep the evidence attached.** Qwen flags gaps and ranks confirmed experience. Lodestar inserts facts verbatim and keeps results with the right employer. Edits invalidate the relevant approval.
 
-**Make changes easy to trace.** Separate modules handle listing checks, approvals, storage and PDF rendering. Preview and export share the same CV layout. Tests cover migration, approvals, stale writes and form handoff. Releases go through staged review and a reproducible ZIP check.
+**Make changes easy to trace.** Separate modules handle screening, approvals, storage and exports. The CV preview and PDF share a layout. Tests cover migrations and stale writes, and we check each release ZIP from a clean extraction.
+
+**Test security from the start.** Tests cover fresh approval after edits, rejected cross-origin writes, workspace separation and autofill limited to the intended site. The security guide records what was tested and what remains open.
 
 ## Where the project stands
 
-The review build includes the dashboard, application review, SQLite persistence and guided local AI setup. Browser migration was verified with fictional records across two clean Chrome profiles. Full local document drafting, clean-machine release checks and Interview Studio are still in development.
+The review build includes SQLite, guided local AI setup and application review. Full local drafting, clean-machine release checks and Interview Studio are still in development.
 
-[Explore the code and engineering docs](https://github.com/alexholmesv/job-hunt-portfolio/tree/feat/workspace-ui)
+[Code and engineering docs](https://github.com/alexholmesv/job-hunt-portfolio/tree/feat/workspace-ui) · [Security checks](https://github.com/alexholmesv/job-hunt-portfolio/blob/feat/workspace-ui/docs/security.md)
