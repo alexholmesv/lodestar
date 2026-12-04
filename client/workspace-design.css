@@ -1,0 +1,104 @@
+/* Shared visual direction for the overview, listing and drafting workflow. */
+body {
+ --design-accent: #ff9559;
+ --design-focus: #ffe080;
+ --design-raised: #2a2520;
+ --design-border: #52443a;
+ background: radial-gradient(ellipse at 68% 0, #2c221b, transparent 38rem), #151311;
+}
+h1, h2, h3 { font-family: inherit; }
+.workspace-header {
+ padding: .8rem 0 1.3rem;
+ margin-block: 0 1.2rem;
+ background: transparent;
+ border: 0;
+ border-bottom: 1px solid var(--design-border);
+ border-radius: 0;
+}
+.workspace-header h1 { font-weight: 720; font-size: clamp(2.35rem, 5vw, 4.25rem); }
+.workspace-header .eyebrow { color: var(--muted); letter-spacing: .1em; }
+.workspace-rail { background: #1d1916; }
+.workspace-rail nav { gap: .3rem; }
+.workspace-rail nav button[aria-current] {
+ color: #ffe3cc;
+ background: #402b1f;
+ box-shadow: inset 3px 0 var(--design-accent);
+}
+:where(button, a, input, select, textarea, summary):focus-visible {
+ outline: 2px solid var(--design-focus);
+ outline-offset: 3px;
+}
+.primary { background: var(--design-accent); border-color: var(--design-accent); color: #211109; }
+.workspace-overview { display: grid; gap: 1rem; }
+.overview-start {
+ display: flex;
+ justify-content: space-between;
+ align-items: end;
+ flex-wrap: wrap;
+ gap: 1.15rem;
+ padding: clamp(1.25rem, 3.8vw, 2.4rem);
+ border: 1px solid #73513b;
+ border-radius: .95rem;
+ background: radial-gradient(ellipse at 0 0, #513520, transparent 75%), #2b231c;
+ box-shadow: 0 14px 36px #0004, inset 0 1px #ffbd9030;
+}
+.overview-start h2 {
+ font-size: clamp(1.65rem, 3vw, 2.5rem);
+ letter-spacing: -.045em;
+ line-height: 1.08;
+}
+.overview-start p { margin: .5rem 0 0; color: #ead9ca; }
+.overview-start .filters { margin: 0; }
+.overview-start button, .overview-panel button { min-height: 44px; }
+.overview-progress { display: grid; gap: .85rem; }
+.overview-panel, .studio-brief, .studio-saved, .opportunities-saved, .opportunities-discovery {
+ background: var(--design-raised);
+ border-color: var(--design-border);
+ box-shadow: 0 8px 26px #0003, inset 0 1px #ffe2c014;
+}
+.overview-panel { margin: 0; }
+#dashboard .overview-panel .metrics {
+ grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+ gap: .55rem;
+}
+#dashboard .metrics article {
+ display: flex;
+ flex-direction: column-reverse;
+ justify-content: start;
+ gap: .35rem;
+ padding: .8rem;
+ background: #201b17;
+ border: 1px solid var(--design-border);
+ border-radius: .55rem;
+ font-size: .88rem;
+ color: var(--muted);
+}
+#dashboard .metrics strong { margin: 0; line-height: 1.15; font-size: 1.85rem; color: var(--ink); }
+#dashboard .metrics article:first-child strong { color: var(--design-focus); }
+.opportunity-guide {
+ background: #2b231c;
+ border-color: var(--design-border);
+ border-left: 3px solid var(--design-accent);
+}
+.studio-layout {
+ display: grid;
+ grid-template-columns: minmax(0, 1fr) minmax(13rem, 17rem);
+ align-items: start;
+ gap: 1rem;
+}
+.studio-saved { grid-column: 2; grid-row: 1; display: block; position: static; min-height: 0; padding: 1rem; color: var(--ink); }
+.studio-saved select { width: 100%; }
+.studio-brief { grid-column: 1; grid-row: 1; }
+.studio-brief h2 { margin-bottom: .65rem; }
+.studio-form-actions { padding-top: .75rem; border-top: 1px solid var(--design-border); }
+#draft-output { box-shadow: 0 14px 42px #0005, inset 0 2px var(--design-accent); }
+@media (max-width: 760px) {
+ .studio-layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+ .studio-saved, .studio-brief { grid-column: auto; grid-row: auto; }
+ .overview-start .filters { width: 100%; }
+ .overview-start .filters > button { flex: 1 1 10rem; }
+ .overview-panel .toolbar { flex-wrap: wrap; }
+}
+@media (max-width: 420px) {
+ #dashboard .overview-panel .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

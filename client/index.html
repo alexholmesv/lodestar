@@ -10,6 +10,7 @@
  <link rel="stylesheet" href="applications.css">
  <link rel="stylesheet" href="dashboard.css">
  <link rel="stylesheet" href="cv-library.css">
+ <link rel="stylesheet" href="workspace-design.css">
  <script defer src="workspace-storage.js">
  </script>
  <script defer src="profile-history.js"></script>
@@ -75,18 +76,30 @@
 </section>
 <header class="workspace-header"><div><p class="eyebrow" id="candidate-name">JAMIE MORGAN</p><h1 id="page-title" tabindex="-1">Dashboard</h1><p id="subtitle">See what needs attention and track how your search is progressing.</p></div><div><p id="sync-status" role="status">Local browser storage</p><button id="reload-disk-workspace" type="button" hidden>Load saved disk copy</button><button class="outline" id="backup">Export backup</button></div></header>
 
-<section id="dashboard">
- <section class="panel" aria-labelledby="dashboard-jobs-title">
-  <h2 id="dashboard-jobs-title">Opportunities and applications</h2>
-  <div class="metrics" id="dashboard-applications"></div>
-  <p class="muted">Counts use saved opportunities and recorded progress. An interview counts once per application.</p>
-  <div class="filters"><button id="dashboard-open-jobs" type="button">View opportunities</button><button id="dashboard-open-applications" type="button">View applications</button></div>
+<section id="dashboard" class="workspace-overview">
+ <section class="overview-start" aria-labelledby="dashboard-start-title">
+  <div>
+   <h2 id="dashboard-start-title">Find your next role</h2>
+   <p>Browse saved opportunities or pick up an application you’ve already started.</p>
+  </div>
+  <div class="filters">
+   <button id="dashboard-open-jobs" class="primary" type="button">View opportunities</button>
+   <button id="dashboard-open-applications" type="button">View applications</button>
+  </div>
  </section>
- <section class="panel" aria-labelledby="dashboard-recruiter-title">
-  <h2 id="dashboard-recruiter-title">Recruiter outreach</h2>
-  <div class="metrics" id="dashboard-outreach"></div>
-  <div class="filters"><button id="dashboard-open-recruiters" type="button">View recruiters</button></div>
- </section>
+ <div class="overview-progress">
+  <section class="panel overview-panel" aria-labelledby="dashboard-jobs-title">
+   <h2 id="dashboard-jobs-title">Application progress</h2>
+   <div class="metrics" id="dashboard-applications"></div>
+  </section>
+  <section class="panel overview-panel" aria-labelledby="dashboard-recruiter-title">
+   <div class="toolbar">
+    <h2 id="dashboard-recruiter-title">Recruiter outreach</h2>
+    <button id="dashboard-open-recruiters" type="button">View recruiters</button>
+   </div>
+   <div class="metrics" id="dashboard-outreach"></div>
+  </section>
+ </div>
 </section>
 <section id="recruiters" hidden><div class="metrics" id="metrics"></div><div class="panel"><div class="toolbar"><h2>Recruiter directory</h2><button class="primary" id="add-recruiter">Add recruiter</button></div><p id="sample-recruiter-note" class="muted">Fictional recruiter contacts for exploring the workflow.</p><div class="filters"><input id="query" type="search" placeholder="Search recruiters" aria-label="Search recruiters"><select id="market" aria-label="Filter recruiter market"><option value="">All markets</option></select><button class="outline" id="export">Export CSV</button></div><div class="scroll"><table><thead><tr><th>Recruiter / agency</th><th>Market</th><th>Focus</th><th>Outreach</th><th>Actions</th></tr></thead><tbody id="recruiter-rows"></tbody></table></div></div></section>
 <section id="companies" hidden>
@@ -139,7 +152,18 @@
  <div id="application-queue"></div>
 </section>
 <dialog id="cv-preview-dialog" aria-labelledby="cv-preview-title"><div class="toolbar"><h2 id="cv-preview-title">CV PDF preview</h2><form method="dialog"><button>Close preview</button></form></div><div class="filters"><button class="primary" id="download-cv-pdf" type="button">Download CV PDF</button><button class="primary" id="print-cv-pdf" type="button" hidden>Print or save PDF</button></div><p id="cv-preview-count" role="status"></p><div id="cv-preview-pages"></div></dialog><dialog id="apply-dialog" aria-labelledby="apply-role"><div class="toolbar"><h2 id="apply-role"></h2><form method="dialog"><button>Close</button></form></div><p id="apply-caption"></p><div id="apply-actions" class="filters"></div><p class="muted">Complete the employer form and record the submission here once you have confirmation.</p></dialog>
-<section id="studio" hidden><div class="panel"><label>Saved application packs<select id="pack-list"><option value="">New application</option></select></label></div><form class="panel" id="draft-form"><h2>Generate application materials</h2><div class="grid"><label>Role<input name="role" value="Technical Project Manager" required></label><label>Company or agency<input name="company" placeholder="Company name" required></label><label>Outreach type<select name="audience"><option value="recruiter">Recruiter introduction</option><option value="company">Company application</option></select></label><label>Recipient name<input name="contact" placeholder="Optional"></label><label>Market<select name="market"></select></label><label>CV variant<select name="variant" id="variant"></select></label><label>Language<select name="lang"><option value="en">English</option><option value="es">Spanish</option></select></label></div><label>Job description or recruiter focus<textarea name="description" rows="5" placeholder="Paste the job description to prioritise relevant experience"></textarea></label><label>Personal opening in your own words (optional)<textarea name="opening" rows="2" placeholder="What made you choose this person or role?"></textarea></label><button class="primary">Generate drafts</button></form>
+<section id="studio" hidden>
+<div class="studio-layout">
+ <aside class="panel studio-saved" aria-labelledby="studio-saved-title">
+  <h2 id="studio-saved-title">Saved drafts</h2>
+  <label for="pack-list">Resume an application</label>
+  <select id="pack-list"><option value="">New application</option></select>
+ </aside>
+ <form class="panel studio-brief" id="draft-form">
+  <h2>Application brief</h2>
+  <div class="grid"><label>Role<input name="role" value="Technical Project Manager" required></label><label>Company or agency<input name="company" placeholder="Company name" required></label><label>Outreach type<select name="audience"><option value="recruiter">Recruiter introduction</option><option value="company">Company application</option></select></label><label>Recipient name<input name="contact" placeholder="Optional"></label><label>Market<select name="market"></select></label><label>CV variant<select name="variant" id="variant"></select></label><label>Language<select name="lang"><option value="en">English</option><option value="es">Spanish</option></select></label></div><label>Job description or recruiter focus<textarea name="description" rows="5" placeholder="Paste the job description to prioritise relevant experience"></textarea></label><label>Personal opening in your own words (optional)<textarea name="opening" rows="2" placeholder="What made you choose this person or role?"></textarea></label><div class="studio-form-actions"><button class="primary">Generate drafts</button></div>
+ </form>
+</div>
 <details class="panel" id="ai-options">
  <summary>Use your own AI</summary>
  <p>Prepare a prompt locally, then paste it into ChatGPT, Claude, or another AI tool yourself. Lodestar does not send the prompt or use paid tokens.</p>
