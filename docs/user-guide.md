@@ -6,6 +6,10 @@
 
 Choose **Try with sample data** to practise with fictional records, or enter your target role to start a workspace of your own. In **Where and in which languages?**, choose your regions and default languages for documents and outreach. The setup language is a separate choice. In **CV library**, save your candidate profile and keep reusable CV versions for different roles.
 
+## See your progress
+
+**Dashboard** shows open saved opportunities, applications submitted, applications that reached interview, and offers recorded. It also shows how many recruiters are still to contact, how many were contacted, and how many replied. Each count is based on saved records. For example, sending two messages to the same recruiter still counts as one recruiter contacted. To record an interview or offer, edit the opportunity stage. The dashboard retains that milestone when the opportunity closes.
+
 ## Find and screen opportunities
 
 1. In **Opportunities → Job search profile**, set a target title, alternate titles, keywords and a location. Lodestar uses those preferences to create search links and assess matches. Open a search link to see results on the relevant job site.

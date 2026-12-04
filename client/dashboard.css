@@ -1,0 +1,11 @@
+#dashboard .metrics {
+ margin: 0.9rem 0 0;
+ grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+}
+#dashboard .metrics article {
+ min-width: 0;
+ overflow-wrap: anywhere;
+}
+#dashboard .metrics strong {
+ display: block;
+}

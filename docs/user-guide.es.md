@@ -8,6 +8,10 @@ Elige los datos de ejemplo para practicar con registros ficticios o indica el pu
 
 Los nombres de los apartados se indican tal como aparecen en la interfaz.
 
+## Consulta tu progreso
+
+En **Dashboard** puedes ver las ofertas guardadas que siguen abiertas, las candidaturas enviadas, las que llegaron a entrevista y las ofertas de contratación registradas. También muestra cuántos contactos de selección están pendientes, cuántos se han contactado y cuántos han respondido. Los recuentos se basan en fichas guardadas. Si escribes dos veces a la misma persona, solo se cuenta una vez. Para registrar una entrevista o una oferta de contratación, cambia la etapa de la candidatura. El hito se conserva al cerrar la ficha.
+
 ## Encuentra y revisa ofertas
 
 1. En **Opportunities → Job search profile**, indica el puesto, otros nombres habituales, palabras clave y una ubicación. Lodestar usa esos datos para crear enlaces de búsqueda y señalar coincidencias. Abre cada enlace para ver los resultados en el portal correspondiente.

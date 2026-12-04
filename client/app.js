@@ -60,6 +60,7 @@ function options(select,values){for(const value of values)select.add(new Option(
 // Generate a record identifier for use in saved data and cross-record links.
 function uid(){return globalThis.crypto?.randomUUID?.() ?? String(Date.now())+'-'+Math.random();}
 const pages={
+ dashboard:['Dashboard','See what needs attention and track how your search is progressing.'],
  recruiters:['Recruiter pipeline','Build relationships with technology recruiters across your target markets.'],
  companies:['Target companies','Track employers by country and decide which opportunities to prioritise.'],
  jobs:['Opportunity tracker','Search for your target role and track where you plan to apply.'],
@@ -82,6 +83,9 @@ function show(tab,{focusHeading=true}={}){
  if(focusHeading)heading.focus();
 }
 document.querySelectorAll('nav button').forEach(el=>el.onclick=()=>show(el.dataset.tab));
+$('dashboard-open-jobs').onclick=()=>show('jobs');
+$('dashboard-open-applications').onclick=()=>show('applications');
+$('dashboard-open-recruiters').onclick=()=>show('recruiters');
 options($('market'),markets);options($('jobs-market'),markets);options($('draft-form').elements.market,markets);
 // Identify the markets that need vacancy-specific sponsorship in the configured search.
 function requiresSponsorship(market){return ['United Kingdom','Japan','Other non-EU'].includes(market);}
@@ -97,8 +101,8 @@ function table(tbody, rows, count, empty){
 // Filter the directory and derive contact badges from saved sends and recruiter stages.
 function recruiters(){
  const records=state.recruiters.filter(r=>(!$('market').value||r.market===$('market').value)&&[r.company,r.contact,r.focus,r.email,r.notes].join(' ').toLowerCase().includes($('query').value.toLowerCase()));
- const sent=new Set((state.packs||[]).filter(item=>item.sentId).map(item=>item.record));
- const contacted=r=>sent.has('recruiter:'+r.id)||['Contacted','Replied'].includes(r.stage);
+ const sent=sentWorkspaceRecords(state.packs||[]);
+ const contacted=r=>recruiterContacted(r,sent);
  records.sort((a,b)=>Number(contacted(a))-Number(contacted(b))||Number(Boolean(b.contact))-Number(Boolean(a.contact)));
  table($('recruiter-rows'),records.map(r=>[
   [...(contacted(r)?[node('span',r.stage==='Replied'?'✓ Replied':'✓ Contacted','contacted-badge'),node('br')]:[]),node('strong',r.contact||r.company),node('br'),r.url?link(r.contact?r.company:'Agency source',r.url):node('small',r.contact?r.company:''),...(r.email?[node('br'),node('small',r.email+(r.contact?' · direct work email':' · agency inbox'))]:[]),...(r.source?[node('br'),link(r.desk||'Contact source',r.source),node('small',r.phone?' · '+r.phone:'')]:[])],
@@ -134,7 +138,7 @@ function jobs(){
 }
 // Refresh recruiter, opportunity, and CV variant controls after workspace data changes.
 function render(){
- recruiters();jobs();companies();
+ renderDashboard();recruiters();jobs();companies();
  const select=$('variant'),selected=select.value;
  select.replaceChildren();if(customPreview)select.add(new Option('Candidate profile',''));for(const v of state.variants)select.add(new Option(v.name,v.id));if(customPreview||state.variants.some(v=>v.id===selected))select.value=selected;
  $('variants').replaceChildren(...state.variants.map(v=>{const row=node('div',undefined,'record');row.append(node('strong',v.name),button('Edit',()=>edit('variants',v)));return row;}));
@@ -170,6 +174,7 @@ $('record-form').onsubmit=e=>{
  const duplicate=isNew&&kind==='jobs'&&values.url&&state.jobs.some(j=>j.url===values.url);
  if(duplicate){notify('That posting URL is already tracked.');return;}
  const record={...current,...values,id:isNew?uid():current.id};
+ recordDashboardProgress(kind,current,record);
  if(isNew)state[kind].push(record);else state[kind][state[kind].findIndex(v=>v.id===current.id)]=record;
  if(kind==='recruiters'&&!isNew&&(current.portal!==record.portal||current.email!==record.email)){
   for(const item of state.packs.filter(item=>item.record==='recruiter:'+record.id&&!item.sentId)){
@@ -233,5 +238,5 @@ render();
 if(customPreview){
  $('sample-recruiter-note').hidden=true;
  $('candidate-name').textContent=state.candidateProfile?.name||previewSetup.profile.name||'Your workspace';
- show('jobs',{focusHeading:false});
+ show('dashboard',{focusHeading:false});
 }
