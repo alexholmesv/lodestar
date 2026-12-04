@@ -122,3 +122,14 @@ El iniciador local ya puede pedir a Qwen que sugiera qué líneas revisar. Una p
 3. **Avisos de ofertas.** Da prioridad a las ofertas verificadas de empresas prioritarias. Conserva la fuente y las pruebas sobre patrocinio de visado de cada oferta. Prueba las coincidencias por país, las fuentes desactualizadas, los duplicados y la conservación de los cambios del usuario. Mantén opcionales las comprobaciones programadas y los avisos.
 
 La primera entrega cubre el índice manual y el orden de las ofertas. Las actualizaciones automáticas dependen de las fuentes disponibles y de dónde se ejecuten las comprobaciones.
+
+## Después de los hitos actuales · Interview Studio
+
+Recruiters seguirá siendo un espacio para el contacto directo con profesionales de selección. El seguimiento de ofertas reúne vacantes de fuentes compatibles y permite revisarlas antes de pulsar **Prepare application**. LinkedIn, InfoJobs y otros portales forman parte del plan de búsqueda si permiten el acceso y se puede comprobar la fuente. Application Studio sirve para preparar el CV, la carta, el correo o el paso al formulario de la empresa. El seguimiento conserva la fecha de envío y la actividad de la candidatura.
+
+1. **Mide el avance de las candidaturas.** Registra el envío, la respuesta de la persona candidata, la respuesta de la empresa o del contacto de selección y la confirmación de una entrevista. Cuenta las candidaturas únicas por etapa. Separa las cifras de contacto con selección. Una segunda ronda añade una entrevista sin duplicar la candidatura.
+2. **Pasa a la entrevista.** Crea una entrevista vinculada a la oferta y a los documentos revisados desde la candidatura. Conserva el historial. Cada ronda tiene su fecha, estado, formato, notas y seguimiento. Distingue las entrevistas realizadas, las previstas y las candidaturas que llegaron a entrevista.
+3. **Prepara la entrevista en local.** Usa la oferta, la experiencia confirmada y la ronda para sugerir preguntas probables y temas que conviene preparar. Por ejemplo, para un puesto de PMO pueden ser el seguimiento de dependencias, la gobernanza y los informes si los pide la oferta. Sugiere ejemplos de la trayectoria y señala los datos por confirmar. El idioma de las preguntas se elige aparte del idioma de la interfaz, que seguirá en inglés o español.
+4. **Practica en la plataforma del proveedor.** Ofrece un resumen editable que se pueda copiar a un asistente compatible. Si se añade una conexión, debe ser opcional y pedir aprobación tras mostrar exactamente qué se compartirá. La práctica por voz se hace en la plataforma del proveedor. La grabación, las transcripciones y la conexión quedan fuera de la primera versión de Interview Studio.
+
+Comprueba que se conserva el vínculo con la candidatura, que pulsar dos veces no duplica una ronda, que los recuentos se basan en la actividad registrada y que cada entrevista tiene su propia preparación. Usa casos ficticios en la demo.

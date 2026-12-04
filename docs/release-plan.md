@@ -40,6 +40,17 @@ The current slice covers the manual index and ranking. Automated discovery and r
 
 The copy-and-paste AI flow imports the questions returned by the AI and requires a confirmed answer or an explicit omission before copying an updated prompt. Confirmed answers can be reused. Asking and answering entirely inside Lodestar depends on the planned model connection. Desktop Chrome can save a selectable PDF for scripts outside the built-in PDF font. Automatic multilingual PDF attachment and verification in other browsers remain open.
 
+## After the current milestones · Interview Studio
+
+Recruiters remains a separate workspace for direct relationships and outreach. Opportunity Tracker collects vacancies from supported sources and lets users verify each posting before selecting **Prepare application**. LinkedIn, InfoJobs and other boards belong in the discovery plan where permitted access and source checks are available. Application Studio prepares the CV, cover letter, outreach email or employer-form handoff. The application tracker retains the submission date and activity.
+
+1. **Track the application funnel.** Record when an application was sent, when the candidate replied, when the employer or recruiter replied, and when an interview was confirmed through that application. Count unique applications at each stage. Keep recruiter outreach counts separate. A second interview round should add an interview event without counting the application twice.
+2. **Move on to Interview.** From a tracked application, create an interview record linked to the vacancy and reviewed documents. Preserve the application history. Give each interview round its own date, status, format, notes and follow-up. Count attended interviews separately from scheduled interviews and from applications that reached interview.
+3. **Prepare locally.** Use the specific job description, confirmed candidate evidence and interview round to suggest likely questions and where to focus. For example, a PMO interview could cover governance, dependencies and reporting only where the vacancy calls for them. Suggest relevant examples from the candidate's experience and flag gaps for review. Keep question language separate from the English or Spanish interface.
+4. **Practise on a provider's platform.** Offer a reviewable practice brief the user can copy into a supported chatbot. If a provider connection is added, make it optional and ask for approval after showing exactly what will be shared. Voice practice happens on the provider's platform. Keep recording, voice transcripts and provider access outside the first Interview Studio build.
+
+Test that the transition preserves the application link, repeated clicks cannot create duplicate rounds, funnel counts reflect recorded events, and each interview receives its own preparation brief. Use fictional cases in the demo.
+
 ## Delivery sequence
 
 | Phase | Work and proposed GitHub commits | Evidence required to advance |
