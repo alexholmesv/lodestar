@@ -58,6 +58,9 @@ function parseWorkspaceBackup(text, mode, schemas) {
  if(data.candidateProfile && ['phone','city','linkedin'].some(field => data.candidateProfile[field] !== undefined && typeof data.candidateProfile[field] !== 'string')){
   throw Error('The backup contains invalid contact details.');
  }
+ if(data.candidateProfile?.history !== undefined && !validProfileHistory(data.candidateProfile.history)){
+  throw Error('The backup contains invalid work or education history.');
+ }
  if(data.candidateRevision !== undefined && (!Number.isSafeInteger(data.candidateRevision) || data.candidateRevision < 0)){
   throw Error('The backup contains an invalid candidate profile revision.');
  }

@@ -11,6 +11,7 @@
  <link rel="stylesheet" href="dashboard.css">
  <script defer src="workspace-storage.js">
  </script>
+ <script defer src="profile-history.js"></script>
  <script defer src="target-companies.js">
  </script>
  <script defer src="workspace-backup.js">
@@ -295,6 +296,16 @@
   <label>LinkedIn URL (optional)<input name="linkedin" type="url" maxlength="300"></label>
  </div>
  <label>Relevant experience<textarea name="background" rows="5" maxlength="3000" required></textarea></label>
+ <details>
+  <summary>Work and education for form autofill</summary>
+  <p>Add the entries you want to reuse on employer forms. Dates can be a year, year and month, or a full date.</p>
+  <h3>Work history</h3>
+  <div id="profile-work"></div>
+  <button type="button" class="outline" id="add-profile-work">Add job</button>
+  <h3>Education</h3>
+  <div id="profile-education"></div>
+  <button type="button" class="outline" id="add-profile-education">Add education</button>
+ </details>
  <button class="primary">Save profile</button>
 </form><div class="panel"><div class="toolbar"><h2>CV variants</h2><button class="primary" id="add-variant">Add CV variant</button></div><p class="muted">Add other versions as plain text.</p><div id="variants"></div></div><div class="panel"><h2>Restore a backup</h2><p class="muted">Restore recruiters, opportunities, and CV variants from an exported workspace backup.</p><input aria-label="Workspace backup file" id="restore" type="file" accept=".json,application/json"></div></section>
 </main><dialog id="dialog"><form id="record-form"><div class="toolbar"><h2 id="dialog-title"></h2><button class="outline" type="button" id="cancel">Close</button></div><div id="fields"></div><div class="filters"><button class="primary">Save changes</button><button class="outline danger" type="button" id="remove" hidden>Delete</button></div></form></dialog><div id="toast" role="status"></div></body></html>

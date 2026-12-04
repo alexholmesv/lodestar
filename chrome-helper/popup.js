@@ -4,7 +4,7 @@ let preview;
 function fail(error){get('status').textContent=error.message;get('fill').disabled=true;}
 get('profile').oninput=()=>{preview=null;get('matches').replaceChildren();get('fill').disabled=true;};
 async function run(tab,mode,data,selected){
- const [result]=await chrome.scripting.executeScript({target:{tabId:tab.id},func:matchApplicationFields,args:[mode,data.targetOrigin,data.fields,selected||[]]});
+ const [result]=await chrome.scripting.executeScript({target:{tabId:tab.id},func:matchApplicationFields,args:[mode,data.targetOrigin,data.fields,selected||[],data.history]});
  if(!Array.isArray(result?.result))throw Error('This page could not be inspected. Check the address and try again.');
  return result.result;
 }
@@ -21,7 +21,7 @@ get('review').onclick=async()=>{
    box.type='checkbox';box.value=choice.key;label.append(box,document.createTextNode(' '+choice.label+' — '+choice.value));get('matches').append(label);
   }
   preview={tab,data};
-  get('status').textContent=matches.length?'Select the fields to fill.':'No supported empty fields found on this page.';
+  get('status').textContent=matches.length?'Review the suggested answers and select the fields to fill.':'No supported empty fields found. For work and education, add one form section per saved entry in the same order, then check again.';
   get('fill').disabled=!matches.length;
  }catch(error){fail(error);}
 };

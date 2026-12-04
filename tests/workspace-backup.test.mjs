@@ -6,6 +6,7 @@ import { createContext, runInContext } from 'node:vm';
 const url = new URL('../client/workspace-backup.js', import.meta.url);
 const parser = createContext();
 runInContext(readFileSync(new URL('../client/cv-answers.js', import.meta.url), 'utf8'), parser);
+runInContext(readFileSync(new URL('../client/profile-history.js', import.meta.url), 'utf8'), parser);
 runInContext(readFileSync(url, 'utf8'), parser);
 const { parseWorkspaceBackup, backupJSON, restoreWorkspaceBackup } = parser;
 const schemas = {
@@ -37,6 +38,19 @@ test('empty custom workspaces round-trip and cannot be imported into sample mode
   const decoded = parseWorkspaceBackup(text, 'custom', schemas);
   assert.deepEqual(JSON.parse(JSON.stringify(decoded)), personal);
   assert.throws(() => parseWorkspaceBackup(text, 'sample', schemas), /same workspace mode/);
+});
+
+test('work and education history survives backup with original date precision', () => {
+  const personal = {recruiters:[],jobs:[],variants:[],packs:[],candidateProfile:{
+    name:'Riley Chen',email:'riley@example.test',background:'Coordinated research.',history:{
+      work:[{title:'Delivery Lead',employer:'Example Studio',start:'2022-05',end:'',description:'Coordinated releases'}],
+      education:[{institution:'Example University',qualification:'BSc',field:'Computing',start:'2014',end:'2018'}]
+    }
+  }};
+  const restored = parseWorkspaceBackup(backupJSON(personal, 'custom'), 'custom', schemas);
+  assert.deepEqual(JSON.parse(JSON.stringify(restored)), personal);
+  personal.candidateProfile.history.work[0].start = '2022-13';
+  assert.throws(() => parseWorkspaceBackup(backupJSON(personal, 'custom'), 'custom', schemas), /invalid work or education history/);
 });
 
 test('invalid data is rejected before replacement', () => {

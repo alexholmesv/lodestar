@@ -2,7 +2,7 @@
 
 English · [Español](README.es.md)
 
-The helper fills selected contact fields in an application form after you review the matches.
+The helper fills selected contact fields and supported work and education sections after you review the matches.
 
 ## Install
 
@@ -21,4 +21,6 @@ For an approved job application in Lodestar, choose **Open form & copy autofill 
 4. Review the proposed fields, select the ones you want, and choose **Fill selected fields**.
 5. Review the form, attach your approved documents, and submit on the employer’s site.
 
-The helper works on the active tab after you invoke it. It fills supported empty contact fields and leaves existing answers in place. File uploads, embedded third-party frames, screening questions, password fields, and submission are manual. The popup discards the pasted profile when it closes.
+For work and education, save the entries once under **CV library → Work and education for form autofill**. On the employer site, have one clearly labelled section per saved entry, in the same order. Check the source job or qualification shown next to each suggested answer before filling. Dates use the precision you provided. Add rows and handle any unsupported controls directly on the employer site.
+
+The helper works on the active tab after you invoke it. It leaves existing answers in place. File uploads, embedded third-party frames, screening questions, password fields, and submission are manual. The popup discards the pasted profile when it closes.

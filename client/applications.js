@@ -146,7 +146,7 @@ function openApplication(id){
   return copying;
  }));
  employer.className='primary';
- const instructions=node('p','On the employer tab, open Job Hunt Autofill in desktop Chrome, paste the profile, and review the fields. Attach your approved documents and submit on the employer site.','muted');
+ const instructions=node('p','The copied profile includes your contact details and any work and education entries you saved for autofill. On the employer tab, open Job Hunt Autofill in desktop Chrome, paste the profile, and review the matches. Attach your approved documents and submit on the employer site.','muted');
  const cv=button('Save approved CV PDF',withCurrent((_,item)=>{
   try{downloadCvPdf(item.text.cv,exportStem()+'-CV.pdf');}
   catch(e){notify(e.message);}

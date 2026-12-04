@@ -40,9 +40,10 @@ function screenPosting(job){
 }
 function applicationProfile(url){
  if(customPreview){
-  const {name,email,phone,city,linkedin}=candidateProfile();
+  const {name,email,phone,city,linkedin,history}=candidateProfile();
   const fields={fullName:name,email,phone,city,linkedin:formURL(linkedin)};
-  return {version:1,targetOrigin:new URL(url).origin,fields:Object.fromEntries(Object.entries(fields).filter(([,value])=>value))};
+  return {version:1,targetOrigin:new URL(url).origin,fields:Object.fromEntries(Object.entries(fields).filter(([,value])=>value)),
+   ...(history && validProfileHistory(history) ? {history} : {})};
  }
  return {version:1,targetOrigin:new URL(url).origin,fields:{
   firstName:'Jamie',lastName:'Morgan',fullName:'Jamie Morgan',email:'jamie@example.com',

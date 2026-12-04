@@ -33,22 +33,31 @@ function exportStem(){return customPreview?(candidateProfile().name.replace(/[^\
 function renderCandidateProfile(){
  const profile=candidateProfile();
  for(const field of profileFields)personalProfileForm.elements[field].value=profile[field] || '';
+ renderProfileHistory(profile.history);
  $('candidate-name').textContent=profile.name || 'Your workspace';
 }
 
 if(customPreview){
  personalProfileForm.hidden=!previewSetup;
  renderCandidateProfile();
+ for (const kind of Object.keys(profileHistoryFields)) {
+  $('add-profile-' + kind).onclick = () => addProfileHistoryEntry(kind)?.querySelector('input').focus();
+ }
  personalProfileForm.onsubmit=event=>{
   event.preventDefault();
   const values=new FormData(personalProfileForm);
   const next=Object.fromEntries(profileFields.map(field=>[field,String(values.get(field)).trim()]));
+  const history=readProfileHistory();
+  if(!validProfileHistory(history)){notify('Check the work and education dates before saving.');return;}
+  if(history)next.history=history;
   if(!next.name||!next.email||!next.background){notify('Enter your name and experience.');return;}
-  if(JSON.stringify(next)!==JSON.stringify(candidateProfile())){
-   state.candidateProfile=next;
+  // Form-only records do not change the source text of existing draft documents.
+  const previous=candidateProfile();
+  if(profileFields.some(field=>next[field]!== (previous[field] || ''))){
    state.candidateRevision=(state.candidateRevision || 0)+1;
    for(const item of state.packs){item.reviews={};item.approved=null;}
   }
+  state.candidateProfile=next;
   $('candidate-name').textContent=next.name;
   notify(save()?'Candidate profile saved.':'Candidate profile kept on this page only.');
  };
