@@ -88,6 +88,15 @@ Ship a versioned ZIP from GitHub Releases after staging checks pass. The launche
 
 Kotodama Familiar hosting was evaluated earlier. It is not part of this release path. The private Job Hunt workspace and its Gmail integration remain separate from the public download.
 
+## Final release step · Lodestar landing page
+
+Begin landing-page work after the planned model switch. Publish it as a Kotodama Familiar after the downloadable app passes the release checks. Kotodama serves the landing page. Users download Lodestar and run their workspace and optional Qwen on their own computer.
+
+- Design a polished, responsive page in English and Spanish. Explain the job-search workflow with screenshots from the tested build and a short description of how data stays local. Use the existing dark palette with a clear download action and good keyboard and mobile usability.
+- Link the download button directly to the verified release asset. Use GitHub Releases initially if it meets the distribution needs. Show the version, supported systems and any prerequisites before download. Test the link and the extracted ZIP on a clean Mac and Windows machine.
+- Measure downloads at the file host or a dedicated download endpoint. Count asset downloads separately from landing-page clicks and describe the metric accurately. Use aggregate reporting without collecting CVs, workspace data or requiring an account to download.
+- Verify the live Familiar page, bilingual copy, accessible layout, downloads and reporting before announcing the release. Publish the release notes and portfolio materials after the checks pass.
+
 ## Release checks
 
 | Area | Required checks |
@@ -189,7 +198,7 @@ The personal edition now ranks user-selected evidence with local Qwen. The brows
 
 ### Browser launch and maintenance follow-up
 
-The primary build is the downloadable local web app. Users open it in a browser through the supplied launcher. The local launcher and Qwen run on the same machine, so no remote-host loopback connection or hosted origin configuration is needed. The current launcher uses Python. It explains a missing prerequisite and guides optional Ollama and Qwen setup. Simplify the launcher further and verify the full flow on clean machines before release. Native installers and a hosted public deployment are outside the current release scope.
+The primary build is the downloadable local web app. Users open it in a browser through the supplied launcher. The local launcher and Qwen run on the same machine, so no remote-host loopback connection or hosted origin configuration is needed. The current launcher uses Python. It explains a missing prerequisite and guides optional Ollama and Qwen setup. Simplify the launcher further and verify the full flow on clean machines before release. The job-search app runs locally. The public landing page is hosted separately as a Kotodama Familiar.
 
 The engineering review also leaves three separate items in scope. Make browser dependencies explicit to remove hidden load-order coupling, add automated Chrome coverage for the main workflows, and update the architecture and dependency notes as the packages change. Finish the private ownership and Gmail revocation checks before public release.
 

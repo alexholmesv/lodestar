@@ -125,9 +125,18 @@ La edición local ya ordena los datos elegidos por la persona candidata con Qwen
 
 ### Inicio en el navegador y mantenimiento pendiente
 
-La versión principal es la aplicación web descargable. El iniciador la abre en el navegador. El iniciador y Qwen se ejecutan en el mismo ordenador, por lo que no es necesario permitir el acceso desde una web externa. El iniciador actual usa Python, explica los pasos si falta y guía la configuración opcional de Ollama y Qwen. Simplifica el arranque y comprueba el recorrido completo en equipos limpios antes de publicar. La versión prevista no incluye instaladores nativos ni alojamiento web público.
+La versión principal es la aplicación web descargable. El iniciador la abre en el navegador. El iniciador y Qwen se ejecutan en el mismo ordenador, por lo que no es necesario permitir el acceso desde una web externa. El iniciador actual usa Python, explica los pasos si falta y guía la configuración opcional de Ollama y Qwen. Simplifica el arranque y comprueba el recorrido completo en equipos limpios antes de publicar. La aplicación de búsqueda se ejecuta en local. La página de presentación se aloja por separado como Familiar de Kotodama.
 
 La revisión técnica deja tres tareas pendientes. Haz explícitas las dependencias del navegador, automatiza las pruebas de los flujos principales en Chrome y actualiza la arquitectura y el inventario de dependencias al cambiar los paquetes. Completa las pruebas de acceso a la instalación privada y la revocación de Gmail antes de publicar.
+
+## Último paso · Página de presentación de Lodestar
+
+La página se diseña después del cambio de modelo previsto. Se publica como Familiar de Kotodama una vez superadas las pruebas de la descarga. Kotodama aloja la página de presentación. Cada persona descarga Lodestar y ejecuta su espacio de trabajo y, si quiere, Qwen en su ordenador.
+
+- Diseña una página cuidada y adaptable en inglés y español. Explica el recorrido de búsqueda con capturas de la versión probada y cuenta brevemente cómo se guardan los datos en local. Usa la paleta oscura y da prioridad al botón de descarga, la navegación con teclado y la lectura en móvil.
+- Enlaza el botón directamente al archivo verificado. Usa GitHub Releases si cubre las necesidades de distribución. Indica la versión, los sistemas compatibles y los requisitos antes de descargar. Comprueba el enlace y el arranque en equipos limpios con Mac y Windows.
+- Mide las descargas desde el servicio que entrega el archivo o mediante una ruta de descarga específica. Distingue las descargas del archivo de los clics en la página y explica qué se cuenta. Usa cifras agregadas sin recopilar currículos, espacios de trabajo ni exigir una cuenta para descargar.
+- Comprueba la página publicada, ambos idiomas, la accesibilidad, las descargas y el recuento antes de anunciar el lanzamiento.
 
 ## Pruebas de seguridad
 
