@@ -8,7 +8,15 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import webbrowser
 
-from local_ai import MAX_REQUEST_BYTES, ROUTE, suggest_sources, validate_sources
+from local_ai import (
+    CLARIFY_ROUTE, MAX_REQUEST_BYTES, ROUTE, suggest_questions, suggest_sources,
+    validate_clarification, validate_sources,
+)
+
+LOCAL_AI_ROUTES = {
+    ROUTE: (validate_sources, suggest_sources),
+    CLARIFY_ROUTE: (validate_clarification, suggest_questions),
+}
 
 HOST = "127.0.0.1"
 DEFAULT_PORT = 8000
@@ -46,13 +54,13 @@ class WorkspaceHandler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == ROUTE:
-            self.json_reply(200, {"available": True})
+            self.json_reply(200, {"available": True, "clarification": True})
         else:
             super().do_GET()
 
     def do_POST(self):
         """Allow only the launcher's own browser origin to request suggestions."""
-        if self.path != ROUTE:
+        if self.path not in LOCAL_AI_ROUTES:
             self.send_error(404)
             return
         origin = "http://" + self.headers["Host"].lower()
@@ -60,22 +68,23 @@ class WorkspaceHandler(SimpleHTTPRequestHandler):
                 self.headers.get_content_type() != "application/json"):
             self.json_reply(403, {"error": "Open the local Lodestar workspace to use Qwen."})
             return
+        validate, run_model = LOCAL_AI_ROUTES[self.path]
         try:
             length = int(self.headers.get("Content-Length", "0"))
             if not 0 < length <= MAX_REQUEST_BYTES:
                 raise ValueError("The source review request is too large or empty.")
-            data = validate_sources(json.loads(self.rfile.read(length)))
+            data = validate(json.loads(self.rfile.read(length)))
         except (ValueError, UnicodeError):
-            self.json_reply(400, {"error": "Use a vacancy and CV excerpt with up to 200 lines each."})
+            self.json_reply(400, {"error": "Check the vacancy and CV excerpts and try again."})
             return
         try:
-            result = suggest_sources(data)
+            result = run_model(data)
         except RuntimeError as error:
             self.json_reply(503, {"error": str(error)})
         except (HTTPException, OSError):
             self.json_reply(503, {"error": "Start Ollama on this computer and try again."})
         except (ValueError, TypeError, KeyError, AttributeError):
-            self.json_reply(502, {"error": "Qwen returned an incomplete source review. Retry or select the lines yourself."})
+            self.json_reply(502, {"error": "Qwen returned an incomplete review. Try again or use the copy-and-paste prompt."})
         else:
             self.json_reply(200, result)
 

@@ -94,8 +94,9 @@ function rememberCvAnswer(question,answer,omit){
 }
 
 // Copy a saved fact into an editable question. Changes here apply to the current draft.
-function addCvQuestion(saved,{fromAI=false}={}){
+function addCvQuestion(saved,{fromAI=false,requirement}={}){
  const item=$('ai-question-template').content.firstElementChild.cloneNode(true);
+ item.cvRequirement=requirement;
  const question=item.querySelector('[data-question]');
  const answer=item.querySelector('[data-answer]');
  const omit=item.querySelector('[data-omit]');
@@ -138,21 +139,77 @@ function readAiQuestions(text){
  return [...new Set(questions.map(question=>question.trim()))];
 }
 
-// Preserve existing answers and avoid re-adding a question the AI repeated.
+// Preserve existing answers when an imported or local question repeats.
+function appendCvQuestions(questions,requirements=[]){
+ const previous=new Set(Array.from(questionList.children,row=>row.querySelector('[data-question]').value.trim()));
+ let incoming=0;
+ for(const [index,question] of questions.entries()){
+  if(previous.has(question))continue;
+  addCvQuestion({question},{fromAI:true,requirement:requirements[index]});
+  previous.add(question);
+  incoming++;
+ }
+ questionStatus.textContent=incoming?
+  'Answer the AI’s questions or choose Leave this claim out, then copy the updated prompt.':
+  'These questions are already in your checklist.';
+}
+
 importQuestions.onclick=()=>{
  const questions=readAiQuestions(questionImport.value);
  if(!questions){
   questionStatus.textContent='Paste the full question list returned by your AI tool.';
   return;
  }
- const previous=new Set(Array.from(questionList.children,row=>row.querySelector('[data-question]').value.trim()));
- const incoming=questions.filter(question=>!previous.has(question));
- for(const question of incoming)addCvQuestion({question},{fromAI:true});
+ appendCvQuestions(questions);
  questionImport.value='';
- questionStatus.textContent=incoming.length?
-  'Answer the AI’s questions or choose Leave this claim out, then copy the updated prompt.':
-  'These questions are already in your checklist.';
 };
+
+const askLocalCvQuestions=$('ask-local-cv-questions');
+askLocalCvQuestions.onclick=async()=>{
+ const sources=reviewedCvSources();
+ const status=$('cv-source-status');
+ if(!sources){
+  status.textContent='Confirm the source review before checking for gaps.';
+  return;
+ }
+ const resolved=resolveCvQuestions(questionList.children,sources.required);
+ if(!resolved){
+  status.textContent='Answer or omit the questions already in the checklist first.';
+  return;
+ }
+ const form=$('draft-form');
+ const language=aiLanguagePickers.documentLanguage.read();
+ if(language===null){
+  status.textContent='Enter the CV language before checking for gaps.';
+  return;
+ }
+ askLocalCvQuestions.disabled=true;
+ status.textContent='Qwen is checking the confirmed sources on this computer…';
+ try{
+  const response=await fetch('/api/local-ai/clarify',{
+   method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({sources,language:language||(form.elements.lang.value==='es'?'Spanish':'English'),resolved})
+  });
+  const result=await response.json();
+  if(reviewedCvSources()!==sources)return;
+  if(!response.ok)throw Error(result.error||'Local clarification was unavailable.');
+  if(Array.isArray(result.questions)&&!result.questions.length){
+   status.textContent='Qwen did not suggest questions. Check the selected requirements before copying the drafting prompt.';
+   return;
+  }
+  const questions=readAiQuestions(JSON.stringify(result));
+  const requirements=result.requirements;
+  if(!questions||!Array.isArray(requirements)||requirements.length!==questions.length||
+     requirements.some(requirement=>!sources.required.includes(requirement))){
+   throw Error('Qwen returned an unreadable question list.');
+  }
+  status.textContent='Check the clarification questions below.';
+  appendCvQuestions(questions,requirements);
+ }catch(error){
+  if(reviewedCvSources()===sources)status.textContent=error.message;
+ }finally{askLocalCvQuestions.disabled=false;}
+};
+
 savedAnswerPanel.ontoggle=()=>{if(savedAnswerPanel.open)renderSavedCvAnswers();};
 savedAnswerChoice.onfocus=renderSavedCvAnswers;
 savedAnswerChoice.onchange=updateSavedAnswerButtons;
@@ -168,14 +225,17 @@ deleteSavedAnswer.onclick=()=>{
 };
 
 // An omitted claim never carries a previous answer into the exported prompt.
-function resolveCvQuestions(rows){
+function resolveCvQuestions(rows,required){
  const clarifications=[];
  for(const row of rows){
+  if(required&&row.cvRequirement&&!required.includes(row.cvRequirement))continue;
   const question=row.querySelector('[data-question]').value.trim();
   const answer=row.querySelector('[data-answer]').value.trim();
   const omit=row.querySelector('[data-omit]').checked;
   if(!question||(!answer&&!omit))return null;
-  clarifications.push(omit?{question,omit:true}:{question,verifiedAnswer:answer});
+  const resolution=omit?{question,omit:true}:{question,verifiedAnswer:answer};
+  if(row.cvRequirement)resolution.requirement=row.cvRequirement;
+  clarifications.push(resolution);
  }
  return clarifications;
 }
@@ -202,14 +262,18 @@ $('copy-ai-prompt').onclick=async()=>{
  const coverLetterLanguage=letterLanguage||language;
  const outreachLanguage=recruiterLanguage||language;
  const regions=$('ai-regions').value.trim().slice(0,160)||form.elements.market?.value||'';
- const clarifications=resolveCvQuestions(questionList.children);
- if(!clarifications){
-  status.textContent='Answer each question or choose Leave this claim out.';
+ const sourceReview=reviewedCvSources();
+ if(askLocalCvQuestions.disabled){
+  status.textContent='Wait for local Qwen to finish checking the sources.';
   return;
  }
- const sourceReview=reviewedCvSources();
  if(sourceReview===false){
   status.textContent='Confirm the source review before copying the drafting prompt.';
+  return;
+ }
+ const clarifications=resolveCvQuestions(questionList.children,sourceReview?.required);
+ if(!clarifications){
+  status.textContent='Answer each question or choose Leave this claim out.';
   return;
  }
  const prompt=makeCvPrompt({role:role.slice(0,120),description,experience,language,coverLetterLanguage,outreachLanguage,regions,clarifications,sourceReview});

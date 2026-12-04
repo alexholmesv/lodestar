@@ -50,17 +50,18 @@ def main():
                 with urlopen(route, timeout=5) as response:
                     assert response.headers["Cache-Control"] == "no-store"
                     assert b'"available": true' in response.read()
-                for headers, status in (
-                    ({"Origin": "https://example.test", "Content-Type": "application/json"}, 403),
-                    ({"Content-Type": "application/json"}, 403),
-                    ({"Origin": address.rstrip("/"), "Content-Type": "application/json"}, 400),
-                ):
-                    try:
-                        urlopen(Request(route, data=b'{}', headers=headers), timeout=5)
-                    except HTTPError as error:
-                        assert error.code == status
-                    else:
-                        raise AssertionError("Invalid local AI request was accepted")
+                for endpoint in (route, address + "api/local-ai/clarify"):
+                    for headers, status in (
+                        ({"Origin": "https://example.test", "Content-Type": "application/json"}, 403),
+                        ({"Content-Type": "application/json"}, 403),
+                        ({"Origin": address.rstrip("/"), "Content-Type": "application/json"}, 400),
+                    ):
+                        try:
+                            urlopen(Request(endpoint, data=b'{}', headers=headers), timeout=5)
+                        except HTTPError as error:
+                            assert error.code == status
+                        else:
+                            raise AssertionError("Invalid local AI request was accepted")
             finally:
                 process.terminate()
 

@@ -208,3 +208,46 @@ test('local Qwen offers suggestions without confirming them and the hosted demo 
   assert.match(elements['cv-source-response'].value,/"heading":\[1\]/);
   assert.equal(local.reviewedCvSources(),false);
 });
+
+test('local clarification needs confirmed sources and unresolved questions block the prompt', async () => {
+  const elements=new Proxy({}, {get(target,id){return target[id] ??= mockLanguageField();}});
+  elements['draft-form'].elements={
+    role:{value:'Delivery Manager'},description:{value:'Experience with Datadog'},lang:{value:'en'}
+  };
+  elements['ai-experience'].value='Example Studio\nMaintained Grafana alerts.';
+  const rows=[];
+  elements['ai-questions']={children:rows,append:row=>rows.push(row),replaceChildren:()=>{rows.length=0;}};
+  elements['ai-question-template']={content:{firstElementChild:{cloneNode(){
+    const fields=Object.fromEntries(['question','answer','omit','save-answer','remove']
+      .map(key=>['[data-'+key+']',{value:'',checked:false,focus(){}}]));
+    return {querySelector:key=>fields[key]};
+  }}}};
+  let request, copied;
+  const context=createContext({
+    $:id=>elements[id],node:mockLanguageField,Option:class {},
+    fetch:async (url,options)=>{
+      request={url,body:JSON.parse(options.body)};
+      return {ok:true,json:async()=>({questions:['Have you used Datadog?'],requirements:['Experience with Datadog']})};
+    },
+    navigator:{clipboard:{writeText:async text=>{copied=text;}}}
+  });
+  for(const name of ['writing-languages.js','cv-source-review.js','ai-prompt.js']){
+    runInContext(readFileSync(new URL('../client/'+name,import.meta.url),'utf8'),context);
+  }
+  await elements['ask-local-cv-questions'].onclick();
+  assert.equal(request,undefined);
+  elements['start-cv-source-review'].onclick();
+  elements['cv-source-response'].value='{"required":[1],"optional":[],"heading":[1],"fact":[2]}';
+  elements['load-cv-source-suggestions'].onclick();
+  elements['confirm-cv-sources'].onclick();
+  await elements['ask-local-cv-questions'].onclick();
+  assert.equal(request.url,'/api/local-ai/clarify');
+  assert.equal(request.body.sources.required[0],'Experience with Datadog');
+  assert.equal(rows[0].querySelector('[data-question]').value,'Have you used Datadog?');
+  await elements['copy-ai-prompt'].onclick();
+  assert.equal(copied,undefined);
+  rows[0].querySelector('[data-omit]').checked=true;
+  await elements['copy-ai-prompt'].onclick();
+  assert.match(copied,/"omit": true/);
+  assert.match(copied,/"requirement": "Experience with Datadog"/);
+});

@@ -191,6 +191,7 @@ if(typeof fetch==='function'&&['localhost','127.0.0.1'].includes(globalThis.loca
  const suggest=$('suggest-local-cv-sources');
  fetch(route,{cache:'no-store'}).then(response=>response.ok?response.json():null).then(info=>{
   suggest.hidden=info?.available!==true;
+  $('ask-local-cv-questions').hidden=info?.clarification!==true;
  }).catch(()=>{});
  suggest.onclick=async()=>{
   const review=cvSourceReview;
