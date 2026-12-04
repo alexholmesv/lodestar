@@ -45,6 +45,8 @@ The workspace groups recruiter records, listings, CV variants and draft packs wi
 
 The hosted demo attaches a fixed expiry to its cache. The browser can restore it within seven days, and the next visit after expiry discards the old snapshot. The local copy uses a separate key and keeps data between sessions. A JSON backup supports manual transfer between computers. Automatic synchronisation and conflict resolution are outside the current public app.
 
+The personal launcher has a SQLite storage adapter under `packaging/workspace_db.py`. It stores one revisioned snapshot per workspace mode in the user’s application-data folder. A transaction checks the expected revision before writing. The package check exercises this API using a temporary database. The regular browser workspace still uses browser storage while startup loading and migration are built.
+
 The optional extension receives contact details only when the user copies and pastes the autofill profile. The profile includes the intended site origin. The extension checks that origin against the active tab and fills only the supported fields the user selects.
 
 ## Deployment and verification

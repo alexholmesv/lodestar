@@ -1,5 +1,6 @@
 """Build, extract and smoke-test the personal edition from a clean directory."""
 
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -75,7 +76,8 @@ def main():
 
         app = root / "Lodestar"
         with subprocess.Popen(
-            [sys.executable, str(app / "launch.py"), "--port", "0", "--no-browser"],
+            [sys.executable, str(app / "launch.py"), "--port", "0", "--no-browser",
+             "--workspace-db", str(root / "test-workspace.sqlite3")],
             cwd=root, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
         ) as process:
             try:
@@ -130,6 +132,41 @@ def main():
                         assert error.code == status
                     else:
                         raise AssertionError("Invalid installer request was accepted")
+                workspace_url = address + "api/local-workspace/custom"
+                try:
+                    urlopen(workspace_url, timeout=5)
+                except HTTPError as error:
+                    assert error.code == 403
+                else:
+                    raise AssertionError("The database accepted a request without the workspace header")
+                read_headers = {"X-Lodestar-Workspace": "1"}
+                write_headers = {**read_headers, "Origin": address.rstrip("/"),
+                                 "Content-Type": "application/json"}
+                with urlopen(Request(workspace_url, headers=read_headers), timeout=5) as response:
+                    assert json.load(response) == {"revision": 0, "workspace": None}
+                fixture = {"recruiters": [], "jobs": [{"id": "sample-job", "stage": "Interview"}],
+                           "variants": [], "packs": []}
+                payload = json.dumps({"revision": 0, "workspace": fixture}).encode()
+                try:
+                    urlopen(Request(workspace_url, data=payload,
+                                    headers={**write_headers, "Origin": "https://example.test"}), timeout=5)
+                except HTTPError as error:
+                    assert error.code == 403
+                else:
+                    raise AssertionError("The database accepted a cross-origin update")
+                with urlopen(Request(workspace_url, data=payload, headers=write_headers), timeout=5) as response:
+                    assert json.load(response) == {"revision": 1}
+                try:
+                    urlopen(Request(workspace_url, data=payload, headers=write_headers), timeout=5)
+                except HTTPError as error:
+                    assert error.code == 409
+                else:
+                    raise AssertionError("A stale workspace write replaced the saved data")
+                with urlopen(Request(workspace_url, headers=read_headers), timeout=5) as response:
+                    assert json.load(response) == {"revision": 1, "workspace": fixture}
+                with urlopen(Request(address + "api/local-workspace/sample",
+                                     headers=read_headers), timeout=5) as response:
+                    assert json.load(response) == {"revision": 0, "workspace": None}
             finally:
                 process.terminate()
 

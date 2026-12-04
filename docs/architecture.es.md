@@ -45,6 +45,8 @@ El espacio de trabajo reúne contactos, ofertas, versiones del CV, borradores y 
 
 La caché de la demo tiene una fecha de caducidad fija. El navegador puede recuperarla durante siete días y la siguiente visita tras el vencimiento descarta los datos caducados. La copia local utiliza otra clave y guarda los datos entre sesiones. Para cambiar de ordenador se puede exportar y restaurar una copia JSON. La edición pública actual no sincroniza datos automáticamente ni resuelve conflictos entre dispositivos.
 
+El iniciador local incorpora un módulo de SQLite en `packaging/workspace_db.py`. Guarda una copia con número de revisión por modalidad en la carpeta de datos de la persona usuaria. Cada escritura comprueba la revisión esperada dentro de una transacción. Las pruebas del paquete usan una base de datos temporal. El navegador sigue usando su almacenamiento habitual mientras se implementan la lectura inicial y la migración.
+
 La extensión opcional recibe los datos de contacto cuando la persona copia y pega el perfil de autocompletado. Ese perfil incluye el origen del sitio de destino. La extensión lo compara con la pestaña activa y rellena únicamente los campos compatibles que se seleccionen.
 
 ## Despliegue y verificación

@@ -3,6 +3,7 @@
 import argparse
 from http.client import HTTPException
 import json
+import sqlite3
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -14,6 +15,11 @@ from local_ai import (
 )
 
 from setup_runtime import SETUP_ROUTE, begin_model_download, setup_status
+
+from workspace_db import (
+    MAX_WORKSPACE_BYTES, WORKSPACE_ROUTES, WorkspaceDatabase, default_workspace_path,
+    validate_workspace_update,
+)
 
 LOCAL_AI_ROUTES = {
     ROUTE: (validate_sources, suggest_sources),
@@ -56,7 +62,9 @@ class WorkspaceHandler(SimpleHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_GET(self):
-        if self.path == SETUP_ROUTE:
+        if self.path in WORKSPACE_ROUTES:
+            self.handle_workspace()
+        elif self.path == SETUP_ROUTE:
             self.json_reply(200, setup_status())
         elif self.path == ROUTE:
             self.json_reply(200, {"available": True, "clarification": True, "evidenceRanking": True})
@@ -65,6 +73,9 @@ class WorkspaceHandler(SimpleHTTPRequestHandler):
 
     def do_POST(self):
         """Allow only the launcher's own browser origin to request suggestions."""
+        if self.path in WORKSPACE_ROUTES:
+            self.handle_workspace()
+            return
         if self.path != SETUP_ROUTE and self.path not in LOCAL_AI_ROUTES:
             self.send_error(404)
             return
@@ -93,6 +104,37 @@ class WorkspaceHandler(SimpleHTTPRequestHandler):
         else:
             self.json_reply(200, result)
 
+    def handle_workspace(self):
+        """Serve the fixed local workspace routes to the launcher browser only."""
+        mode = WORKSPACE_ROUTES[self.path]
+        if self.headers.get("X-Lodestar-Workspace") != "1":
+            self.json_reply(403, {"error": "Open the local workspace from the launcher."})
+            return
+        database = self.server.workspace_database
+        try:
+            if self.command == "GET":
+                self.json_reply(200, database.read(mode))
+                return
+            origin = "http://" + self.headers["Host"].lower()
+            if (self.headers.get("Origin") != origin or
+                    self.headers.get_content_type() != "application/json"):
+                self.json_reply(403, {"error": "Save from the local Lodestar workspace."})
+                return
+            length = int(self.headers.get("Content-Length", "0"))
+            if not 0 < length <= MAX_WORKSPACE_BYTES:
+                self.json_reply(413, {"error": "The workspace update is empty or too large."})
+                return
+            revision, workspace = validate_workspace_update(json.loads(self.rfile.read(length)))
+            updated = database.write(mode, revision, workspace)
+            if updated is None:
+                self.json_reply(409, {"error": "A newer workspace version is already saved."})
+            else:
+                self.json_reply(200, {"revision": updated})
+        except (ValueError, UnicodeError, OverflowError):
+            self.json_reply(400, {"error": "The workspace update could not be read."})
+        except sqlite3.Error:
+            self.json_reply(503, {"error": "Lodestar could not access its local database."})
+
     def list_directory(self, path):
         self.send_error(404)
         return None
@@ -109,6 +151,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=DEFAULT_PORT)
     parser.add_argument("--no-browser", action="store_true")
+    parser.add_argument("--workspace-db", type=Path, default=default_workspace_path())
     args = parser.parse_args()
     root = Path(__file__).resolve().parent
     if not (root / "index.html").is_file() or not (root / "client" / "index.html").is_file():
@@ -119,6 +162,10 @@ def main():
     except OSError:
         parser.exit(1, f"Could not start Lodestar on port {args.port}. Close any existing Lodestar window and its launcher, then try again.\n")
     with server:
+        try:
+            server.workspace_database = WorkspaceDatabase(args.workspace_db)
+        except (OSError, sqlite3.Error, ValueError):
+            parser.exit(1, "Could not open the Lodestar database. Check your user folder permissions and app version.\n")
         address = f"http://localhost:{server.server_port}/"
         print(f"Lodestar is running at {address} Keep this window open while you use it.", flush=True)
         if not args.no_browser:
