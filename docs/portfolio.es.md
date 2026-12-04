@@ -12,7 +12,7 @@ La IA escribió buena parte del código. Diseñé la arquitectura y fijé desde 
 
 ## Qué se puede probar
 
-Guarda una oferta, comprueba su fuente y los requisitos de permiso de trabajo, y revisa y aprueba los documentos en Application Studio. El panel muestra el avance de las candidaturas y las entrevistas. El contacto con selección se gestiona por separado.
+Guarda una oferta y comprueba su fuente y los requisitos de permiso de trabajo. Application Studio prepara un CV, una carta y un correo de presentación editables a partir de la empresa, el puesto y la experiencia que aportes. El panel muestra las candidaturas y las entrevistas.
 
 ## Cómo funciona
 
@@ -20,15 +20,15 @@ Un iniciador en Python abre la aplicación en el navegador y guarda los datos en
 
 ## Decisiones de ingeniería
 
-**Dejar la decisión en manos de la persona.** Lodestar automatiza la preparación y el seguimiento. Quien busca empleo revisa los datos y decide qué enviar.
+**Dejar la decisión en manos de la persona.** Lodestar prepara los borradores. Tú revisas el texto, apruebas lo que esté listo y decides cuándo enviarlo.
 
-**Ejecutar la IA en local.** Con Qwen local, las instrucciones y las respuestas se procesan en el ordenador.
+**Ejecutar la IA en local.** Tus datos, tus borradores y las consultas a Qwen local se quedan en tu ordenador. Cada empresa recibe los documentos que tú decidas compartir.
 
-**Conservar el origen de cada dato.** Qwen detecta dudas y ordena la experiencia confirmada. Lodestar conserva el texto de cada dato y lo asocia a su empresa. Si cambia el documento, se vuelve a revisar y aprobar.
+**Conservar el origen de cada dato.** Qwen detecta dudas y ordena la experiencia confirmada. Lodestar puede insertar tus datos tal como los escribiste. Si falta un dato, puedes confirmarlo u omitirlo. Cualquier cambio exige revisar de nuevo la aprobación correspondiente.
 
 **Facilitar el mantenimiento.** La revisión de ofertas, las aprobaciones, el almacenamiento y la exportación tienen límites claros y pruebas propias. Cada descarga se ejecuta en su ordenador. Más instalaciones no añaden carga a una base de datos de CV ni a un servicio de IA compartido.
 
-**Probar la seguridad desde el inicio.** Las pruebas cubren la nueva aprobación tras una edición, el rechazo de escrituras desde otros orígenes, la separación de espacios y el autocompletado en la web prevista. La guía recoge las comprobaciones y lo que queda pendiente.
+**Probar la seguridad desde el inicio.** Probamos la aprobación tras editar, el rechazo de escrituras de otros sitios, la separación de espacios y el autocompletado en la web prevista.
 
 ## Estado del proyecto
 

@@ -12,7 +12,7 @@ AI wrote much of the code. I designed the architecture and set the rules for dep
 
 ## What someone can try
 
-Save a vacancy, check its source and work-authorisation details, and review and approve your documents in Application Studio. The dashboard tracks applications and interviews, with recruiter outreach handled separately.
+Save a vacancy and check its source and work-authorisation details. Application Studio prepares an editable CV or résumé, cover letter and introductory email using the employer, role and experience you provide. The dashboard tracks applications and interviews.
 
 ## How it works
 
@@ -20,11 +20,11 @@ A local Python launcher opens the app in the browser and saves the workspace to 
 
 ## The engineering choices
 
-**Keep people in control.** Lodestar handles preparation and tracking. The applicant reviews the facts and chooses what to send.
+**Keep people in control.** Lodestar prepares the drafts. You correct the wording, approve what’s ready and choose when to send it.
 
-**Keep AI local.** Local Qwen processes prompts and answers on the user’s computer.
+**Keep AI local.** Your workspace, drafts and local Qwen prompts stay on your computer. An employer receives the material you choose to share.
 
-**Keep the evidence attached.** Qwen flags gaps and ranks confirmed experience. Lodestar inserts facts verbatim and keeps results with the right employer. Edits invalidate the relevant approval.
+**Keep the evidence attached.** Qwen flags gaps and ranks confirmed experience. Lodestar can insert your exact wording and keep results with the right employer. If a fact is missing, you can confirm it or leave it out. Edits invalidate the relevant approval.
 
 **Make changes easy to trace.** Screening, approvals, storage and exports have clear boundaries. A developer can change one area and run its regression tests. Each personal download runs on its own computer, so more installs add no load to a shared CV database or AI service.
 
