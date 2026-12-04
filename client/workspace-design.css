@@ -12,7 +12,7 @@ body {
 h1, h2, h3 { font-family: inherit; text-wrap: balance; }
 h2, h3 { font-weight: 600; letter-spacing: -.025em; }
 .workspace-rail .brand { font-weight: 600; }
-.brand-wordmark small { display: block; font-size: .75rem; font-weight: 500; }
+.workspace-rail .brand img { display: block; width: min(100%, 12rem); height: auto; }
 .panel, .workspace-rail .brand span { border-radius: var(--panel-radius); }
 button, input, select, textarea, #draft-text,
 #draft-tabs.review-documents > button, .opportunity-guide a {

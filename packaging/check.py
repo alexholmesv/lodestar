@@ -180,6 +180,9 @@ def main():
                     with urlopen(address + path, timeout=5) as response:
                         assert response.headers["X-Content-Type-Options"] == "nosniff"
                         assert content in response.read(), path
+                with urlopen(address + "client/lodestar-logo-dark.png", timeout=5) as response:
+                    assert response.headers["Content-Type"] == "image/png"
+                    assert response.read(8) == b"\x89PNG\r\n\x1a\n"
                 try:
                     urlopen(address + "chrome-helper/", timeout=5)
                 except HTTPError as error:
