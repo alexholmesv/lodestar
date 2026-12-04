@@ -58,3 +58,7 @@ Los cambios se revisan en `staging` y la revisión aprobada pasa a `main`. El [p
 Candidaturas consulta las aprobaciones de la oferta y los documentos a través de `client/application-rules.js`. Este módulo comprueba si la candidatura está lista sin modificar los datos ni dibujar la pantalla. Conserva el formato de aprobación guardado. `client/applications.js` muestra los pasos y vuelve a comprobarlos antes de abrir el formulario o exportar los documentos aprobados.
 
 `client/cv-preview.js` gestiona el diálogo de vista previa, la representación en pantalla y las descargas del CV. Lee el borrador activo de `client/packs.js`, utiliza los generadores de documentos y libera el PDF temporal al cerrar el diálogo.
+
+## Pruebas de integración en el navegador
+
+Desde la raíz del repositorio, ejecuta `npm ci`, `npx playwright install chromium --only-shell` y `npm run test:browser`. Las pruebas crean un ZIP temporal y una base SQLite vacía, y recorren el flujo de candidatura con datos ficticios. Las respuestas de IA local se simulan. No hace falta tener Ollama ni una cuenta.

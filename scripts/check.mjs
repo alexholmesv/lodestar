@@ -23,7 +23,7 @@ function checkStagedPatch() {
 
 try {
   if (process.argv.includes('--staged')) checkStagedPatch();
-  const sources = changedPaths(['ls-files', '-z', 'client', 'chrome-helper', 'packaging', 'scripts']);
+  const sources = changedPaths(['ls-files', '-z', 'client', 'chrome-helper', 'packaging', 'scripts', 'browser-tests', 'playwright.config.mjs']);
   for (const path of sources.filter(path => /\.(?:js|mjs)$/.test(path))) {
     execFileSync(process.execPath, ['--check', path], { cwd: root, stdio: 'inherit' });
   }

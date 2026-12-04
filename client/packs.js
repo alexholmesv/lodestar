@@ -15,6 +15,7 @@ function snapshot(item){return JSON.stringify([item.to||item.portal||'',item.sub
 function updateApproval(){
  const portalOnly=Boolean(packFormRoute(pack));
  const required=packDocumentKinds(pack);
+ const needsEmail=required.includes('email');
  const complete=packRouteApproved(pack);
  const count=required.filter(kind=>isApproved(pack,kind)).length;
  $('review-state').textContent=count+' of '+required.length+' approved';
@@ -29,10 +30,10 @@ function updateApproval(){
  $('approve-part').textContent=(approved?'Approved · ':'Approve ')+label;
  $('approve-part').disabled=Boolean(pack.sentId)||approved;
  $('form-submission').hidden=!portalOnly;
- $('mail-fields').hidden=portalOnly;
- $('review-email-tab').hidden=portalOnly;
- $('pack-to').required=!portalOnly;
- $('open-email').hidden=portalOnly;
+ $('mail-fields').hidden=!needsEmail;
+ $('review-email-tab').hidden=!needsEmail;
+ $('pack-to').required=needsEmail;
+ $('open-email').hidden=!needsEmail;
  $('open-email').disabled=!complete||!pack.to?.trim();
  for(const id of ['download-form-cv','download-form-letter','recruiter-autofill'])$(id).disabled=!complete;
 
@@ -65,11 +66,14 @@ function openPack(item){
  for(const id of ['pack-to','pack-subject','save-pack'])$(id).disabled=Boolean(item.sentId);
  drafts=item.text;$('pack-to').value=item.to;$('pack-subject').value=item.subject;$('draft-output').hidden=false;
  $('route-detail').replaceChildren();
- if(formURL(item.portal)&&!packFormRoute(item)){
+ if(packUsesEmployerForm(item)){
+  const job=state.jobs.find(record=>item.record==='job:'+record.id);
+  if(job)$('route-detail').append(button('Continue in Applications',()=>goToApplication(job)));
+ }else if(formURL(item.portal)&&!packFormRoute(item)){
   $('route-detail').append(link('Open candidate submission page',item.portal));
  }
  if(item.source)$('route-detail').append(document.createTextNode(' '),link('Published contact details',item.source));
- selectDraft(packFormRoute(item)?'cv':'email');listPacks();updateApproval();show('studio');
+ selectDraft(packDocumentKinds(item).includes('email')?'email':'cv');listPacks();updateApproval();show('studio');
 }
 // Clear the active pack and drafts without removing saved records.
 function resetPack(){clearCvQuestions();pack=null;drafts=null;form.reset();syncLanguage();$('draft-output').hidden=true;listPacks();}
@@ -106,8 +110,9 @@ $('save-pack').onclick=()=>{
 };
 // Validate the selected document and persist what was actually reviewed.
 $('approve-part').onclick=()=>{
- if(!currentCandidateDraft(pack)||!packDocumentKinds(pack).includes(activeDraft)||!pack.text[activeDraft].trim())return;
- if(!packFormRoute(pack)&&(!$('pack-to').reportValidity()||!$('pack-subject').reportValidity()))return;
+ const required=packDocumentKinds(pack);
+ if(!currentCandidateDraft(pack)||!required.includes(activeDraft)||!pack.text[activeDraft].trim())return;
+ if(required.includes('email')&&(!$('pack-to').reportValidity()||!$('pack-subject').reportValidity()))return;
  if(activeDraft!=='email'){
   const issue=documentIssue(pack.text[activeDraft],activeDraft);
   if(issue){notify(issue);return;}

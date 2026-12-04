@@ -58,3 +58,7 @@ Review changes on `staging` and promote an approved revision to `main`. See the 
 Applications reads current listing and document approvals through `client/application-rules.js`. This module computes readiness without changing state or rendering the page. It preserves the saved listing snapshot format. `client/applications.js` renders the review steps and checks readiness again before opening the employer form or exporting approved documents.
 
 `client/cv-preview.js` owns the preview dialog, canvas rendering and CV downloads. It reads the active draft from `client/packs.js`, uses the document generators for exports and clears temporary PDF bytes when the dialog closes.
+
+## Browser integration checks
+
+Run `npm ci`, `npx playwright install chromium --only-shell`, then `npm run test:browser` from the repository root. The suite creates a temporary personal ZIP and an empty SQLite database, then uses fictional records to exercise the application flow. Requests to the local AI endpoints are stubbed. The suite does not require Ollama or an account.

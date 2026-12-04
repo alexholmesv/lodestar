@@ -8,8 +8,15 @@ function formURL(value){
 function packFormRoute(item){
  return item?.data?.audience==='recruiter'&&!item.to?.trim()?formURL(item.portal):'';
 }
+// Employer forms are opened through Applications, where the listing is reviewed separately.
+function packUsesEmployerForm(item){
+ return Boolean(item?.data?.audience==='company'&&item.record?.startsWith('job:')&&
+  !item.to?.trim()&&formURL(item.portal));
+}
+
+// Review only the documents that go through this submission route.
 function packDocumentKinds(item){
- return packFormRoute(item)?['letter','cv']:docKinds;
+ return packFormRoute(item)||packUsesEmployerForm(item)?['letter','cv']:docKinds;
 }
 function packRouteApproved(item){
  return packDocumentKinds(item).every(kind=>isApproved(item,kind));
