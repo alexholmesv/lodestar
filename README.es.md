@@ -32,7 +32,7 @@ Descomprime el ZIP antes de abrir Lodestar. En la carpeta descomprimida, haz dob
 
 Si hace falta configurar algo, Lodestar comprueba qué está instalado, explica cómo instalar Python u Ollama y descarga el modelo opcional Qwen cuando pulses **Descargar Qwen**. Puedes continuar sin IA local y volver desde **Configurar IA local**.
 
-El iniciador utiliza siempre la misma dirección local. Tus datos estarán disponibles cuando vuelvas a abrir la aplicación con el mismo perfil del navegador. Usa **Export backup** antes de borrar los datos del navegador o cambiar de ordenador.
+El iniciador guarda el espacio de trabajo en SQLite, en la carpeta de datos de tu usuario. Safari y Chrome pueden abrir el mismo espacio en este ordenador al elegir la misma modalidad. Usa **Export backup** antes de borrar los datos del navegador o cambiar de ordenador.
 
 Para generar el ZIP, ejecuta `python3 packaging/build.py dist/Lodestar.zip`. Compruébalo con `python3 packaging/check.py`.
 

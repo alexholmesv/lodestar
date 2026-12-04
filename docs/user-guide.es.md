@@ -48,6 +48,6 @@ Para escribir por correo, edita la dirección, el asunto y el mensaje. Aprueba p
 
 ## Conserva o traslada tu espacio
 
-La demo en línea recuerda los cambios en el mismo navegador durante un máximo de siete días. La edición local los conserva en el mismo perfil del navegador y en la misma dirección local hasta que borres los datos del navegador. Usa **Export backup** para guardar una copia o cambiar de equipo. En **CV library**, restaura el archivo en la misma modalidad de espacio. Revisa y aprueba de nuevo los borradores restaurados. Guarda la copia en un lugar privado, ya que puede contener el texto de tu CV, tus datos de contacto y fichas de selección.
+La demo en línea recuerda los cambios en el mismo navegador durante un máximo de siete días. El iniciador personal guarda el espacio en SQLite en el ordenador. Si la base está vacía, puede importar el espacio del navegador actual. Espera a que aparezca **Saved to local database** antes de cerrar. Si otra ventana guardó una revisión más reciente, exporta tus cambios antes de pulsar **Load saved disk copy**. Usa **Export backup** para guardar una copia o cambiar de equipo. En **CV library**, restaura el archivo en la misma modalidad de espacio. Revisa y aprueba de nuevo los borradores restaurados. Guarda la copia en un lugar privado, ya que puede contener el texto de tu CV, tus datos de contacto y fichas de selección.
 
 En el [plan de versiones](release-plan.es.md) puedes consultar el trabajo pendiente, incluidas las conexiones opcionales con IA y el paquete de instalación.

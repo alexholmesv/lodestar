@@ -54,6 +54,7 @@
  </script>
  <script defer src="priority-refresh.js">
  </script>
+ <script defer src="local-workspace-sync.js"></script>
 </head>
 <body><a class="skip-workspace" href="#workspace-main">Skip to workspace</a><aside class="workspace-rail"><div class="brand"><span aria-hidden="true">✦</span> Lodestar</div><nav aria-label="Workspace"><button data-tab="dashboard" aria-current="page">Dashboard</button><button data-tab="recruiters">Recruiters</button><button data-tab="companies">Target companies</button><button data-tab="jobs">Opportunities</button><button data-tab="applications">Applications</button><button data-tab="studio">Application studio</button><button data-tab="profile">CV library</button><button data-tab="about">About</button><a class="setup-link" href="../index.html">Workspace setup</a></nav><div class="sidefoot">Lodestar</div></aside>
 <main id="workspace-main" tabindex="-1">
@@ -67,7 +68,7 @@
   <p>¿Vas a usarla para buscar empleo? <a href="https://github.com/alexholmesv/job-hunt-portfolio/blob/main/README.es.md#ejecutar-en-local">Configúrala en tu ordenador para conservar tu trabajo.</a></p>
  </details>
 </section>
-<header class="workspace-header"><div><p class="eyebrow" id="candidate-name">JAMIE MORGAN</p><h1 id="page-title" tabindex="-1">Dashboard</h1><p id="subtitle">See what needs attention and track how your search is progressing.</p></div><div><p id="sync-status" role="status">Local browser storage</p><button class="outline" id="backup">Export backup</button></div></header>
+<header class="workspace-header"><div><p class="eyebrow" id="candidate-name">JAMIE MORGAN</p><h1 id="page-title" tabindex="-1">Dashboard</h1><p id="subtitle">See what needs attention and track how your search is progressing.</p></div><div><p id="sync-status" role="status">Local browser storage</p><button id="reload-disk-workspace" type="button" hidden>Load saved disk copy</button><button class="outline" id="backup">Export backup</button></div></header>
 
 <section id="dashboard">
  <section class="panel" aria-labelledby="dashboard-jobs-title">

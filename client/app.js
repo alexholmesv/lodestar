@@ -45,7 +45,7 @@ function save(){
 }
 // Update the storage indicator for the current edition or sync state.
 function renderWorkspaceStatus(){
- $('sync-status').textContent=hostedDemo?'Temporary browser cache':'Local browser storage';
+ $('sync-status').textContent=workspaceStorageMessage||(hostedDemo?'Temporary browser cache':'Local browser storage');
 }
 $('demo-notice').hidden=!hostedDemo;
 renderWorkspaceStatus();
@@ -219,7 +219,7 @@ $('restore').onchange=async event=>{
    candidate.searchProfile ||= {role:candidate.onboardingRole};
   }
   candidate.autoRefreshPriority=state.autoRefreshPriority===true;
-  const restored=restoreWorkspaceBackup(candidate,writeWorkspace,next=>{
+  const replaceWorkspace=next=>{
    state=next;
    resetPack();
    render();
@@ -227,7 +227,11 @@ $('restore').onchange=async event=>{
    renderSearchProfile();
    renderPriorityResults();
    if(customPreview)renderCandidateProfile();
-  });
+  };
+  const restored=workspaceDiskWriter
+   ? await restoreDiskWorkspace(candidate)
+   : restoreWorkspaceBackup(candidate,writeWorkspace,replaceWorkspace);
+  if(workspaceDiskWriter&&restored)replaceWorkspace(candidate);
   notify(restored?'Backup restored. Review imported drafts before using them.':'The browser could not save the import. Your current workspace was kept.');
  }finally{
   input.value='';

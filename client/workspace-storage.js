@@ -22,6 +22,8 @@ const customPreview = previewSetup?.profile.mode === 'custom';
 const localWorkspaceKey = storageKey + (customPreview ? ':custom' : '');
 const hostedWorkspaceKey = demoCacheKey + (customPreview ? ':custom' : '');
 let demoExpiresAt = previewSetup?.expiresAt;
+let workspaceDiskWriter = null;
+let workspaceStorageMessage = null;
 
 // Return null for an unavailable workspace so the caller can load its sample data.
 function readWorkspace() {
@@ -45,6 +47,7 @@ function readWorkspace() {
 
 // A false return leaves the current page's edits available in memory.
 function writeWorkspace(workspace) {
+  if (workspaceDiskWriter) return workspaceDiskWriter(workspace);
   try {
     if (!hostedDemo) {
       localStorage.setItem(localWorkspaceKey, JSON.stringify(workspace));

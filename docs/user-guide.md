@@ -46,6 +46,6 @@ For email outreach, edit the recipient, subject and message. Approve the message
 
 ## Keep or move your workspace
 
-The hosted demo remembers changes in the same browser for up to seven days. The local edition keeps them in the same browser profile and at the same local address until you clear browser data. Use **Export backup** to move your workspace or keep a copy. In **CV library**, restore the file into the same workspace mode. Check restored drafts and approve them again before use. Backups can contain your CV text, contact details and recruiter records, so keep them private.
+The hosted demo remembers changes in the same browser for up to seven days. The personal launcher saves to SQLite on this computer. If the database is empty, the first launch can import an existing workspace from the current browser. Wait for **Saved to local database** before closing. If another window saved a newer revision, export your current edits before choosing **Load saved disk copy**. Use **Export backup** to move your workspace or keep a copy. In **CV library**, restore the file into the same workspace mode. Check restored drafts and approve them again before use. Backups can contain your CV text, contact details and recruiter records, so keep them private.
 
 See the [release plan](release-plan.md) for work in progress, including optional AI connections and release packaging.

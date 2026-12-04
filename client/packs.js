@@ -102,7 +102,7 @@ for(const [id,key] of [['pack-to','to'],['pack-subject','subject']])$(id).oninpu
 $('save-pack').onclick=()=>{
  pack.text[activeDraft]=$('draft-text').value;
  const kept=save();
- $('draft-status').textContent=kept?(hostedDemo?'Draft saved temporarily in this browser.':'Draft saved locally.'):'Draft kept on this page only.';
+ $('draft-status').textContent=workspaceDiskWriter?'Draft updated. See local database status.':kept?(hostedDemo?'Draft saved temporarily in this browser.':'Draft saved locally.'):'Draft kept on this page only.';
 };
 // Validate the selected document and persist what was actually reviewed.
 $('approve-part').onclick=()=>{
