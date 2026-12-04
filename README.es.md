@@ -24,7 +24,7 @@ Lodestar prepara el texto en tu navegador. El proveedor de IA solo recibe lo que
 
 ## Demo y uso personal
 
-El Familiar de Kotodama sirve como demostración del portafolio y utiliza datos ficticios. La edición descargable para uso personal se publicará en GitHub Releases. Funcionará de forma independiente de Kotodama, con su propio espacio de trabajo local. Por ahora, puedes ejecutar el repositorio en local siguiendo los pasos que se indican a continuación.
+Lodestar es una aplicación web descargable. El ZIP de cada versión se publicará en GitHub Releases. Se ejecuta en el navegador de tu ordenador y permite elegir entre datos ficticios y tu propio espacio local. Hasta que se publique una versión, puedes ejecutar el repositorio con los pasos de abajo.
 
 ## Abrir el ZIP de uso personal
 

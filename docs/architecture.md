@@ -49,7 +49,7 @@ The optional extension receives contact details only when the user copies and pa
 
 ## Deployment and verification
 
-The app expects the hosted demo to run as a Kotodama Familiar, which serves the static files. Platform internals and deployment-engine documentation live in the Kotodama repository.
+The release is a downloadable ZIP. Its launcher serves the static files on loopback and opens the browser. The browser uses that local origin for workspace storage and the launcher calls local Ollama for optional Qwen features.
 
 Review changes on `staging` and promote an approved revision to `main`. See the [release plan](release-plan.md) for what has been verified and what remains. Run `node --test` for the [workspace regression tests](../tests/). Those tests use a simulated DOM. Browser layout and installation are release checks.
 

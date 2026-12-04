@@ -24,7 +24,7 @@ Lodestar creates the prompt in your browser. The AI provider only receives what 
 
 ## Demo and personal use
 
-The Kotodama Familiar is the portfolio demo and uses fictional records. A downloadable personal edition is planned for GitHub Releases. It will run independently of Kotodama, with its own local workspace. For now, the repository can be run locally using the steps below.
+Lodestar is a downloadable web app. GitHub Releases will provide the versioned ZIP. It runs in your browser on your own computer, with a choice between fictional sample data and your own local workspace. Until a release is published, run the repository locally with the steps below.
 
 ## Open the personal ZIP
 

@@ -49,7 +49,7 @@ La extensión opcional recibe los datos de contacto cuando la persona copia y pe
 
 ## Despliegue y verificación
 
-La demo está pensada para alojarse como Familiar en Kotodama, que sirve los archivos estáticos. La documentación interna de la plataforma y su motor está en el repositorio de Kotodama.
+La versión se distribuye en un ZIP. El iniciador sirve los archivos estáticos en una dirección local y abre el navegador. El navegador guarda el espacio de trabajo en ese origen y el iniciador se comunica con Ollama en el mismo ordenador para las funciones opcionales de Qwen.
 
 Los cambios se revisan en `staging` y la revisión aprobada pasa a `main`. El [plan de publicación](release-plan.es.md) indica qué se ha comprobado y qué queda pendiente. Ejecuta `node --test` para correr las [pruebas de regresión](../tests/). Estas pruebas simulan el DOM. El diseño en pantalla y la instalación se comprueban antes de publicar.
 
