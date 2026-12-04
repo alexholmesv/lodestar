@@ -7,6 +7,7 @@ function mockLanguageField(){
   return {value:'',replaceChildren(){},setAttribute(){},focus(){},append(){},add(){}};
 }
 const languageIds=['ai-document-language','ai-cover-letter-language','ai-recruiter-language'];
+const rankingScript=readFileSync(new URL('../client/cv-evidence-ranking.js',import.meta.url),'utf8');
 const sourceReviewScript=readFileSync(new URL('../client/cv-source-review.js',import.meta.url),'utf8');
 const languageScript=readFileSync(new URL('../client/writing-languages.js',import.meta.url),'utf8');
 
@@ -33,6 +34,7 @@ test('copies only the named role, requirements, and verified experience', async 
   const script = new URL('../client/ai-prompt.js', import.meta.url);
   runInContext(languageScript,context);
   runInContext(sourceReviewScript,context);
+  runInContext(rankingScript,context);
   runInContext(readFileSync(script,'utf8'),context);
   elements['ai-document-language'].value='German';
   elements['ai-cover-letter-language'].value='French';
@@ -112,7 +114,7 @@ test('saved answers are reused only when selected and remain separate from appli
     Option:class {},
     navigator:{clipboard:{writeText:async text=>{copied=text;}}}
   });
-  for (const file of ['writing-languages.js','cv-answers.js','cv-source-review.js','ai-prompt.js']) {
+  for (const file of ['writing-languages.js','cv-answers.js','cv-source-review.js','cv-evidence-ranking.js','ai-prompt.js']) {
     runInContext(readFileSync(new URL('../client/'+file,import.meta.url),'utf8'),context);
   }
 
@@ -166,6 +168,7 @@ test('source review rejects bad line IDs, keeps employer headings and blocks a s
     node:mockLanguageField
   });
   runInContext(sourceReviewScript,context);
+  runInContext(rankingScript,context);
   elements['start-cv-source-review'].onclick();
   assert.equal(context.reviewedCvSources(),false);
   elements['cv-source-response'].value='{"required":[1],"optional":[99],"heading":[1,3],"fact":[2,4]}';
@@ -200,6 +203,7 @@ test('local Qwen offers suggestions without confirming them and the hosted demo 
 
   const local=createContext({...globals,location:{hostname:'localhost'}});
   runInContext(sourceReviewScript,local);
+  runInContext(rankingScript,local);
   await new Promise(resolve=>setImmediate(resolve));
   assert.equal(elements['suggest-local-cv-sources'].hidden,false);
   elements['start-cv-source-review'].onclick();
@@ -231,7 +235,7 @@ test('local clarification needs confirmed sources and unresolved questions block
     },
     navigator:{clipboard:{writeText:async text=>{copied=text;}}}
   });
-  for(const name of ['writing-languages.js','cv-source-review.js','ai-prompt.js']){
+  for(const name of ['writing-languages.js','cv-source-review.js','cv-evidence-ranking.js','ai-prompt.js']){
     runInContext(readFileSync(new URL('../client/'+name,import.meta.url),'utf8'),context);
   }
   await elements['ask-local-cv-questions'].onclick();
@@ -250,4 +254,19 @@ test('local clarification needs confirmed sources and unresolved questions block
   await elements['copy-ai-prompt'].onclick();
   assert.match(copied,/"omit": true/);
   assert.match(copied,/"requirement": "Experience with Datadog"/);
+});
+
+test('evidence ranking returns original wording and cannot add or duplicate a fact', () => {
+  const elements=new Proxy({}, {get(target,id){return target[id] ??= mockLanguageField();}});
+  const context=createContext({$:id=>elements[id]});
+  runInContext(rankingScript,context);
+  const evidence=[
+    {project:'Northline',fact:'Coordinated a release.'},
+    {project:'Sample Studio',fact:'Redujo un 18% la mediana del tiempo de espera.'}
+  ];
+  assert.equal(context.formatRankedCvEvidence(evidence,[1,0]),
+    'Sample Studio\nRedujo un 18% la mediana del tiempo de espera.\n\nNorthline\nCoordinated a release.');
+  for(const order of [[0],[1,1],[0,2],[0,'1']]){
+    assert.throws(()=>context.formatRankedCvEvidence(evidence,order),/incomplete evidence order/);
+  }
 });

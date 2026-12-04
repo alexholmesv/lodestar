@@ -186,6 +186,8 @@ The [protected facts experiment](../experiments/evaluate_cv_locked_facts.py) com
 
 When limited to choosing from approved fact IDs, Qwen selected the relevant fact in all three fixtures and Lodestar's prototype inserted the sentence verbatim. The next local integration should let Qwen rank approved evidence and use fixed structure or user-written text around it. Show every fact and its source for review before saving. To draft in another language, obtain and review the translation before using it as approved evidence.
 
+The personal edition now ranks user-selected evidence with local Qwen. The browser validates the returned order and assembles the copyable result from the exact selected facts. The clean ZIP check placed the relevant French deployment fact first. Generating complete documents from that evidence and integrating reviewed answers into those documents remain open.
+
 ## Security testing
 
 - Verify that signed-out requests cannot read or change private records. Use isolated accounts and fictional data to check ownership, same-origin writes, and non-cacheable responses. Review Gmail callback state, token storage and revocation without sending real mail.

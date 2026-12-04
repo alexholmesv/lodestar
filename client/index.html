@@ -37,6 +37,7 @@
  <script defer src="cv-answers.js">
  <script defer src="writing-languages.js"></script>
  <script defer src="cv-source-review.js"></script>
+ <script defer src="cv-evidence-ranking.js"></script>
  <script defer src="ai-prompt.js">
  </script>
  <script defer src="discovery.js">
@@ -162,6 +163,14 @@
    <button id="ask-local-cv-questions" type="button" hidden>Check for gaps with local Qwen</button>
    <button id="cancel-cv-sources" type="button">Cancel review</button>
    <div id="cv-source-summary"></div>
+   <details id="rank-local-cv-evidence" hidden>
+    <summary>Prioritise approved evidence with local Qwen</summary>
+    <p>Choose the exact facts you want to use. Leave out superseded figures and any claim you chose to omit.</p>
+    <button id="review-local-cv-evidence" type="button">Choose evidence to rank</button>
+    <div id="local-cv-evidence-choices"></div>
+    <button id="run-local-cv-ranking" type="button" disabled>Rank selected evidence</button>
+    <label id="local-cv-ranked-result" hidden>Ranked evidence to copy<textarea id="local-cv-ranked-text" rows="8" readonly></textarea></label>
+   </details>
   </div>
   <p id="cv-source-status" role="status"></p>
  </details>

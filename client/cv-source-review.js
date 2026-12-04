@@ -34,6 +34,7 @@ function renderCvSourceReview(snapshot){
    select.onchange=()=>{
     review.confirmed=null;
     $('cv-source-summary').replaceChildren();
+    clearLocalCvRanking();
     $('cv-source-status').textContent='Review updated. Confirm the selected sources before drafting.';
    };
    field.append(select);
@@ -100,6 +101,7 @@ function reviewedCvSources(){
 
 function clearCvSourceReview(){
  cvSourceReview=null;
+ clearLocalCvRanking();
  $('cv-source-controls').hidden=true;
  $('cv-source-lines').replaceChildren();
  $('cv-source-summary').replaceChildren();
@@ -156,6 +158,7 @@ $('load-cv-source-suggestions').onclick=()=>{
    for(const id of ids)group.get(id).select.value=kind;
   }
   cvSourceReview.confirmed=null;
+  clearLocalCvRanking();
   $('cv-source-summary').replaceChildren();
   $('cv-source-status').textContent='Suggestions loaded. Check each selection against the source before confirming.';
  }catch{
@@ -192,6 +195,7 @@ if(typeof fetch==='function'&&['localhost','127.0.0.1'].includes(globalThis.loca
  fetch(route,{cache:'no-store'}).then(response=>response.ok?response.json():null).then(info=>{
   suggest.hidden=info?.available!==true;
   $('ask-local-cv-questions').hidden=info?.clarification!==true;
+  $('rank-local-cv-evidence').hidden=info?.evidenceRanking!==true;
  }).catch(()=>{});
  suggest.onclick=async()=>{
   const review=cvSourceReview;

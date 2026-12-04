@@ -50,7 +50,7 @@ def main():
                 with urlopen(route, timeout=5) as response:
                     assert response.headers["Cache-Control"] == "no-store"
                     assert b'"available": true' in response.read()
-                for endpoint in (route, address + "api/local-ai/clarify"):
+                for endpoint in (route, address + "api/local-ai/clarify", address + "api/local-ai/rank-evidence"):
                     for headers, status in (
                         ({"Origin": "https://example.test", "Content-Type": "application/json"}, 403),
                         ({"Content-Type": "application/json"}, 403),

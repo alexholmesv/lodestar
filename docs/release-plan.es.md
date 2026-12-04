@@ -115,6 +115,8 @@ La [prueba de datos protegidos](../experiments/evaluate_cv_locked_facts.py) comp
 
 Cuando Qwen solo pudo elegir identificadores de datos aprobados, seleccionó el dato pertinente en los tres casos ficticios. El prototipo insertó la frase tal como estaba. La siguiente integración local debe usar Qwen para ordenar datos aprobados y combinar esos datos con una estructura fija o con texto redactado por la persona candidata. Muestra cada dato y su fuente antes de guardar. Para redactar en otro idioma, revisa la traducción antes de aprobarla como dato.
 
+La edición local ya ordena los datos elegidos por la persona candidata con Qwen. El navegador comprueba el orden y prepara el texto para copiar a partir de los datos seleccionados, sin reescribirlos. En la prueba del ZIP, el dato en francés sobre la implantación quedó primero. Quedan pendientes la redacción completa de los documentos y la integración de las respuestas revisadas.
+
 ## Pruebas de seguridad
 
 - Comprueba que sin iniciar sesión no se puede leer ni modificar información privada. Usa cuentas separadas y datos ficticios para comprobar la propiedad de los datos, las escrituras desde el mismo origen y las respuestas sin caché. Revisa la seguridad de la conexión de Gmail, el almacenamiento de los tokens y su revocación sin enviar correos reales.

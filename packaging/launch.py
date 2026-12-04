@@ -9,13 +9,14 @@ from pathlib import Path
 import webbrowser
 
 from local_ai import (
-    CLARIFY_ROUTE, MAX_REQUEST_BYTES, ROUTE, suggest_questions, suggest_sources,
-    validate_clarification, validate_sources,
+    CLARIFY_ROUTE, MAX_REQUEST_BYTES, RANK_ROUTE, ROUTE, rank_evidence, suggest_questions, suggest_sources,
+    validate_clarification, validate_reviewed_sources, validate_sources,
 )
 
 LOCAL_AI_ROUTES = {
     ROUTE: (validate_sources, suggest_sources),
     CLARIFY_ROUTE: (validate_clarification, suggest_questions),
+    RANK_ROUTE: (validate_reviewed_sources, rank_evidence),
 }
 
 HOST = "127.0.0.1"
@@ -54,7 +55,7 @@ class WorkspaceHandler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == ROUTE:
-            self.json_reply(200, {"available": True, "clarification": True})
+            self.json_reply(200, {"available": True, "clarification": True, "evidenceRanking": True})
         else:
             super().do_GET()
 
