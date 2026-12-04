@@ -109,6 +109,12 @@ En el flujo de copiar y pegar se pueden cargar las preguntas de la IA. Hay que r
 
 El iniciador local ya puede pedir a Qwen que sugiera qué líneas revisar. Una prueba con un ZIP recién extraído en macOS devolvió los identificadores esperados para un caso ficticio estructurado. En un caso escrito en párrafos, Qwen confundió contexto con requisitos y una sola línea no pudo representar un encabezado y un dato a la vez. Se mantienen la confirmación y la redacción mediante copiar y pegar. La revisión local ya comprueba cada requisito obligatorio confirmado y añade hasta tres preguntas. En la prueba del ZIP, preguntó por Datadog en alemán, citó ambas cifras en español, no preguntó cuando los datos en japonés eran suficientes y respetó una omisión en una segunda revisión. La pregunta en alemán añadió una comparación innecesaria. El siguiente paso es probar más formatos y conectar la redacción local a partir de los datos y las respuestas confirmados.
 
+### Cómo conservar los datos aprobados al redactar en local
+
+La [prueba de datos protegidos](../experiments/evaluate_cv_locked_facts.py) comparó dos opciones en francés, portugués y árabe. Sustituir un marcador por la frase aprobada conservó la reducción del 18% en la mediana del tiempo de espera en los nueve borradores. El texto generado alrededor añadió afirmaciones sin confirmar en los tres idiomas, como experiencia en proyectos complejos, liderazgo de equipos multidisciplinares y gestión de principio a fin. Conservar una frase no valida el resto del borrador.
+
+Cuando Qwen solo pudo elegir identificadores de datos aprobados, seleccionó el dato pertinente en los tres casos ficticios. El prototipo insertó la frase tal como estaba. La siguiente integración local debe usar Qwen para ordenar datos aprobados y combinar esos datos con una estructura fija o con texto redactado por la persona candidata. Muestra cada dato y su fuente antes de guardar. Para redactar en otro idioma, revisa la traducción antes de aprobarla como dato.
+
 ## Pruebas de seguridad
 
 - Comprueba que sin iniciar sesión no se puede leer ni modificar información privada. Usa cuentas separadas y datos ficticios para comprobar la propiedad de los datos, las escrituras desde el mismo origen y las respuestas sin caché. Revisa la seguridad de la conexión de Gmail, el almacenamiento de los tokens y su revocación sin enviar correos reales.

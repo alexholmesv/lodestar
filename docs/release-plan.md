@@ -178,6 +178,12 @@ Start with a local model in the personal edition. Show the model size before its
 
 The portable launcher can now request source selections from local Qwen on demand. A clean macOS ZIP test confirmed the expected IDs on a structured fictional fixture. In a prose stress case, Qwen misclassified context as a requirement and a whole line could not represent a heading and fact together. Keep the confirmation step and the copy-and-paste drafting flow. Local clarification now checks each confirmed required criterion and inserts up to three questions. The packaged trial asked about Datadog in German, named both disputed figures in Spanish, stayed quiet when Japanese evidence was sufficient, and skipped a linked omission on recheck. The German question added a comparison that was unnecessary. Next, test more pasted layouts and connect local drafting from the confirmed evidence and answers.
 
+### Protecting approved facts during local drafting
+
+The [protected facts experiment](../experiments/evaluate_cv_locked_facts.py) compared two approaches in French, Portuguese and Arabic. Replacing a model-generated marker with the exact approved sentence preserved the 18% median wait-time reduction in all nine draft snippets. The surrounding text still added unsupported claims in each language, including complex project experience, multidisciplinary leadership and end-to-end project management. Preserving a sentence does not validate the rest of the draft.
+
+When limited to choosing from approved fact IDs, Qwen selected the relevant fact in all three fixtures and Lodestar's prototype inserted the sentence verbatim. The next local integration should let Qwen rank approved evidence and use fixed structure or user-written text around it. Show every fact and its source for review before saving. To draft in another language, obtain and review the translation before using it as approved evidence.
+
 ## Security testing
 
 - Verify that signed-out requests cannot read or change private records. Use isolated accounts and fictional data to check ownership, same-origin writes, and non-cacheable responses. Review Gmail callback state, token storage and revocation without sending real mail.
