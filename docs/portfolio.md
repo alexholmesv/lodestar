@@ -2,7 +2,9 @@
 
 **A local job-search workspace designed by Alexander Holmes**
 
-Lodestar grew out of my own job search. I wanted to take the repetitive work off my plate, from tracking vacancies to preparing documents for each application. I also wanted to avoid the cost of getting automation wrong. Inaccurate CVs, rushed emails and bulk submissions waste recruiters’ time and can damage relationships. I’m building Lodestar as a free desktop download so anyone can get more of their time back.
+I miss the internet where someone could build a useful tool and share it with anyone who needed it. Too many everyday tools now sit behind paywalls. I built Lodestar in that older spirit. It’s free for anyone to use because I believe people should be able to automate their own work without paying for the privilege.
+
+Lodestar grew out of my own job search. I wanted to spend less time tracking vacancies and preparing documents while keeping control over what I sent. A rushed email, an inaccurate CV or a flood of applications can waste recruiters’ time and damage relationships. Lodestar already helps me. If it gives someone else time back in their search, that’s a win.
 
 ## What someone can try
 
@@ -10,7 +12,7 @@ Start with a role, save a vacancy, and check its source and work-authorisation d
 
 ## How it works
 
-The downloaded app opens in a browser. A small Python launcher runs on the same computer, serves the interface and saves the personal workspace to SQLite. The database lives outside the extracted app folder, so a software update can preserve the workspace. A revision check prevents an older browser tab from silently overwriting a newer save. The planned Kotodama landing page will link to both the download and a separate interactive demo with fictional records.
+A local Python launcher opens the app in the browser and saves the workspace to SQLite. The database lives outside the app folder so it survives updates. A revision check prevents older tabs from overwriting newer saves. The planned Kotodama landing page will link to the download and a separate interactive demo with fictional data.
 
 ## The engineering choices
 
@@ -20,7 +22,7 @@ The downloaded app opens in a browser. A small Python launcher runs on the same 
 
 **Keep the evidence attached.** Local Qwen can flag gaps and rank confirmed experience. Lodestar inserts the original facts in the suggested order, keeping results with the right employer. Users can edit the document, and changes to reviewed content require a fresh approval before exporting a reviewed outreach pack or opening the approved application handoff.
 
-**Make changes easy to trace.** Listing checks, approval rules, storage and PDF rendering live in separate modules. For example, the same CV layout drives preview and PDF export. Automated tests cover migrations, approval changes, stale writes and form handoff. A staged code review and reproducible ZIP check are part of the release process.
+**Make changes easy to trace.** Separate modules handle listing checks, approvals, storage and PDF rendering. Preview and export share the same CV layout. Tests cover migration, approvals, stale writes and form handoff. Releases go through staged review and a reproducible ZIP check.
 
 ## Where the project stands
 

@@ -2,15 +2,17 @@
 
 **Un espacio de búsqueda de empleo local diseñado por Alexander Holmes**
 
-Lodestar nació de mi propia búsqueda de empleo. Quería ahorrar el trabajo repetitivo de seguir ofertas y preparar documentos para cada candidatura. También quería evitar los problemas de automatizar mal ese proceso. Los CV con errores, los correos escritos con prisas y los envíos masivos hacen perder tiempo a los equipos de selección y pueden dañar una relación profesional. Por eso estoy desarrollando una herramienta gratuita que cualquiera pueda usar.
+Echo de menos la época en que cualquiera podía crear algo útil y compartirlo en internet con quien lo necesitara. Hoy, demasiadas herramientas de uso cotidiano quedan detrás de un muro de pago. Creé Lodestar con aquel espíritu. Cualquiera puede usarlo gratis, porque creo que las personas deberían poder automatizar sus propias tareas sin tener que pagar por ello.
+
+Lodestar nació de mi propia búsqueda de empleo. Quería dedicar menos tiempo a seguir ofertas y preparar documentos sin perder el control sobre lo que enviaba. Un correo escrito con prisas, un CV con errores o una avalancha de candidaturas hacen perder tiempo y pueden dañar relaciones. A mí ya me ayuda. Si a alguien más le devuelve tiempo durante su búsqueda, para mí ya es un logro.
 
 ## Qué se puede probar
 
-Elige un puesto, guarda una oferta y revisa su fuente y los requisitos de permiso de trabajo. En Application Studio puedes revisar el CV y la carta, abrir la vista previa del PDF y aprobar las versiones que quieras usar. El contacto con selección tiene su propio recorrido. El panel muestra las ofertas abiertas, las candidaturas enviadas y las que llegaron a entrevista.
+Elige un puesto, guarda una oferta y comprueba su fuente y los requisitos de permiso de trabajo. Revisa y aprueba el CV y la carta en Application Studio. El panel muestra las ofertas abiertas, las candidaturas enviadas y las que llegaron a entrevista. El contacto con selección tiene su propio recorrido.
 
 ## Cómo funciona
 
-La aplicación se abre en el navegador. Un pequeño iniciador en Python funciona en el mismo ordenador, sirve la interfaz y guarda el espacio personal en SQLite. La base de datos queda fuera de la carpeta de la aplicación para conservar los datos al actualizar. Cada guardado comprueba la revisión anterior para evitar que una pestaña sobrescriba cambios más recientes. La futura página de Kotodama enlazará a la descarga y a una demo interactiva aparte con datos ficticios.
+Un iniciador en Python abre la aplicación en el navegador y guarda los datos en SQLite. La base queda fuera de la carpeta de la aplicación para conservarla al actualizar. Cada guardado comprueba la revisión anterior para proteger los cambios más recientes. La futura página de Kotodama enlazará a la descarga y a una demo interactiva con datos ficticios.
 
 ## Decisiones de ingeniería
 
@@ -20,7 +22,7 @@ La aplicación se abre en el navegador. Un pequeño iniciador en Python funciona
 
 **Conservar el origen de cada dato.** Qwen, ejecutado en local, ayuda a detectar dudas y ordenar la experiencia confirmada. Lodestar inserta los datos originales en el orden sugerido y mantiene cada resultado asociado a su empresa. Se pueden editar los documentos. Si cambia un texto ya revisado, hay que aprobarlo de nuevo antes de exportar el correo con sus adjuntos aprobados o continuar con el envío de la candidatura.
 
-**Facilitar el mantenimiento.** La comprobación de ofertas, las reglas de aprobación, el almacenamiento y la generación de PDF viven en módulos separados. Por ejemplo, la vista previa y el PDF comparten la misma maquetación. Las pruebas cubren migraciones, cambios en las aprobaciones, guardados con una revisión antigua y el paso al formulario. Antes de publicar se revisa el código en staging y se comprueba que el ZIP se pueda volver a generar.
+**Facilitar el mantenimiento.** Distintos módulos comprueban ofertas, gestionan aprobaciones, guardan datos y generan PDF. La vista previa y el PDF comparten la maquetación. Las pruebas cubren migraciones, aprobaciones, revisiones antiguas y el paso al formulario. Revisamos el código en staging y comprobamos que el ZIP se pueda volver a generar.
 
 ## Estado del proyecto
 
