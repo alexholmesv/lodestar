@@ -8,12 +8,12 @@
 
 ## Scope and decisions
 
-- Include fictional sample data for a local portfolio walkthrough. Share screenshots, a video or the download rather than deploying a public app instance.
+- Use fictional data in the public portfolio demo. Keep the personal edition downloadable and local.
 - Publish a verified ZIP in GitHub Releases. After extraction, the launcher opens the default browser at a stable local address. Verify Safari and Chrome on macOS and Chrome on Windows. The Chrome form helper remains optional.
 - Keep the private job-hunt workspace, recruiter records, credentials and live Gmail integration outside the public build and its fixtures.
 - Retain the static architecture. Separate the parts that have demonstrated maintenance or testing needs. Keep a thin UI layer, pure domain rules where feasible, and a small storage boundary. Choose tools in a short decision record.
 - Make onboarding, search, application review, install instructions and error states available in English and Spanish. Keep both documentation versions aligned. Use the existing dark theme and improve hierarchy, mobile layout, empty states and keyboard interaction.
-- Production release requires a build verified from the staging branch and a go/no-go review. LinkedIn publication follows production verification.
+- Production release requires a build verified from the staging branch and a go/no-go review. Update the LinkedIn portfolio after the public website is live and its demo, download and GitHub links have been verified.
 
 ## Checkpoint · 2 December 2026
 
@@ -77,7 +77,7 @@ Test that the transition preserves the application link, repeated clicks cannot 
 | 3. Polish and localize · Days 6–8 | `feat: add English and Spanish interface strings` · `fix: improve responsive layout and keyboard access` · `docs: align bilingual onboarding and screenshots` | Complete the core flow in both languages at desktop and mobile widths. Check focus, forms, feedback and empty states. Review on a real phone where available. |
 | 4. Add installation and validate locally · Days 9–10 | `feat: separate demo and personal builds` · `feat: package the personal edition for Chrome` · `ci: validate versioned builds from staging` | Validate the demo label and download link. Have a first-time user follow the English or Spanish GitHub guide on a clean machine without coaching. Document expected screens, common errors and how to reopen the app. Confirm it opens without a Kotodama account and retains the workspace on relaunch. Limit offline caching to the public app shell if implemented. Verify updates replace stale assets and the local test workspace is isolated from production. Test offline messaging for live search. |
 | 5. Release candidate · Days 11–12 | `test: cover staging workflows and release regressions` · Narrow fixes as needed · `docs: record release evidence and rollback steps` | Run the release matrix from the staging branch, record the tested commit and results in the release PR, and verify rollback against a previous build. Review the public artifact for private data and secrets. |
-| 6. Production and portfolio · Days 13–15 | `docs: finalize release notes and portfolio walkthrough` · tag `v1.0.0` after go/no-go | Promote the tested staging revision to main, publish the tested ZIP to GitHub Releases, and check the download and browser launch flow. Confirm bilingual docs and links, then share the project and GitHub link on LinkedIn as separately authorized. |
+| 6. Production and portfolio · Days 13–15 | `docs: finalize release notes and portfolio walkthrough` · tag `v1.0.0` after go/no-go | Promote the tested staging revision to main, publish the tested ZIP to GitHub Releases, and check the download and browser launch flow. Publish and verify the Loadstar website and bilingual GitHub materials before updating LinkedIn. |
 
 ## Standing engineering standard
 
@@ -95,17 +95,18 @@ Use one repository, `alexholmesv/job-hunt-portfolio`, with `staging` for integra
 
 Ship a versioned ZIP from GitHub Releases after staging checks pass. The launcher serves the application on loopback and opens it in the chosen browser. Dashboard and documents work without AI. Guided setup detects local Ollama and offers the Qwen download. Verify upgrades keep the same local address so the existing browser workspace can reopen. Publish release checks and keep the last verified ZIP available for rollback.
 
-Kotodama Familiar hosting was evaluated earlier. It is not part of this release path. The private Job Hunt workspace and its Gmail integration remain separate from the public download.
+The Kotodama Familiar hosts the public landing page and demo. The private Job Hunt workspace and its Gmail integration remain separate from the public download.
 
-## Final release step · Lodestar landing page
+## Final release step · Loadstar website and portfolio
 
-Begin landing-page work after the planned model switch. Publish it as a Kotodama Familiar after the downloadable app passes the release checks. Kotodama serves the landing page. Users download Lodestar and run their workspace and optional Qwen on their own computer.
+Begin landing-page work after the planned model switch. Publish it as a Kotodama Familiar after the downloadable app passes the release checks. The public name at launch is **Loadstar**, with the subheading **Job hunting made easy**. Apply the name across the website, demo, app display, GitHub README and release materials as part of the launch. Users download Loadstar and run their workspace and optional Qwen on their own computer.
 
-- Offer two clear actions on the landing page. **Try the demo** opens an interactive browser workspace with fictional records and no sign-in, download, or AI setup. Let visitors explore the dashboard, recruiter directory, opportunities, application review and sample CV preview. Keep the demo separate from personal workspaces and keep live sending, provider connections and model calls out of it. **Download Lodestar** opens the verified personal release file.
+- Offer two clear actions on the landing page. **Try the demo** opens an interactive browser workspace with fictional records and no sign-in, download, or AI setup. Let visitors explore the dashboard, recruiter directory, opportunities, application review and sample CV preview. Keep the demo separate from personal workspaces and keep live sending, provider connections and model calls out of it. **Download Loadstar** opens the verified personal release file.
 - Design a polished, responsive page in English and Spanish. Explain the job-search workflow with screenshots from the tested build and a short description of how data stays local. Use the existing dark palette with a clear download action and good keyboard and mobile usability.
 - Link the download button directly to the verified release asset. Use GitHub Releases initially if it meets the distribution needs. Show the version, supported systems and any prerequisites before download. Test the link and the extracted ZIP on a clean Mac and Windows machine.
 - Measure downloads at the file host or a dedicated download endpoint. Count asset downloads separately from landing-page clicks and describe the metric accurately. Use aggregate reporting without collecting CVs, workspace data or requiring an account to download.
-- Verify the live Familiar page, bilingual copy, accessible layout, downloads and reporting before announcing the release. Publish the release notes and portfolio materials after the checks pass.
+- Update the English and Spanish GitHub READMEs with the website, demo and download links. Explain the job-search workflow, optional local AI, applicant approval, and how the public demo differs from the locally installed edition. Link to the architecture, engineering standards, and testing and security documentation for technical reviewers.
+- Verify the live Familiar, demo, GitHub links, bilingual copy, accessibility and downloads. Then add Loadstar as a LinkedIn portfolio project with the live website and GitHub repository, and feature the website so recruiters can quickly try the demo. Prepare the LinkedIn portfolio copy in English and Spanish. Lead with the job-search problem the app solves, then show how the design, release checks and Kotodama deployment demonstrate Alexander’s work as a technical project manager.
 
 ## Release checks
 
