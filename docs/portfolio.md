@@ -1,0 +1,25 @@
+# Lodestar
+
+**A local job-search workspace designed by Alexander Holmes**
+
+Lodestar grew out of my own job search. I wanted one place to track real opportunities, manage recruiter conversations, and tailor applications without losing the source of a claim or sending the wrong version of a document. I’m building it as a free desktop download that opens in the browser.
+
+## What someone can try
+
+Start with a role, save a vacancy, and check its source and work-authorisation details. In Application Studio, review the CV and cover letter, preview the PDF, and approve the versions you want to use. Recruiter outreach has its own workflow. The dashboard shows what’s open, what’s been sent, and which applications reached interview. The person applying decides what to send and when.
+
+## How it works
+
+The downloaded app opens in a browser. A small Python launcher runs on the same computer, serves the interface and saves the personal workspace to SQLite. The database lives outside the extracted app folder, so a software update can preserve the workspace. A revision check prevents an older browser tab from silently overwriting a newer save. The planned Kotodama landing page will link to both the download and a separate interactive demo with fictional records.
+
+## The engineering choices
+
+**Keep the evidence attached.** Local Qwen can flag gaps and rank confirmed experience. Lodestar inserts the original facts in the suggested order, keeping results with the right employer. Users can edit the document, and changes to reviewed content require a fresh approval before exporting a reviewed outreach pack or opening the approved application handoff.
+
+**Make changes easy to trace.** Listing checks, approval rules, storage and PDF rendering live in separate modules. For example, the same CV layout drives preview and PDF export. Automated tests cover migrations, approval changes, stale writes and form handoff. A staged code review and reproducible ZIP check are part of the release process.
+
+## Where the project stands
+
+The review build includes the dashboard, application review, SQLite persistence and guided local AI setup. Browser migration was verified with fictional records across two clean Chrome profiles. Full local document drafting, clean-machine release checks and Interview Studio are still in development.
+
+[Explore the code and engineering docs](https://github.com/alexholmesv/job-hunt-portfolio/tree/feat/workspace-ui)

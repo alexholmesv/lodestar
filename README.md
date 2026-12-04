@@ -2,7 +2,7 @@
 
 English · [Español](README.es.md)
 
-[User guide](docs/user-guide.md) · [Security and privacy](docs/security.md)
+[Portfolio brief](docs/portfolio.md) · [User guide](docs/user-guide.md) · [Security and privacy](docs/security.md)
 
 Lodestar brings recruiter outreach, job screening, and application documents into one workspace. Set your own target role, organise your search, and review each application before sending it.
 

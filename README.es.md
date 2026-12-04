@@ -2,7 +2,7 @@
 
 [English](README.md) · Español
 
-[Guía de uso](docs/user-guide.es.md) · [Seguridad y privacidad](docs/security.es.md)
+[Presentación para el portafolio](docs/portfolio.es.md) · [Guía de uso](docs/user-guide.es.md) · [Seguridad y privacidad](docs/security.es.md)
 
 Lodestar reúne el contacto con reclutadores, la revisión de ofertas y la preparación de candidaturas en un mismo espacio. Elige el puesto que buscas, organiza el seguimiento y revisa cada candidatura antes de enviarla.
 
