@@ -1,0 +1,56 @@
+Lodestar · Job hunting made easier
+
+Open Lodestar
+
+1. Extract the whole ZIP. Keep the files together in the Lodestar folder.
+2. On a Mac, double-click Open Lodestar.command. On Windows, double-click
+   Open Lodestar.cmd. Lodestar opens in your browser. Leave the launcher
+   window open while you use the app.
+3. If prompted for Python, install Python 3.10 or later from
+   https://www.python.org/downloads/ and open the launcher again.
+
+Choose your own workspace to save your job search. You can start without
+AI and use Set up local AI later to install the optional tools.
+
+Bring over your recruiters
+
+In your private online workspace, click Export backup. In the installed
+app, go to Recruiters, open Import recruiters from a backup, and choose
+the JSON file. Your existing local recruiter records stay in place.
+
+Update Lodestar
+
+Export a backup and close the app and launcher. Extract the new ZIP into
+a new folder and open it. Choose the same workspace mode. Your records
+live separately in SQLite and should reappear in the new copy.
+If port 8000 is in use, close your previous Lodestar launcher and retry.
+
+---------------------------------------------------------------------
+
+Lodestar · Buscar trabajo, más fácil
+
+Abrir Lodestar
+
+1. Descomprime todo el ZIP. Mantén juntos los archivos de la carpeta Lodestar.
+2. En Mac, haz doble clic en Open Lodestar.command. En Windows, haz doble
+   clic en Open Lodestar.cmd. Lodestar se abre en el navegador. Deja abierta
+   la ventana del iniciador mientras uses la aplicación.
+3. Si te pide Python, instala Python 3.10 o posterior desde
+   https://www.python.org/downloads/ y vuelve a abrir el iniciador.
+
+Elige tu propio espacio para guardar la búsqueda. Puedes empezar sin IA
+y volver a Configurar IA local para instalar las herramientas opcionales.
+
+Importar tus contactos de selección
+
+En tu espacio privado en línea, pulsa Export backup. En la aplicación
+instalada, ve a Recruiters, abre Importar contactos de una copia y elige
+el archivo JSON. Los contactos que ya tienes se conservan.
+
+Actualizar Lodestar
+
+Exporta una copia de seguridad y cierra la aplicación y el iniciador.
+Descomprime el nuevo ZIP en otra carpeta y ábrelo. Elige la misma
+modalidad de trabajo. Tus registros se guardan por separado en SQLite
+y deberían aparecer en la nueva copia.
+Si el puerto 8000 está ocupado, cierra el iniciador anterior y reintenta.

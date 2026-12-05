@@ -132,3 +132,45 @@ test.describe('narrow workspace', () => {
     await expect(privacyInfo).toBeFocused();
   });
 });
+
+// An owner export can contain other sections. Import only the directory and
+// outreach flags, then confirm the same contacts survive a SQLite reload.
+test('a private backup adds recruiter contacts once and imports only the directory', async ({page}) => {
+  await page.goto('/');
+  await page.getByRole('textbox', {name:'Target role'}).fill('Product Manager');
+  await page.getByRole('button', {name:'Start my search'}).click();
+  await page.getByRole('link', {name:'Open workspace'}).click();
+  await expect(page.getByText('Local database ready', {exact:true})
+    .or(page.getByText('Saved to local database', {exact:true}))).toBeVisible();
+  await page.getByRole('button', {name:'Recruiters', exact:true}).click();
+  await page.getByText('Import recruiters from a backup', {exact:true}).click();
+  const file = {
+    name:'private-workspace.json',
+    mimeType:'application/json',
+    buffer:Buffer.from(JSON.stringify({
+      recruiters:[{id:'sample-agency-1', company:'Sample Staffing', contact:'Avery Chen',
+        market:'United Kingdom', stage:'Drafted', phone:'+44 20 0000 0000',
+        source:'https://example.test/team', desk:'Team page'}],
+      jobs:[{id:'job-to-ignore', role:'Job that should stay out'}],
+      packs:[{sentId:'fictional-receipt', record:'recruiter:sample-agency-1',
+        text:{email:'Private mail body'}}]
+    }))
+  };
+  const input = page.getByLabel('Lodestar backup (JSON)', {exact:true});
+  await input.setInputFiles(file);
+  await expect(page.getByText('Added 1. Skipped 0 already in your directory.')).toBeVisible();
+  const row = page.getByRole('row').filter({hasText:'Avery Chen'});
+  await expect(row.getByText('✓ Contacted')).toBeVisible();
+  await expect(row.getByRole('link', {name:'Team page'})).toHaveAttribute('href','https://example.test/team');
+  const stored = await page.evaluate(async () => {
+    const response = await fetch('/api/local-workspace/custom', {headers:{'X-Lodestar-Workspace':'1'}});
+    return (await response.json()).workspace;
+  });
+  expect(stored.jobs).toEqual([]);
+  expect(stored.packs).toEqual([]);
+  await input.setInputFiles(file);
+  await expect(page.getByText('No new recruiters found.')).toBeVisible();
+  await page.reload();
+  await page.getByRole('button', {name:'Recruiters', exact:true}).click();
+  await expect(row).toHaveCount(1);
+});

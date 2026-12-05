@@ -10,7 +10,7 @@ APP_FILES = ("index.html", "client/lodestar-logo-dark.png")
 ASSET_SUFFIXES = {".html", ".js", ".css"}
 HELPER_SUFFIXES = ASSET_SUFFIXES | {".json", ".md"}
 LAUNCH_FILES = ("launch.py", "local_ai.py", "interview_prep.py", "interview_feedback.py", "cv_import.py", "linkedin_import.py", "setup_runtime.py", "workspace_db.py",
-                "setup-local.html", "setup-local.js", "Open Lodestar.command", "Open Lodestar.cmd")
+                "setup-local.html", "setup-local.js", "Open Lodestar.command", "Open Lodestar.cmd", "START HERE.txt")
 
 
 def package(output):

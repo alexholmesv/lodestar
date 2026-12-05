@@ -69,6 +69,7 @@
  <script defer src="priority-refresh.js">
  </script>
  <script defer src="local-workspace-sync.js"></script>
+ <script defer src="recruiter-import.js"></script>
  <script defer src="privacy-copy.js"></script>
  <script defer src="privacy-center.js"></script>
 </head>
@@ -117,7 +118,15 @@
   </section>
  </div>
 </section>
-<section id="recruiters" hidden><div class="metrics" id="metrics"></div><div class="panel"><div class="toolbar"><h2>Recruiter directory</h2><button class="primary" id="add-recruiter">Add recruiter</button></div><p id="sample-recruiter-note" class="muted">Fictional recruiter contacts for exploring the workflow.</p><div class="filters"><input id="query" type="search" placeholder="Search recruiters" aria-label="Search recruiters"><select id="market" aria-label="Filter recruiter market"><option value="">All markets</option></select><button class="outline" id="export">Export CSV</button></div><div class="scroll"><table><thead><tr><th>Recruiter / agency</th><th>Market</th><th>Focus</th><th>Outreach</th><th>Actions</th></tr></thead><tbody id="recruiter-rows"></tbody></table></div></div></section>
+<section id="recruiters" hidden><div class="metrics" id="metrics"></div><div class="panel"><div class="toolbar"><h2>Recruiter directory</h2><button class="primary" id="add-recruiter">Add recruiter</button></div><p id="sample-recruiter-note" class="muted">Fictional recruiter contacts for exploring the workflow.</p><div class="filters"><input id="query" type="search" placeholder="Search recruiters" aria-label="Search recruiters"><select id="market" aria-label="Filter recruiter market"><option value="">All markets</option></select><button class="outline" id="export">Export CSV</button></div>
+<details id="recruiter-import-section" hidden>
+ <summary data-privacy-es="Importar contactos de una copia">Import recruiters from a backup</summary>
+ <p class="muted" data-privacy-es="Elige la copia JSON exportada desde tu espacio Lodestar. Se añaden los contactos que falten con sus fuentes y su estado de seguimiento. El archivo se lee en este ordenador.">Choose the JSON backup exported from your Lodestar workspace. This adds missing contacts with their sources and outreach status. The file is read on this computer.</p>
+ <label><span data-privacy-es="Copia de Lodestar (JSON)">Lodestar backup (JSON)</span><input id="recruiter-import" type="file" accept=".json,application/json"></label>
+ <button type="button" class="privacy-context" data-privacy-topic="backups" aria-haspopup="dialog">Privacy info</button>
+ <p id="recruiter-import-status" role="status"></p>
+</details>
+<div class="scroll"><table><thead><tr><th>Recruiter / agency</th><th>Market</th><th>Focus</th><th>Outreach</th><th>Actions</th></tr></thead><tbody id="recruiter-rows"></tbody></table></div></div></section>
 <section id="companies" hidden>
  <div class="panel">
   <div class="toolbar"><h2>Company index</h2><button class="primary" id="add-company">Add company</button></div>

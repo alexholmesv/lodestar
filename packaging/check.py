@@ -198,15 +198,33 @@ def check_interview_feedback():
             raise AssertionError("A rating cited an excerpt outside the answer")
 
 
+def launcher_command(app, database):
+    """Use the user-facing platform launcher with an isolated test database."""
+    flags = ["--port", "0", "--no-browser", "--workspace-db", str(database)]
+    if os.name == "nt":
+        shell = subprocess.list2cmdline([os.environ.get("COMSPEC", "cmd.exe")])
+        command = subprocess.list2cmdline([str(app / "Open Lodestar.cmd"), *flags])
+        return f'{shell} /d /s /c "{command}"'
+    return ["sh", str(app / "Open Lodestar.command"), *flags]
+
+
+def stop_launcher(process):
+    """Stop the Windows batch file and its Python child before cleaning test files."""
+    if process.poll() is not None:
+        return
+    if os.name == "nt":
+        subprocess.run(["taskkill", "/pid", str(process.pid), "/t", "/f"], capture_output=True, check=False)
+    if process.poll() is None:
+        process.terminate()
+
+
 def check_replacement_install(root, release, expected):
     """Launch a separately extracted copy against the existing user database."""
     replacement = root / "replacement"
     with ZipFile(release) as archive:
         archive.extractall(replacement)
-    launcher = replacement / "Lodestar" / "launch.py"
     with (root / "replacement.log").open("wb") as log, subprocess.Popen(
-        [sys.executable, str(launcher), "--port", "0", "--no-browser",
-         "--workspace-db", str(root / "test-workspace.sqlite3")],
+        launcher_command(replacement / "Lodestar", root / "test-workspace.sqlite3"),
         cwd=replacement, stdout=subprocess.PIPE, stderr=log, text=True,
     ) as process:
         try:
@@ -217,7 +235,7 @@ def check_replacement_install(root, release, expected):
             with urlopen(request, timeout=5) as response:
                 assert json.load(response) == {"revision": 1, "workspace": expected}
         finally:
-            process.terminate()
+            stop_launcher(process)
 
 
 def main():
@@ -233,14 +251,15 @@ def main():
         with ZipFile(archive) as release:
             assert release.testzip() is None
             assert not any(name.split("/")[1].startswith(".") for name in release.namelist())
+            assert release.getinfo("Lodestar/Open Lodestar.command").external_attr >> 16 & 0o111
+            assert b"Python 3.10" in release.read("Lodestar/START HERE.txt")
             release.extractall(root)
 
         app = root / "Lodestar"
         log_path = root / "launcher.log"
         # Access logs must not fill a pipe while the parent waits for a response.
         with log_path.open("wb") as log, subprocess.Popen(
-            [sys.executable, str(app / "launch.py"), "--port", "0", "--no-browser",
-             "--workspace-db", str(root / "test-workspace.sqlite3")],
+            launcher_command(app, root / "test-workspace.sqlite3"),
             cwd=root, stdout=subprocess.PIPE, stderr=log, text=True,
         ) as process:
             try:
@@ -353,7 +372,7 @@ def main():
                 print(log_path.read_text(encoding="utf-8", errors="replace"), file=sys.stderr)
                 raise
             finally:
-                process.terminate()
+                stop_launcher(process)
 
         check_replacement_install(root, archive, fixture)
 
