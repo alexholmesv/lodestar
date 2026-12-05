@@ -72,3 +72,7 @@ For email outreach, edit the recipient, subject and message. Approve the message
 The hosted demo remembers changes in the same browser for up to seven days. The personal launcher saves to SQLite on this computer. If the database is empty, the first launch can import an existing workspace from the current browser. Wait for **Saved to local database** before closing. If another window saved a newer revision, export your current edits before choosing **Load saved disk copy**. Use **Export backup** to move your workspace or keep a copy. In **CV library**, restore the file into the same workspace mode. Check restored drafts and approve them again before use. Backups can contain your CV text, contact details and recruiter records, so keep them private.
 
 See the [release plan](release-plan.md) for work in progress, including optional AI connections and release packaging.
+
+## Privacy center
+
+Open **Privacy center** in the bottom-right corner of Lodestar to see where your workspace is stored and what happens when you use AI, import files, send email, or fill an employer form. Select **Privacy info** beside an action to jump to the relevant explanation. In the installed edition, your workspace lives in SQLite on your computer. The hosted demo uses temporary browser storage. [How Lodestar handles data](security.md)

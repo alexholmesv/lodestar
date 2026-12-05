@@ -2,7 +2,7 @@
 
 const onboardingCopy = {
   en: {
-    'privacy-open': "Privacy details",
+    'privacy-open': "Privacy center",
     'privacy-storage': "Your profile, drafts, and application records are saved in this browser. The demo keeps them for up to 7 days.",
     'privacy-sharing': "Lodestar does not send your workspace to its publisher. You can use it without connecting email. If you open an external search, that site receives your search terms. If you send an application, your email provider and the recipient receive the files you send.",
     'privacy-clear': "To remove your saved workspace from this device, clear this site's data in your browser settings. This does not delete files you downloaded.",
@@ -34,7 +34,7 @@ const onboardingCopy = {
     storageUnavailable: 'This browser could not save the preview. Your setup will stay on this page.'
   },
   es: {
-    'privacy-open': "Información de privacidad",
+    'privacy-open': "Centro de privacidad",
     'privacy-storage': "Tu perfil, tus borradores y tus candidaturas se guardan en este navegador. La demo los conserva hasta 7 días.",
     'privacy-sharing': "Lodestar no envía tu espacio de trabajo a quien publica la aplicación. Puedes usarlo sin conectar tu correo. Si abres una búsqueda externa, ese sitio recibe los términos de búsqueda. Si envías una candidatura, tu proveedor de correo y el destinatario reciben los archivos que envías.",
     'privacy-clear': "Para borrar el espacio guardado en este dispositivo, elimina los datos de este sitio en los ajustes del navegador. Los archivos descargados se conservan.",
@@ -144,12 +144,15 @@ function renderPreview(focus = false) {
   }
   if (!hostedDemo) {
     element('privacy-storage').textContent = language.value === 'es'
-      ? 'Tu perfil, tus borradores y tus candidaturas se guardan en este navegador hasta que los borres.'
-      : 'Your profile, drafts, and application records are saved in this browser until you clear them.';
+      ? 'La edición instalada con el iniciador guarda el espacio de trabajo en SQLite en este ordenador. Las respuestas de la configuración se guardan en este navegador.'
+      : 'The edition opened with the launcher stores your workspace in SQLite on this computer. Setup answers are stored in this browser.';
+    element('privacy-clear').textContent = language.value === 'es'
+      ? 'Borrar los datos del navegador elimina las respuestas de la configuración. La base de datos SQLite y las descargas se borran aparte.'
+      : 'Clearing browser data removes setup answers. Delete the SQLite database and any downloaded files separately.';
     element('preview-title').textContent = language.value === 'es' ? 'Instalación local' : 'Local installation';
     element('preview-note').textContent = language.value === 'es'
-      ? 'El espacio se guarda en este navegador. Exporta una copia para conservar tus datos.'
-      : 'Your workspace is saved in this browser. Export a backup to keep a copy.';
+      ? 'Abre Lodestar con el iniciador para guardar tu espacio en este ordenador.'
+      : 'Open Lodestar with its launcher to save your workspace on this computer.';
   }
   element('welcome').hidden = Boolean(profile);
   element('workspace').hidden = !profile;

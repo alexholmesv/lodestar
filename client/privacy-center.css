@@ -1,0 +1,37 @@
+/* Keep privacy within reach without competing with the main workflow. */
+.privacy-center-trigger {
+ position:fixed;
+ z-index:20;
+ right:max(1rem,env(safe-area-inset-right));
+ bottom:max(1rem,env(safe-area-inset-bottom));
+ min-height:44px;
+ padding:.5rem .85rem;
+ background:#28221e;
+ color:#f8eadd;
+ border:1px solid #6c5345;
+ box-shadow:0 6px 24px #0006;
+}
+#workspace-main { padding-bottom:5rem; }
+#toast { bottom:4.85rem; }
+.privacy-context {
+ background:transparent;
+ border:0;
+ color:var(--text,var(--ink,#f8eadd));
+ text-decoration:underline;
+ text-underline-offset:.18em;
+ padding:.35rem .3rem;
+ min-height:36px;
+}
+.privacy-context:hover, .privacy-center-trigger:hover { color:#ffd18d; }
+#privacy-center-dialog {
+ width:min(38rem,calc(100% - 1.5rem));
+ max-height:calc(100dvh - 2rem);
+ overflow:auto;
+}
+.privacy-center-section { padding:.85rem 0; border-top:1px solid var(--line,#6c5345); }
+.privacy-center-section h3 { margin:0 0 .35rem; }
+.privacy-center-section p { margin:0; line-height:1.55; }
+@media (max-width:640px) {
+ .privacy-context { min-height:44px; }
+}
+body:has(#privacy-open) main { padding-bottom:5rem; }

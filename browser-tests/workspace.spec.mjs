@@ -108,6 +108,14 @@ test.describe('narrow workspace', () => {
 
   test('sample interview preparation fits a mobile width and opens from the keyboard', async ({page}) => {
     await openSample(page);
+    const privacy = page.getByRole('button', {name:'Privacy center', exact:true});
+    await privacy.press('Enter');
+    const notice = page.getByRole('dialog', {name:'Privacy center'});
+    await expect(notice.getByText(/SQLite database on this computer/)).toBeVisible();
+    const box = await notice.boundingBox();
+    expect(box.x + box.width).toBeLessThanOrEqual(390);
+    await page.keyboard.press('Escape');
+    await expect(privacy).toBeFocused();
     const navigation = page.getByRole('button', {name:'Interview Studio'});
     await navigation.press('Enter');
     await expect(page.getByRole('heading', {name:'Interview Studio', exact:true})).toBeFocused();
@@ -117,5 +125,10 @@ test.describe('narrow workspace', () => {
     await expect(prep.getByRole('button', {name:'Generate questions'})).toBeVisible();
     const dialog = await prep.boundingBox();
     expect(dialog.x + dialog.width).toBeLessThanOrEqual(390);
+    const privacyInfo = prep.locator('#interview-prep-form').getByRole('button', {name:'Privacy info'});
+    await privacyInfo.press('Enter');
+    await expect(notice.getByRole('heading', {name:'AI and dictation'})).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(privacyInfo).toBeFocused();
   });
 });

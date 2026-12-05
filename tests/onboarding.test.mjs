@@ -91,15 +91,16 @@ test('privacy details open on request, follow the UI language and return focus',
   assert.match(ui.get('privacy-storage').textContent, /7 days/);
   ui.get('language').value = 'es';
   ui.get('language').change();
-  assert.equal(ui.get('privacy-title').textContent, 'Información de privacidad');
+  assert.equal(ui.get('privacy-title').textContent, 'Centro de privacidad');
   dialog.close();
   assert.equal(link.focused, true);
   assert.equal(ui.get('documentLanguage').options.find(option=>option.value==='German').text,'alemán');
 });
 
-test('the installed edition explains that data stays until cleared', () => {
+test('the installed edition explains that SQLite survives clearing browser data', () => {
   const ui = openPreview(new Map(), 1000, 'localhost');
-  assert.match(ui.get('privacy-storage').textContent, /until you clear them/);
+  assert.match(ui.get('privacy-storage').textContent, /SQLite on this computer/);
+  assert.match(ui.get('privacy-clear').textContent, /Delete the SQLite database.*separately/);
 });
 test('search regions and writing languages survive a restart and are separate from the UI language', () => {
   const storage=new Map();
