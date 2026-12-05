@@ -25,13 +25,30 @@ function validateBackupRecords(records, validRecord) {
  }
 }
 
+// The private hosted edition originally exported an unversioned snapshot.
+function isPrivateWorkspaceBackup(data) {
+ return data.workspaceMode === undefined && data.backupVersion === undefined &&
+  data.directoryUpdated === true && data.namedDirectoryUpdated === true;
+}
+
 // Parse and validate a detached workspace before the caller can replace existing data.
-function parseWorkspaceBackup(text, mode, schemas) {
+function parseWorkspaceBackup(text, mode, schemas, {allowPrivate = false} = {}) {
  const data = JSON.parse(text);
  if(!backupObject(data) || (data.backupVersion !== undefined && data.backupVersion !== workspaceBackupVersion)){
   throw Error('This backup version is unsupported.');
  }
- if((data.workspaceMode ?? 'sample') !== mode)throw Error('Choose a backup from the same workspace mode.');
+ const privateBackup = isPrivateWorkspaceBackup(data);
+ if(privateBackup ? !allowPrivate || mode !== 'custom' : (data.workspaceMode ?? 'sample') !== mode){
+  throw Error('Choose a backup from the same workspace mode.');
+ }
+ // Older hosted exports can contain browser-only mailbox links and reply checks.
+ if(privateBackup){
+  delete data.outlookLinks;
+  if(Array.isArray(data.recruiterReplies)){
+   data.recruiterReplies = data.recruiterReplies.filter(event =>
+    !/^(?:gmail|outlook)-[a-f0-9]{64}$/.test(event?.id || ''));
+  }
+ }
  // Backups before Target Companies have no company list.
  if(schemas.companies&&data.companies===undefined)data.companies=[];
  for(const [kind, fields] of Object.entries(schemas)){

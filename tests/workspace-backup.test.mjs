@@ -109,3 +109,24 @@ test('application activity survives a backup round-trip and rejects invalid date
  reply.date = '2026-02-30';
  assert.throws(() => parseWorkspaceBackup(backupJSON(data, 'sample'), 'sample', schemas), /invalid application activity/);
 });
+
+test('private exports restore in the installed personal workspace and retain sent history', () => {
+  const data = sample();
+  data.directoryUpdated = true;
+  data.namedDirectoryUpdated = true;
+  data.packs[0].sentId = 'historic-receipt';
+  data.outlookLinks = [{recruiterId:'agency'}];
+  data.recruiterReplies = [
+    {id:'manual-reply', recruiterId:'agency', note:'Follow up next week.'},
+    {id:'gmail-' + 'a'.repeat(64), recruiterId:'agency'}
+  ];
+  const text = JSON.stringify(data);
+  assert.throws(() => parseWorkspaceBackup(text, 'custom', schemas), /same workspace mode/);
+  assert.throws(() => parseWorkspaceBackup(text, 'sample', schemas, {allowPrivate:true}), /same workspace mode/);
+  const restored = parseWorkspaceBackup(text, 'custom', schemas, {allowPrivate:true});
+  assert.equal(restored.packs[0].sentId, 'historic-receipt');
+  assert.equal(restored.packs[0].text.cv, 'CV draft');
+  assert.equal(restored.packs[0].approved, null);
+  assert.equal(restored.outlookLinks, undefined);
+  assert.deepEqual(Array.from(restored.recruiterReplies, event => event.id), ['manual-reply']);
+});

@@ -77,6 +77,6 @@ See the [release plan](release-plan.md) for work in progress, including optional
 
 Open **Privacy center** in the bottom-right corner of Lodestar to see where your workspace is stored and what happens when you use AI, import files, send email, or fill an employer form. Select **Privacy info** beside an action to jump to the relevant explanation. In the installed edition, your workspace lives in SQLite on your computer. The hosted demo uses temporary browser storage. [How Lodestar handles data](security.md)
 
-## Bring recruiters from your private workspace
+## Move your private workspace to this computer
 
-In your online Lodestar workspace, choose **Export backup**. Open the installed edition with its launcher, then go to **Recruiters → Import recruiters from a backup** and choose the JSON file. Lodestar adds missing contacts and keeps their saved source links and outreach status. The file stays on your computer.
+In your online Lodestar workspace, click **Export backup**. Open the downloaded app with its launcher, choose your own workspace, and click **Import workspace** in the header. Choose the JSON file and review the counts before confirming. This restores your recruiters, opportunities, saved CVs, drafts, and recorded progress to SQLite. Back up any local work you want to keep before replacing it. Imported drafts and listings require fresh approval. For a transfer that only adds contacts, use **Recruiters → Import recruiters from a backup**.

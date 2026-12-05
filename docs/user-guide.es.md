@@ -79,6 +79,6 @@ En el [plan de versiones](release-plan.es.md) puedes consultar el trabajo pendie
 
 Abre el **Centro de privacidad** en la esquina inferior derecha de Lodestar para saber dónde se guarda tu espacio y qué ocurre al usar la IA, importar archivos, enviar correo o rellenar formularios. Pulsa **Información de privacidad** junto a una acción para ir directamente a la explicación. En la edición instalada, el espacio se guarda en SQLite en tu ordenador. La demo usa almacenamiento temporal del navegador. [Cómo trata Lodestar tus datos](security.es.md)
 
-## Importar contactos de tu espacio privado
+## Trasladar tu espacio privado a este ordenador
 
-En tu espacio de Lodestar en línea, pulsa **Export backup**. Abre la edición instalada con su iniciador, ve a **Recruiters → Importar contactos de una copia** y elige el archivo JSON. Lodestar añade los contactos que falten con sus enlaces de referencia y su estado de seguimiento. El archivo se queda en tu ordenador.
+En tu espacio de Lodestar en línea, pulsa **Export backup**. Abre la aplicación descargada con su iniciador, elige tu espacio personal y pulsa **Importar espacio** en la cabecera. Elige el archivo JSON y revisa las cantidades antes de confirmar. Se restauran tus contactos, ofertas, CV, borradores y el seguimiento registrado en SQLite. Si quieres conservar tus datos locales, guarda una copia antes de sustituirlos. Las ofertas y los borradores importados se vuelven a aprobar. Para añadir solo contactos, usa **Recruiters → Importar contactos de una copia**.

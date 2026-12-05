@@ -12,11 +12,12 @@ Open Lodestar
 Choose your own workspace to save your job search. You can start without
 AI and use Set up local AI later to install the optional tools.
 
-Bring over your recruiters
+Bring over your workspace
 
 In your private online workspace, click Export backup. In the installed
-app, go to Recruiters, open Import recruiters from a backup, and choose
-the JSON file. Your existing local recruiter records stay in place.
+app, choose your own workspace, click Import workspace, and select the JSON
+file. Review the counts before confirming. Your existing local workspace
+will be replaced. To just add contacts, use the importer under Recruiters.
 
 Update Lodestar
 
@@ -41,11 +42,12 @@ Abrir Lodestar
 Elige tu propio espacio para guardar la búsqueda. Puedes empezar sin IA
 y volver a Configurar IA local para instalar las herramientas opcionales.
 
-Importar tus contactos de selección
+Importar tu espacio
 
 En tu espacio privado en línea, pulsa Export backup. En la aplicación
-instalada, ve a Recruiters, abre Importar contactos de una copia y elige
-el archivo JSON. Los contactos que ya tienes se conservan.
+instalada, elige tu espacio personal, pulsa Importar espacio y selecciona
+el archivo JSON. Revisa las cantidades antes de confirmar. El espacio
+local se sustituirá. Para añadir solo contactos, usa la opción de Recruiters.
 
 Actualizar Lodestar
 

@@ -207,6 +207,13 @@ $('download-draft').onclick=()=>{if(currentCandidateDraft(pack))download(exportS
 $('backup').onclick=()=>download('lodestar-backup.json','application/json',backupJSON(state,customPreview?'custom':'sample'));
 const csvCell=value=>'"'+String(value??'').replace(/^[\s]*[=+@-]/,"'$&").replaceAll('"','""')+'"';
 $('export').onclick=()=>{const keys=schemas.recruiters.map(([key])=>key);download('recruiters.csv','text/csv;charset=utf-8',[keys,...state.recruiters.map(r=>keys.map(k=>r[k]))].map(row=>row.map(csvCell).join(',')).join('\r\n'));};
+// Open the same import panel from every workspace view.
+$('open-workspace-import').onclick=()=>{
+ show('profile');
+ $('workspace-import').open=true;
+ $('restore').focus();
+};
+
 // Validate a detached backup before the confirmation prompt or any workspace write.
 $('restore').onchange=async event=>{
  const input=event.currentTarget;
@@ -214,13 +221,31 @@ $('restore').onchange=async event=>{
  if(!file)return;
  input.disabled=true;
  try{
+  const spanish=previewSetup?.profile.locale==='es';
   let candidate;
-  try{candidate=parseWorkspaceBackup(await file.text(),customPreview?'custom':'sample',schemas);}
-  catch{notify('Choose a valid Lodestar backup from this workspace mode.');return;}
-  if(!window.confirm('Replace this workspace with the backup? Imported drafts and listings will need fresh approval.'))return;
+  try{
+   if(file.size>8*1024*1024)throw Error('Backup too large.');
+   candidate=parseWorkspaceBackup(await file.text(),customPreview?'custom':'sample',schemas,
+    {allowPrivate:Boolean(workspaceDiskWriter)});
+  }catch{
+   notify(spanish?'Elige una copia válida para este espacio. Abre tu espacio personal con el iniciador para importar una copia del sitio privado.':
+    'Choose a valid backup for this workspace. Open your personal workspace with the launcher to import a private-site backup.');
+   return;
+  }
+  const {recruiters,jobs,variants,packs}=candidate;
+  const summary=spanish
+   ? `Contactos ${recruiters.length} · Ofertas ${jobs.length} · CV ${variants.length} · Paquetes de candidatura ${packs.length}\n\n¿Sustituir el espacio actual? Las ofertas y los borradores importados se vuelven a aprobar.`
+   : `Recruiters ${recruiters.length} · Opportunities ${jobs.length} · CVs ${variants.length} · Application packs ${packs.length}\n\nReplace this workspace? Imported drafts and listings need fresh approval.`;
+  if(!window.confirm(summary))return;
   if(customPreview){
    candidate.onboardingRole=previewSetup.profile.role;
    candidate.searchProfile ||= {role:candidate.onboardingRole};
+   // The hosted edition stores CV variants and drafts without a setup profile.
+   if(state.candidateProfile && !candidate.candidateProfile){
+    candidate.candidateProfile=state.candidateProfile;
+    candidate.candidateRevision=state.candidateRevision || 0;
+   }
+   for(const item of packs)item.profileRevision ??= candidate.candidateRevision || 0;
   }
   candidate.autoRefreshPriority=state.autoRefreshPriority===true;
   const replaceWorkspace=next=>{

@@ -92,7 +92,7 @@
   <p>¿Vas a usarla para buscar empleo? <a href="https://github.com/alexholmesv/job-hunt-portfolio/blob/main/README.es.md#ejecutar-en-local">Configúrala en tu ordenador para conservar tu trabajo.</a></p>
  </details>
 </section>
-<header class="workspace-header"><div><p class="eyebrow" id="candidate-name">JAMIE MORGAN</p><h1 id="page-title" tabindex="-1">Dashboard</h1><p id="subtitle">See what needs attention and track how your search is progressing.</p></div><div><p id="sync-status" role="status">Local browser storage</p><button id="reload-disk-workspace" type="button" hidden>Load saved disk copy</button><button class="outline" id="backup">Export backup</button> <button type="button" class="privacy-context" data-privacy-topic="backups" aria-haspopup="dialog">Privacy info</button></div></header>
+<header class="workspace-header"><div><p class="eyebrow" id="candidate-name">JAMIE MORGAN</p><h1 id="page-title" tabindex="-1">Dashboard</h1><p id="subtitle">See what needs attention and track how your search is progressing.</p></div><div><p id="sync-status" role="status">Local browser storage</p><button id="reload-disk-workspace" type="button" hidden>Load saved disk copy</button><button class="outline" id="backup">Export backup</button> <button class="outline" type="button" id="open-workspace-import" data-privacy-es="Importar espacio">Import workspace</button> <button type="button" class="privacy-context" data-privacy-topic="backups" aria-haspopup="dialog">Privacy info</button></div></header>
 
 <section id="dashboard" class="workspace-overview">
  <section class="overview-start" aria-labelledby="dashboard-start-title">
@@ -507,10 +507,11 @@
  <p class="muted">Keep a version for each type of role. Choose a saved CV when you prepare an application.</p>
  <div id="variants" class="cv-library-list"></div>
 </section>
-<details class="panel">
- <summary>Restore a backup</summary>
- <p class="muted">Restore recruiters, opportunities, and CV variants from an exported workspace backup.</p>
- <input aria-label="Workspace backup file" id="restore" type="file" accept=".json,application/json"> <button type="button" class="privacy-context" data-privacy-topic="backups" aria-haspopup="dialog">Privacy info</button>
+<details class="panel" id="workspace-import">
+ <summary data-privacy-es="Importar una copia del espacio">Import a workspace backup</summary>
+ <p class="muted" data-privacy-es="Elige la copia JSON que descargaste con Export backup. Puedes revisar el contenido antes de sustituir tu espacio. El archivo se lee en este ordenador.">Choose the JSON file from Export backup. You can review what it contains before replacing this workspace. The file is read on this computer.</p>
+ <label><span data-privacy-es="Copia del espacio (JSON)">Workspace backup file</span><input id="restore" type="file" accept=".json,application/json"></label>
+ <button type="button" class="privacy-context" data-privacy-topic="backups" aria-haspopup="dialog">Privacy info</button>
 </details>
 </section>
 </main><dialog id="dialog"><form id="record-form"><div class="toolbar"><h2 id="dialog-title"></h2><button class="outline" type="button" id="cancel">Close</button></div><div id="fields"></div><div class="filters"><button class="primary">Save changes</button><button class="outline danger" type="button" id="remove" hidden>Delete</button></div></form></dialog><div id="toast" role="status"></div></body></html>

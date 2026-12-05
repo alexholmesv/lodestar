@@ -200,3 +200,43 @@ test('first-run setup shares the workspace design and respects reduced motion', 
   await page.goto('/setup-local.html');
   await expect(page.getByRole('heading', {name:'Set up Lodestar on your computer'})).toHaveCSS('font-family', workspaceFont);
 });
+
+// Confirm an exported workspace can be reviewed and then reopened from SQLite.
+test('the installed app restores a private workspace from the header', async ({page}) => {
+  await page.goto('/');
+  await page.getByRole('textbox', {name:'Target role'}).fill('Product Manager');
+  await page.getByRole('button', {name:'Start my search'}).click();
+  await page.getByRole('link', {name:'Open workspace'}).click();
+  await expect(page.getByText('Local database ready', {exact:true})
+    .or(page.getByText('Saved to local database', {exact:true}))).toBeVisible();
+  await page.getByRole('button', {name:'Import workspace', exact:true}).click();
+  const input = page.getByLabel('Workspace backup file', {exact:true});
+  await expect(input).toBeFocused();
+  const file = {
+    name:'online-workspace.json',
+    mimeType:'application/json',
+    buffer:Buffer.from(JSON.stringify({
+      directoryUpdated:true, namedDirectoryUpdated:true,
+      recruiters:[{id:'confirmed-agency',company:'Example Partners',contact:'Dana Avery',stage:'Contacted'}],
+      jobs:[{id:'confirmed-role',role:'Product Lead',company:'Example Studio',stage:'Saved'}],
+      variants:[{id:'variant',name:'Product CV',body:'Managed product releases.'}],
+      packs:[{id:'pack',data:{role:'Product Lead',company:'Example Studio',audience:'company'},
+        text:{email:'Saved intro',letter:'Saved letter',cv:'Saved CV'},approved:'old-review'}]
+    }))
+  };
+  const confirmation = page.waitForEvent('dialog');
+  const selecting = input.setInputFiles(file);
+  const dialog = await confirmation;
+  try {
+    expect(dialog.message()).toMatch(/Recruiters 1 · Opportunities 1 · CVs 1 · Application packs 1/);
+  } finally {
+    await dialog.accept();
+    await selecting;
+  }
+  await expect(page.getByText('Backup restored. Review imported drafts before using them.')).toBeVisible();
+  await page.reload();
+  await page.getByRole('button', {name:'Recruiters', exact:true}).click();
+  await expect(page.getByRole('row').filter({hasText:'Dana Avery'}).getByText('✓ Contacted')).toBeVisible();
+  await page.getByRole('button', {name:'Application studio', exact:true}).click();
+  await expect(page.locator('#pack-list').getByRole('option', {name:'Example Studio · Product Lead · Draft'})).toHaveCount(1);
+});
