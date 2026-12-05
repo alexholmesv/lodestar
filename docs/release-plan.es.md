@@ -11,6 +11,8 @@ Lodestar se distribuye como aplicación web descargable desde GitHub. Cada perso
 5. **Verificar la versión candidata.** Revisar búsqueda, visados y fuentes, aprobaciones, vista previa y exportación del CV, restauración de copias, caducidad de la demo, accesibilidad y ausencia de datos privados en los archivos publicados. Documentar cómo volver a la versión anterior.
 6. **Publicar.** Revisar la integración de `staging` en `main` y publicar el ZIP verificado. Publicar y comprobar la web de Lodestar y la documentación de GitHub en ambos idiomas antes de actualizar LinkedIn.
 
+El espacio privado y las ediciones públicas usan el mismo nombre, logotipo y flujos de trabajo de Lodestar. Valida primero los cambios compartidos en el espacio privado y llévalos después a la revisión de staging con datos ficticios. Compara el resultado que verá el usuario y comprueba que los cambios públicos excluyan los registros privados, las credenciales y la configuración del despliegue.
+
 El inventario bilingüe de dependencias registra los plazos de soporte. La revisión de privacidad documentará el almacenamiento, las copias de seguridad, las solicitudes externas, los registros del alojamiento y las obligaciones aplicables. Comprueba por separado las fuentes de ofertas y sus solicitudes desde el navegador.
 
 **Estado.** Las pruebas iniciales, la separación del almacenamiento y las comprobaciones de mantenimiento están en ramas de revisión. Quedan pendientes las comprobaciones de GitHub, las pruebas en navegador y la verificación de instalación y despliegue. La estimación inicial es de 12 a 15 días laborables, sujeta al acceso a los entornos y a los resultados de las pruebas.

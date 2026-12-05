@@ -8,6 +8,7 @@
 
 ## Scope and decisions
 
+- Use the same Lodestar name, logo, and shared workflows in the private workspace and public editions. Validate shared changes in the private workspace first, then bring them into the staging review with fictional data. Compare the user-facing result and check the public diff for private records, credentials, and deployment settings.
 - Use fictional data in the public portfolio demo. Keep the personal edition downloadable and local.
 - Publish a verified ZIP in GitHub Releases. After extraction, the launcher opens the default browser at a stable local address. Verify Safari and Chrome on macOS and Chrome on Windows. The Chrome form helper remains optional.
 - Keep the private job-hunt workspace, recruiter records, credentials and live Gmail integration outside the public build and its fixtures.
