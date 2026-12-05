@@ -3,6 +3,7 @@
 from io import BytesIO
 from base64 import b64encode
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -224,6 +225,8 @@ def main():
                 status = process.stdout.readline()
                 assert "running at http://localhost:" in status, status or "The launcher did not start."
                 address = status.split()[4]
+                if os.name == "posix":
+                    assert (root / "test-workspace.sqlite3").stat().st_mode & 0o077 == 0
                 for path, content in [("", b"Lodestar"), ("client/index.html", b"Opportunity"), ("client/workspace-storage.js", b"localStorage")]:
                     with urlopen(address + path, timeout=5) as response:
                         assert response.headers["X-Content-Type-Options"] == "nosniff"

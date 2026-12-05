@@ -8,7 +8,7 @@ Una búsqueda de empleo puede incluir tus datos de contacto, tu trayectoria y me
 
 | Acción | A dónde van los datos |
 | --- | --- |
-| Guardar el perfil, las candidaturas y los borradores | La demo pública y la edición local guardan los datos en el navegador. La copia de la demo caduca a los siete días. La edición local conserva los datos hasta que se borren. |
+| Guardar el perfil, las candidaturas y los borradores | La demo pública guarda una copia temporal en el navegador que caduca a los siete días. La edición instalada guarda tu espacio de trabajo en una base de datos SQLite en tu ordenador. |
 | Exportar el espacio de trabajo, un CV o un borrador de correo | El navegador descarga un archivo. Quien reciba una copia podrá leer su contenido. |
 | Abrir un enlace de búsqueda o consultar las ofertas de una empresa | El portal de búsqueda recibe los términos incluidos en el enlace. Al consultar un tablón, el navegador solicita las ofertas públicas a Greenhouse o Ashby y Lodestar filtra los resultados. Esos servicios reciben la solicitud del navegador. |
 | Usar la extensión de Chrome | La extensión usa el perfil que pegas. Los datos se introducen en los campos que elijas del formulario previsto. La web puede leerlos en cuanto se rellenan. |
@@ -16,9 +16,9 @@ Una búsqueda de empleo puede incluir tus datos de contacto, tu trayectoria y me
 | Importar un CV para autocompletar formularios | El iniciador personal extrae el texto en tu ordenador y lo envía al proceso local de Ollama. El archivo se procesa en memoria. Confirma la revisión y guarda para conservar el texto y los datos revisados en tu espacio local. La extensión de Chrome solo recibe los datos que decidas copiar en el perfil de autocompletado. |
 | Importar datos de LinkedIn | El iniciador personal lee los CSV de candidatura compatibles y extrae solo los campos reconocidos. Quedan fuera las direcciones completas, las fechas de nacimiento, los números de credenciales, los mensajes y los contactos. Los archivos se procesan en memoria y se guardan los datos que revises y confirmes. La importación funciona sin iniciar sesión en LinkedIn y sin IA. |
 | Usar tu propia IA | Lodestar prepara la instrucción en tu navegador. La herramienta de IA recibe el texto que decidas pegar. |
-| Usar la instalación privada | Los datos se guardan en el servidor y la conexión con Gmail se gestiona por separado. El servidor comprueba el acceso a los datos y a Gmail. |
+| Usar el espacio privado | El espacio privado sincroniza las candidaturas con su servidor. Las consultas de respuestas en Gmail y Outlook se ejecutan desde tu navegador. Las fechas importadas y los vínculos a conversaciones de Outlook se quedan en ese navegador y quedan fuera de la sincronización y de las copias del espacio. Tu proveedor de correo recibe las solicitudes de acceso y consulta que inicies. |
 
-El servidor de la demo en línea también entrega la página al navegador. Los registros del alojamiento y cualquier integración adicional forman parte de la revisión de privacidad previa a la publicación.
+La edición instalada solo escucha conexiones desde tu ordenador. El sistema operativo controla el acceso al archivo de la base de datos y a sus copias. Un servidor entrega los archivos de la demo al navegador. Los registros del alojamiento y cualquier integración adicional forman parte de la revisión de privacidad previa a la publicación.
 
 ## Qué comprueban las pruebas y por qué
 

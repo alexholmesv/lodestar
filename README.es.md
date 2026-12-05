@@ -6,7 +6,9 @@
 
 Lodestar reúne el contacto con reclutadores, la revisión de ofertas y la preparación de candidaturas en un mismo espacio. Elige el puesto que buscas, organiza el seguimiento y revisa cada candidatura antes de enviarla.
 
-Organizar bien una búsqueda de empleo debería estar al alcance de cualquiera. Lodestar está pensado para usarse gratis y cuenta con una edición personal que puedes ejecutar en tu propio ordenador. Puedes probar la demo pública con datos de ejemplo o empezar tu propia búsqueda. Las funciones principales funcionan sin claves de API ni base de datos.
+Organizar bien una búsqueda de empleo debería estar al alcance de cualquiera. Lodestar está pensado para usarse gratis y cuenta con una edición personal que puedes ejecutar en tu propio ordenador. Puedes probar la demo pública con datos de ejemplo o empezar tu propia búsqueda. Puedes usar las funciones principales sin claves de API y sin configurar una base de datos.
+
+**Tu espacio de trabajo se guarda en tu ordenador.** La edición instalada guarda tu perfil, tus candidaturas y tus borradores en una base de datos SQLite local. Tú decides qué enviar, presentar o exportar.
 
 ## Usa tu propia IA
 
@@ -113,7 +115,7 @@ La demo pública funciona en local, dentro de un perfil del navegador. Permite e
 
 ## Ingeniería y privacidad
 
-Abre **About** en la demo para conocer el proyecto. La demo alojada conserva los cambios en el mismo navegador durante un máximo de 7 días. Si recargas la página durante ese plazo, se recupera el espacio de trabajo. En la primera visita después de que venza el plazo, la aplicación borra la copia caducada y vuelve a empezar. Una copia ejecutada en localhost guarda el espacio de trabajo en el navegador. Puedes trasladarlo a otro navegador u ordenador exportando y restaurando una copia de seguridad. Guarda las copias en un lugar privado. Las consultas a portales de empleo se conectan con sitios externos cuando las utilizas.
+Abre **About** en la demo para conocer el proyecto. La demo alojada conserva los cambios en el mismo navegador durante un máximo de 7 días. Si recargas la página durante ese plazo, se recupera el espacio de trabajo. En la primera visita después de que venza el plazo, la aplicación borra la copia caducada y vuelve a empezar. Cuando abres la edición personal con el iniciador, Lodestar guarda tu espacio de trabajo en SQLite en tu ordenador. Puedes trasladarlo a otro navegador u ordenador exportando y restaurando una copia de seguridad. Guarda las copias en un lugar privado. Las consultas a portales de empleo se conectan con sitios externos cuando las utilizas.
 
 Antes de publicar, la revisión comprobará la compatibilidad de las copias de seguridad, la coherencia de los datos y la separación entre la demo ficticia y la edición personal. Se documentará qué datos trata cada edición, las solicitudes a servicios externos, los registros del alojamiento y las obligaciones de privacidad aplicables. [Texto del RGPD](https://eur-lex.europa.eu/eli/reg/2016/679/oj?locale=es)
 

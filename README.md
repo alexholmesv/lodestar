@@ -6,7 +6,9 @@ English · [Español](README.es.md)
 
 Lodestar brings recruiter outreach, job screening, and application documents into one workspace. Set your own target role, organise your search, and review each application before sending it.
 
-A well-organised job search should be within reach of anyone. Lodestar is built to be free to use, with a personal edition you can run on your own computer. You can try the public demo with sample data or start with your own search. The core workflow runs without API keys or a database.
+A well-organised job search should be within reach of anyone. Lodestar is built to be free to use, with a personal edition you can run on your own computer. You can try the public demo with sample data or start with your own search. The core workflow runs without API keys or a database you have to set up.
+
+**Your workspace lives on your computer.** The installed edition stores your profile, applications and drafts in a local SQLite database. You decide what to send, submit or export.
 
 ## Use your own AI
 
@@ -113,7 +115,7 @@ The public demo runs locally in a browser profile. Live Gmail, cross-device data
 
 ## Engineering and privacy
 
-Open **About** in the demo for the project story. The hosted demo caches workspace changes in the same browser for up to 7 days. Refreshing during that period restores the workspace. On the first visit after expiry, the app discards the expired cache and starts fresh. A copy run on localhost stores its workspace in the browser. Backup and restore support manual transfer to another browser or computer. Keep exported backups private. Board lookups contact external job sites when used.
+Open **About** in the demo for the project story. The hosted demo caches workspace changes in the same browser for up to 7 days. Refreshing during that period restores the workspace. On the first visit after expiry, the app discards the expired cache and starts fresh. When you use the personal launcher, Lodestar stores your workspace in SQLite on your computer. Backup and restore support manual transfer to another browser or computer. Keep exported backups private. Board lookups contact external job sites when used.
 
 The release review will verify backup compatibility, data consistency, and the separation between the fictional demo and personal installs. It will document what data each edition handles, external requests and hosting logs, and applicable privacy obligations before publication. [GDPR text](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
 

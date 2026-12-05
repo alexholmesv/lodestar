@@ -8,7 +8,7 @@ A job search can include your contact details, work history and private correspo
 
 | Action | Where the data goes |
 | --- | --- |
-| Save your profile, applications and drafts | The public demo and local edition use browser storage. The demo cache expires after seven days. The local edition keeps data until it is cleared. |
+| Save your profile, applications and drafts | The public demo uses a temporary browser cache that expires after seven days. The installed edition saves your workspace in a SQLite database on your computer. |
 | Export your workspace, CV or email draft | Your browser downloads a file. Anyone you share it with can read the contents. |
 | Follow a search link or check an employer board | The selected search site receives the search terms in its link. A board check requests public vacancies from Greenhouse or Ashby and filters them in Lodestar. The providers receive the browser's request. |
 | Use the Chrome helper | The extension uses the profile you paste. The fields you choose go into the form on the intended website. The website can read those fields once they are filled. |
@@ -16,9 +16,9 @@ A job search can include your contact details, work history and private correspo
 | Import a CV for autofill | The personal launcher extracts text on your computer and sends it to the local Ollama process. The document file is processed in memory. Confirm and save to keep the extracted text and reviewed facts in your local workspace. The Chrome helper receives them only through the autofill profile you choose to copy. |
 | Import a LinkedIn export | The personal launcher reads the supported application CSVs and takes only recognised fields from those files. That leaves out full addresses, birth dates, credential IDs, messages and connections. It processes the files in memory and keeps only the details you review and save. This import uses neither LinkedIn sign-in nor AI. |
 | Use your own AI | Lodestar builds the prompt locally. Your AI provider receives the text you choose to paste into its tool. |
-| Use the private deployment | This workspace has server-side records and a separate Gmail connection. Access to those records and to Gmail is checked on the server. |
+| Use the private deployment | The private workspace syncs its application records to its server. The Gmail and Outlook reply checks run from your browser. Imported reply dates and linked Outlook conversations stay in that browser and are excluded from server sync and workspace exports. Your mail provider receives the sign-in and mailbox requests you initiate. |
 
-The hosted demo's server still serves the page. Hosting logs and any further integrations are part of the privacy review before public release.
+The installed app listens only on your computer. Your operating system controls access to the database file and any copies or backups of it. The hosted demo still needs a server to deliver its files. Hosting logs and any further integrations are part of the privacy review before public release.
 
 ## What the tests check and why
 
