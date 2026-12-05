@@ -235,6 +235,8 @@ The engineering review also leaves three separate items in scope. Make browser d
 - Verify that the personal launcher answers only at the local address it advertises, the upload and export paths handle untrusted input safely, and the Chrome helper requests only the permissions it needs.
 - Inspect release archives and tracked files for secrets, CV data, backups, logs and other private material. Check the dependency inventory and the deployed demo’s network activity before release. Review again when adding a provider, payment handling or a new data flow.
 
+The private workspace has a **Disconnect Gmail** control in **CV library → Gmail connection**. It removes the saved sending credential and requests revocation from Google. If Google cannot confirm revocation, the app provides a link to Google Account settings. Sent receipts stay in the workspace. Mocked tests cover owner-bound credentials, source-origin checking, repeated disconnects, and Google failures. Separate Worker tests confirm that workspace reads and writes stay scoped to the signed-in owner and that stale revisions are rejected. Live Google revocation remains a test-account check. [Google’s OAuth revocation documentation](https://developers.google.com/identity/protocols/oauth2/web-server#tokenrevoke)
+
 ## Privacy and portfolio evidence
 
 Use the About view and release notes to link technical claims to the architecture, tests and reviewed releases.
