@@ -36,6 +36,12 @@ If setup is needed, Lodestar checks what is installed, explains the Python or Ol
 
 The launcher saves the workspace to SQLite in your user data folder. Safari and Chrome can reopen the same saved workspace on this computer when you choose the same workspace mode. Use **Export backup** before clearing browser data or moving to a different computer.
 
+#### Updating an installed copy
+
+Open Lodestar and select **Export backup**. Wait until the workspace shows it has been saved, then close Lodestar and its launcher window. Unzip the new release into a new folder and open it with the same launcher you used before. Choose your existing workspace mode. Your applications, recruiter history, drafts and approvals are read from the same SQLite database. Keep the backup somewhere private.
+
+On Mac, the database is in `~/Library/Application Support/Lodestar/`. On Windows, it is in `%LOCALAPPDATA%\Lodestar\`. You can remove the old app folder after checking your workspace in the new copy. Keep the data folder to retain your records. The website demo and the installed workspace use separate storage.
+
 Developers can build the ZIP with `python3 packaging/build.py dist/Lodestar.zip` and check it with `python3 packaging/check.py`.
 
 ## Run locally

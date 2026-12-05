@@ -198,6 +198,28 @@ def check_interview_feedback():
             raise AssertionError("A rating cited an excerpt outside the answer")
 
 
+def check_replacement_install(root, release, expected):
+    """Launch a separately extracted copy against the existing user database."""
+    replacement = root / "replacement"
+    with ZipFile(release) as archive:
+        archive.extractall(replacement)
+    launcher = replacement / "Lodestar" / "launch.py"
+    with (root / "replacement.log").open("wb") as log, subprocess.Popen(
+        [sys.executable, str(launcher), "--port", "0", "--no-browser",
+         "--workspace-db", str(root / "test-workspace.sqlite3")],
+        cwd=replacement, stdout=subprocess.PIPE, stderr=log, text=True,
+    ) as process:
+        try:
+            status = process.stdout.readline()
+            assert "running at http://localhost:" in status, status or "The replacement launcher did not start."
+            address = status.split()[4]
+            request = Request(address + "api/local-workspace/custom", headers={"X-Lodestar-Workspace": "1"})
+            with urlopen(request, timeout=5) as response:
+                assert json.load(response) == {"revision": 1, "workspace": expected}
+        finally:
+            process.terminate()
+
+
 def main():
     check_interview_feedback()
     check_interview_prep()
@@ -298,8 +320,14 @@ def main():
                                  "Content-Type": "application/json"}
                 with urlopen(Request(workspace_url, headers=read_headers), timeout=5) as response:
                     assert json.load(response) == {"revision": 0, "workspace": None}
-                fixture = {"recruiters": [], "jobs": [{"id": "sample-job", "stage": "Interview"}],
-                           "variants": [], "packs": []}
+                fixture = {
+                    "recruiters": [{"id": "recruiter-1", "stage": "Contacted"}],
+                    "jobs": [{"id": "sample-job", "stage": "Interview"}],
+                    "variants": [{"id": "cv-1", "body": "Existing CV"}],
+                    "packs": [{"id": "draft-1", "text": {"letter": "Existing letter"},
+                               "reviews": {"letter": "Existing approval"}}],
+                    "interviewRounds": [{"id": "round-1", "jobId": "sample-job", "name": "Panel"}],
+                }
                 payload = json.dumps({"revision": 0, "workspace": fixture}).encode()
                 try:
                     urlopen(Request(workspace_url, data=payload,
@@ -326,6 +354,8 @@ def main():
                 raise
             finally:
                 process.terminate()
+
+        check_replacement_install(root, archive, fixture)
 
 
 if __name__ == "__main__":

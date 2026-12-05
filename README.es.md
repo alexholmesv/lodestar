@@ -36,6 +36,12 @@ Si hace falta configurar algo, Lodestar comprueba qué está instalado, explica 
 
 El iniciador guarda el espacio de trabajo en SQLite, en la carpeta de datos de tu usuario. Safari y Chrome pueden abrir el mismo espacio en este ordenador al elegir la misma modalidad. Usa **Export backup** antes de borrar los datos del navegador o cambiar de ordenador.
 
+#### Actualizar una copia instalada
+
+Abre Lodestar y pulsa **Export backup** para guardar una copia. Espera a que aparezca el aviso de guardado y cierra Lodestar y la ventana del iniciador. Descomprime la nueva versión en otra carpeta y ábrela con el mismo iniciador que usabas antes. Elige la misma modalidad de trabajo. Tus candidaturas, contactos, borradores y aprobaciones se recuperan de la misma base de datos SQLite. Guarda la copia de seguridad en un lugar privado.
+
+En Mac, la base de datos está en `~/Library/Application Support/Lodestar/`. En Windows, está en `%LOCALAPPDATA%\Lodestar\`. Puedes borrar la carpeta antigua del programa después de comprobar tu espacio en la nueva copia. Conserva la carpeta de datos para mantener tus registros. La demo web y el espacio instalado se guardan por separado.
+
 Para generar el ZIP, ejecuta `python3 packaging/build.py dist/Lodestar.zip`. Compruébalo con `python3 packaging/check.py`.
 
 ## Ejecutar en local
