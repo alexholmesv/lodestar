@@ -1,14 +1,4 @@
-/* Shared visual direction for the overview, listing and drafting workflow. */
-body {
- font-family: "Avenir Next", Avenir, "Segoe UI Variable", "Segoe UI", sans-serif;
- --design-accent: #ff9559;
- --design-focus: #ffe080;
- --design-raised: #2a2520;
- --design-border: #52443a;
- --control-radius: 3px;
- --panel-radius: 8px;
- background: radial-gradient(ellipse at 68% 0, #2c221b, transparent 38rem), #151311;
-}
+/* Workspace layouts and control styling. Shared tokens live in design-foundation.css. */
 h1, h2, h3 { font-family: inherit; text-wrap: balance; }
 h2, h3 { font-weight: 600; letter-spacing: -.025em; }
 .workspace-rail .brand { font-weight: 600; }
@@ -54,23 +44,11 @@ input:focus, select:focus, textarea:focus, #draft-text:focus { border-color: var
  .opportunity-guide a:hover { background-color: #ffad7724; }
 }
 
-/* Hover motion is for pointer users. Keep focus and state cues with reduced motion. */
+/* Animate the workspace view when it becomes visible. */
 @media (prefers-reduced-motion: no-preference) {
- button, input, select, textarea, .opportunity-guide a {
-  transition: background-color 155ms ease-out, border-color 155ms ease-out,
-   box-shadow 155ms ease-out, transform 155ms ease-out;
+ main > :is(#dashboard, #jobs, #applications, #interviews, #studio, #recruiters, #companies, #profile, #about):not([hidden]) {
+  animation: lodestar-enter 175ms ease-out both;
  }
- main > :is(#dashboard, #jobs, #applications, #studio, #recruiters, #companies, #profile, #about):not([hidden]) {
-  animation: workspace-enter 175ms ease-out both;
- }
- @keyframes workspace-enter {
-  from { opacity: .8; transform: translateY(3px); }
-  to { opacity: 1; transform: translateY(0); }
- }
-}
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
- button:not(:disabled):hover, .opportunity-guide a:hover { transform: translateY(-1px); }
- button:not(:disabled):active { transform: translateY(0); }
 }
 .workspace-overview { display: grid; gap: 1rem; }
 .overview-start {

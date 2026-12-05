@@ -5,13 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#131210">
   <title>Lodestar · Personal setup</title>
+  <link rel="stylesheet" href="client/design-foundation.css">
   <link rel="stylesheet" href="client/onboarding-preview.css">
   <script defer src="setup-local.js"></script>
 </head>
 <body>
   <main>
     <header>
-      <span class="brand"><span aria-hidden="true">✦</span> Lodestar</span>
+      <span class="brand"><img src="client/lodestar-logo-dark.png" alt="Lodestar · Job hunting made easier" width="576" height="192"></span>
       <label id="setup-language-label" for="setup-language">Language</label>
       <select id="setup-language"><option value="en">English</option><option value="es">Español</option></select>
     </header>
@@ -21,10 +22,10 @@
       <p id="setup-status" role="status"></p>
       <progress id="setup-progress" hidden max="100" aria-label="Model download"></progress>
       <div class="actions">
-        <a id="setup-download" hidden target="_blank" rel="noopener noreferrer"></a>
+        <a class="action" id="setup-download" hidden target="_blank" rel="noopener noreferrer"></a>
         <button id="setup-check" type="button" hidden>Check again</button>
         <button id="setup-model" type="button" hidden>Download AI model</button>
-        <a id="setup-continue" hidden href="index.html">Continue to Lodestar</a>
+        <a class="action secondary" id="setup-continue" hidden href="index.html">Continue to Lodestar</a>
       </div>
     </section>
   </main>

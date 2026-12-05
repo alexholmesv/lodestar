@@ -174,3 +174,29 @@ test('a private backup adds recruiter contacts once and imports only the directo
   await page.getByRole('button', {name:'Recruiters', exact:true}).click();
   await expect(row).toHaveCount(1);
 });
+
+// Verify that the extracted package shares its visual settings with the workspace
+// and keeps keyboard focus and layout usable when motion is reduced.
+test('first-run setup shares the workspace design and respects reduced motion', async ({page}) => {
+  await page.goto('/');
+  const role = page.getByRole('textbox', {name:'Target role'});
+  const start = page.getByRole('button', {name:'Start my search'});
+  await expect(role).toHaveCSS('border-radius', '3px');
+  await expect(start).toHaveCSS('border-radius', '3px');
+  const workspaceFont = await page.getByRole('heading', {name:'What role are you looking for?'})
+    .evaluate(element => getComputedStyle(element).fontFamily);
+  expect(workspaceFont).toContain('Avenir Next');
+  await start.hover();
+  await expect(start).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, -1)');
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.setViewportSize({width:390,height:844});
+  await expect(start).toHaveCSS('transform', 'none');
+  await expect(page.locator('#welcome')).toHaveCSS('animation-name', 'none');
+  await page.keyboard.press('Tab');
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+  await page.getByRole('button', {name:'Try with sample data'}).click();
+  await page.getByRole('link', {name:'Open workspace'}).click();
+  await expect(page.getByRole('heading', {name:'Dashboard', exact:true})).toHaveCSS('font-family', workspaceFont);
+  await page.goto('/setup-local.html');
+  await expect(page.getByRole('heading', {name:'Set up Lodestar on your computer'})).toHaveCSS('font-family', workspaceFont);
+});

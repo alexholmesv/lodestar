@@ -30,9 +30,12 @@ document.addEventListener('click',event=>{
  if(trigger)openPrivacyCenter(trigger,trigger.dataset.privacyTopic);
 });
 
-// Preserve keyboard position when leaving either entry point.
+// Restore lost focus on close without stealing it from the user's next action.
 privacyCenterDialog.addEventListener('close',()=>{
- if(privacyCenterTrigger?.isConnected)privacyCenterTrigger.focus();
+ const active = document.activeElement;
+ if(privacyCenterTrigger?.isConnected && (active === document.body || privacyCenterDialog.contains(active))){
+  privacyCenterTrigger.focus();
+ }
 });
 
 // Localize short disclosures in the same language as the modal.

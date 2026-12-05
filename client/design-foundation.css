@@ -1,0 +1,30 @@
+/* Shared visual settings for the workspace, onboarding, and local AI setup. */
+:root {
+ --lodestar-font: "Avenir Next", Avenir, "Segoe UI Variable", "Segoe UI", sans-serif;
+ --design-accent: #ff9559;
+ --design-focus: #ffe080;
+ --design-raised: #2a2520;
+ --design-border: #52443a;
+ --control-radius: 3px;
+ --panel-radius: 8px;
+ --design-background: radial-gradient(ellipse at 68% 0, #2c221b, transparent 38rem), #151311;
+}
+
+body { font-family: var(--lodestar-font); background: var(--design-background); }
+
+/* Keep color and focus feedback when the system requests reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+ button, input, select, textarea, .action, .opportunity-guide a {
+  transition: background-color 155ms ease-out, border-color 155ms ease-out,
+   box-shadow 155ms ease-out, transform 155ms ease-out;
+ }
+ @keyframes lodestar-enter {
+  from { opacity: .8; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+ }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+ button:not(:disabled):hover, .action:hover, .opportunity-guide a:hover { transform: translateY(-1px); }
+ button:not(:disabled):active, .action:active { transform: translateY(0); }
+}
