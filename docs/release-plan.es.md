@@ -131,6 +131,12 @@ La versión principal es la aplicación web descargable. El iniciador la abre en
 
 La revisión técnica deja tres tareas pendientes. Haz explícitas las dependencias del navegador, automatiza las pruebas de los flujos principales en Chrome y actualiza la arquitectura y el inventario de dependencias al cambiar los paquetes. Completa las pruebas de acceso a la instalación privada y la revocación de Gmail antes de publicar.
 
+### Descargas de staging
+
+En GitHub, abre **Actions → App checks** y elige una ejecución correcta de `staging` para el commit que necesitas. En **Artifacts** encontrarás un archivo llamado `Lodestar-<commit>`. Descomprímelo para obtener el ZIP portátil y su suma SHA-256. La integración continua adjunta estos archivos cuando pasan las comprobaciones del código, las pruebas en Chromium y las pruebas de los iniciadores en macOS y Windows. El trabajo de subida comprueba el mismo ZIP que adjunta. GitHub conserva el archivo durante 30 días.
+
+Para publicar una versión, registra la ejecución, el commit y la suma de verificación. Publica ese ZIP después de la revisión de producción. Conserva el ZIP verificado anterior y su suma para poder volver a esa versión. Si hace falta abrirlo, descomprímelo en otra carpeta y guarda una copia del espacio antes de cambiar de versión.
+
 ## Último paso · Web y portfolio de Lodestar
 
 La página se diseña después del cambio de modelo previsto y se publica como Familiar de Kotodama una vez superadas las pruebas de la descarga. El nombre público será **Lodestar**. El subtítulo en inglés será **Job hunting made easier** y en español, **Buscar trabajo, más fácil**. Aplica el nombre a la web, la demo, la aplicación, los README de GitHub y los materiales de lanzamiento. Cada persona descarga Lodestar y ejecuta su espacio de trabajo y, si quiere, Qwen en su ordenador.

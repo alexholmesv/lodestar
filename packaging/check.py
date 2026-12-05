@@ -1,5 +1,6 @@
 """Build, extract and smoke-test the personal edition from a clean directory."""
 
+import argparse
 from io import BytesIO
 from base64 import b64encode
 import json
@@ -238,7 +239,8 @@ def check_replacement_install(root, release, expected):
             stop_launcher(process)
 
 
-def main():
+def main(archive_path=None):
+    """Run the smoke checks against a fresh build or the exact archive for release."""
     check_interview_feedback()
     check_interview_prep()
     check_model_download()
@@ -246,8 +248,9 @@ def main():
     linkedin_payload, linkedin_expected = check_linkedin_import()
     with TemporaryDirectory() as work:
         root = Path(work)
-        archive = root / "Lodestar.zip"
-        package(archive)
+        archive = archive_path or root / "Lodestar.zip"
+        if archive_path is None:
+            package(archive)
         with ZipFile(archive) as release:
             assert release.testzip() is None
             assert not any(name.split("/")[1].startswith(".") for name in release.namelist())
@@ -378,4 +381,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--archive", type=Path, help="Test an existing Lodestar ZIP.")
+    main(parser.parse_args().archive)

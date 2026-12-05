@@ -107,6 +107,12 @@ Ship a versioned ZIP from GitHub Releases after staging checks pass. The launche
 
 The Kotodama Familiar hosts the public landing page and demo. The private Job Hunt workspace and its Gmail integration remain separate from the public download.
 
+### Staging downloads
+
+In GitHub, open **Actions → App checks** and pick the successful `staging` run for the commit you want. Its **Artifacts** section contains an archive named `Lodestar-<commit>`. Extract that archive to get the portable ZIP and its SHA-256 checksum. CI attaches these files after the source checks, packaged Chromium workflow, and launcher checks on macOS and Windows pass. The upload job smoke-tests the exact ZIP it attaches. GitHub retains the artifact for 30 days.
+
+For a release, record the run, commit and checksum, then publish that ZIP after the production review. Keep the prior verified ZIP and checksum as the rollback copy. Extract it into a separate folder if you need to reopen it, and keep a workspace backup before changing versions.
+
 ## Final release step · Lodestar website and portfolio
 
 Begin landing-page work after the planned model switch. Publish it as a Kotodama Familiar after the downloadable app passes the release checks. The public name at launch is **Lodestar**, with the subheading **Job hunting made easier**. Apply the name across the website, demo, app display, GitHub README and release materials as part of the launch. Users download Lodestar and run their workspace and optional Qwen on their own computer.
